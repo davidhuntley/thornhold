@@ -770,6 +770,7 @@ body.embed .modal.combat-modal{max-width:100%;border-radius:0;border-width:0 0 0
   .hero-fields{flex-direction:column;flex-wrap:nowrap;overflow:auto;-webkit-overflow-scrolling:touch}
   .combat-fields.multi .hero-fields .battle-row.ours{flex:0 0 auto;width:100%}
 }
+.bleed{color:#ff6b6b}.bstats .bleed{font-weight:700}
 </style></head><body><div id="app"></div><script id="thaudio">
 /* Thornhold audio engine. Everything is synthesized live with WebAudio: no sound files, no licenses to track.
    Used by the 3D town (world/src/main.js imports this) and inlined into the 2D card game (site/index.html, which runs inside
@@ -1309,6 +1310,24 @@ const CARD_ART = {
   "token:saplingGrow": "assets/cards/saplingGrow.webp",
   "token:wolf": "assets/cards/wolf.webp",
   "token:wolfPup": "assets/cards/wolfPup.webp",
+  // GM-30 blood deck art (files made by gm30/wire_blood_art.mjs; placeholders until painted)
+  "hc:bloodboundAcolyte": "assets/cards/bloodboundAcolyte.webp",
+  "hc:veinTornBrute": "assets/cards/veinTornBrute.webp",
+  "hc:ritualOpenWound": "assets/cards/ritualOpenWound.webp",
+  "hc:bloodDemonLord": "assets/cards/bloodDemonLord.webp",
+  "hc:woundFedHorror": "assets/cards/woundFedHorror.webp",
+  "hc:lifeFromHurt": "assets/cards/lifeFromHurt.webp",
+  "hc:openVein": "assets/cards/openVein.webp",
+  "hc:painScribe": "assets/cards/painScribe.webp",
+  "hc:splinterHost": "assets/cards/splinterHost.webp",
+  "hc:ichorPool": "assets/cards/ichorPool.webp",
+  "hc:vaelith": "assets/cards/vaelith.webp",
+  "hc:morr": "assets/cards/morr.webp",
+  "hc:scarKeeper": "assets/cards/scarKeeper.webp",
+  "hc:crimsonCohort": "assets/cards/crimsonCohort.webp",
+  "hc:scarletMark": "assets/cards/scarletMark.webp",
+  "hc:emberveinImp": "assets/cards/emberveinImp.webp",
+  "token:spawnling": "assets/cards/crimsonSpawnling.webp",
   "token:zombie": "assets/cards/tokens_zombie.webp"
 };
 const HERO_ART_FAC = {
@@ -1384,6 +1403,7 @@ const KW_HELP = {
   fortify:'When it blocks, it gains Shield 1.',
   overgrow:'At the start of your next turn it becomes 2/2.',
   stealth:'No rule for Stealth is written in the game yet.',
+  bleed:'Bleed N: at the start of its turn it loses N HP. Bleed stays for the whole fight.',
   noblock:'Cannot block.',
   shield:'Shield N: each hit is reduced by N, then the creature loses 1 Shield (whatever the hit size).',
   armor:'Armor N: each hit is reduced by N.',
@@ -1549,6 +1569,23 @@ hc('magmaling','Magmaling','creature','creature',1,1,'1/1.',{c:{atk:1,hp:1}});
 // --- Godly (Shadowpaw transforms into Ursanox in combat; Ursanox is not a separate collectible) ---
 hc('shadowpaw','Shadowpaw, the Hearth Familiar','creature','creature',7,9,'Godly Creature — Familiar. 1/2. Stealth. Awaken: When Shadowpaw would take fatal damage or is targeted by a spell or ability, you may transform him into Ursanox. That damage or effect is canceled. Max 1 copy.',{c:{atk:1,hp:2,kw:{stealth:1}},strong:1,godly:1,typeline:'Godly Creature — Familiar'});
 hc('ursanox','Ursanox, the Moonbound Bear','creature','creature',0,0,'Godly Creature — Spirit Bear. 7/8. Taunt, Lifelink. Awakened form of Shadowpaw. When Ursanox awakens, deal 3 damage to every enemy creature. Until this fight ends, Ursanox takes no damage and can\'t be affected by spells or abilities.',{c:{atk:7,hp:8,kw:{taunt:1,life:1}},strong:1,godly:1,form:1,typeline:'Godly Creature — Spirit Bear'});
+// --- GM-30 Blood deck (Warlock test deck; designs: card_sheets/blood_deck_ideas.md). Wording: card names, 'a chosen opponent' = boss in PvE, the other hero in PvP ---
+hc('bloodboundAcolyte','Bloodbound Acolyte','creature','creature',2,3,'1/4. When Bloodbound Acolyte takes damage, heal another allied creature for that much.',{c:{atk:1,hp:4,onDmg:{healOther:1}},typeline:'Creature — Acolyte',blood:1});
+hc('veinTornBrute','Vein-Torn Brute','creature','creature',4,5,'3/7. Taunt. Whenever Vein-Torn Brute takes damage, create a Crimson Spawnling.',{c:{atk:3,hp:7,kw:{taunt:1},onDmg:{spawn:1}},typeline:'Creature — Brute',blood:1});
+hc('ritualOpenWound','Ritual of the Open Wound','spell','spell',1,1,'Deal 2 damage to your own creature. Draw 2 cards.',{fx:{hurtAlly:2,draw:2},typeline:'Spell — Dark',blood:1});
+hc('bloodDemonLord','Blood Demon Lord','creature','creature',6,8,'5/5. Blood Demon Lord gets +1/+1 for each Blood Demon you control. When a Blood Demon dies, a chosen opponent gains 1 bleed.',{c:{atk:5,hp:5,demonLord:1,demonDeathBleed:1},tags:['bloodDemon'],strong:1,typeline:'Creature — Blood Demon',blood:1});
+hc('woundFedHorror','Wound-Fed Horror','creature','creature',3,4,'1/1. Wound-Fed Horror gets +1/+1 for each damage marked on it (up to +3/+3).',{c:{atk:1,hp:1,woundGrow:3},typeline:'Creature — Horror',blood:1});
+hc('lifeFromHurt','Life from Hurt','instant','spell',2,3,'Instant. Heal your chosen creature equal to the damage marked on it.',{fx:{healAllyFull:1},typeline:'Instant — Dark',blood:1});
+hc('openVein','Open Vein','spell','spell',2,3,'Deal 1 damage to each creature you control. Draw a card for each creature damaged this way, up to 3.',{fx:{hurtOwnAll:1,drawPerHurt:3},typeline:'Spell — Dark',blood:1});
+hc('painScribe','Pain Scribe','creature','creature',2,3,'1/3. When Pain Scribe takes damage, draw a card. This can happen only once per turn.',{c:{atk:1,hp:3,onDmg:{drawOnce:1}},typeline:'Creature — Scribe',blood:1});
+hc('splinterHost','Splinter Host','creature','creature',4,6,'2/5. The first time Splinter Host takes damage each turn, create two Crimson Spawnlings.',{c:{atk:2,hp:5,onDmg:{spawnFirst:2}},typeline:'Creature — Host',blood:1});
+hc('ichorPool','Ichor Pool','artifact','artifact',3,4,'Artifact. Start of your turn: if you control a damaged creature, create a Crimson Spawnling.',{art:{ichorPool:1},typeline:'Artifact',blood:1});
+hc('vaelith','Vaelith, the Open Vein','creature','creature',6,9,'Legendary 4/6. Whenever a creature you control takes damage, Vaelith, the Open Vein heals 1 and a chosen opponent gains 1 bleed. Max 1 copy.',{c:{atk:4,hp:6,allyDmg:{healSelf:1,bleed:1}},legend:1,typeline:'Legendary Creature — Warlock',blood:1});
+hc('morr','Morr, Heart of the Red Court','creature','creature',7,9,'Godly Creature — Blood Demon. 4/7. Lifelink. Whenever a Blood Demon you control takes damage or dies, create a Crimson Spawnling and a chosen opponent gains 1 bleed. Max 1 copy.',{c:{atk:4,hp:7,kw:{life:1},demonHurt:{spawn:1,bleed:1}},tags:['bloodDemon'],strong:1,godly:1,typeline:'Godly Creature — Blood Demon',blood:1});
+hc('scarKeeper','Scar-Keeper','creature','creature',2,2,'1/4. Taunt. When Scar-Keeper takes damage, put a +1/+1 counter on Scar-Keeper.',{c:{atk:1,hp:4,kw:{taunt:1},onDmg:{counter:1}},typeline:'Creature — Guardian',blood:1});
+hc('crimsonCohort','Crimson Cohort','creature','creature',2,3,'1/1. ETB: create a Crimson Spawnling.',{c:{atk:1,hp:1,etb:{tokens:[1,'spawnling']}},tags:['bloodDemon'],typeline:'Creature — Blood Demon',blood:1});
+hc('scarletMark','Scarlet Mark','instant','spell',1,1,'Instant. A chosen opponent gains 1 bleed.',{fx:{bleed:1},typeline:'Instant — Dark',blood:1});
+hc('emberveinImp','Embervein Imp','creature','creature',1,1,'1/1. Flying. Dies: a chosen opponent gains 1 bleed.',{c:{atk:1,hp:1,kw:{fly:1},death:{bleed:1}},tags:['bloodDemon'],typeline:'Creature — Blood Demon',blood:1});
 hc('caelthorn','Caelthorn, Last Light of Thornhold','creature','creature',8,9,'Godly Creature — Celestial. 6/6. Flying, Lifelink. ETB: exile the enemy creature with the highest ATK until Caelthorn leaves this fight. You lose 2 HP. Max 1 copy.',{c:{atk:6,hp:6,kw:{fly:1,life:1},etb:{exileHighest:1,selfDmg:2}},strong:1,godly:1,typeline:'Godly Creature — Celestial'});
 
 // Vanilla 1/1s, grouped by faction from card_art/manifest.json and the site DECKS.
@@ -1569,6 +1606,7 @@ const TOKENS = {
   sapling:{name:'Sapling',atk:0,hp:2,kw:{taunt:1}}, saplingGrow:{name:'Growing Sapling',atk:0,hp:2,kw:{taunt:1,overgrow:1}},
   bee:{name:'Bee',atk:1,hp:1,kw:{fly:1}}, bonePile:{name:'Bone Pile',atk:1,hp:1}, zombie:{name:'Zombie',atk:2,hp:2},
   hawk:{name:'Hawk',atk:2,hp:2,kw:{fly:1}}, impTok:{name:'Imp',atk:1,hp:1,death:{dmgBoss:2}}, golem:{name:'Stone Golem',atk:0,hp:6,kw:{taunt:1}},
+  spawnling:{name:'Crimson Spawnling',atk:1,hp:1,tags:['bloodDemon']}, // GM-30 Blood Demon token (no mana cost)
 };
 
 // ===== Mana (shared Tavern stack) =====
@@ -2006,6 +2044,7 @@ function startTownFight(cfg){
     giveTownLoadout(p, cfg.players[i]);
     G.players.push(p);
   }
+  if(cfg.pvp){ G.pvp=true; G.players.forEach(p=>{ p.hp=p.maxHp=PVP_HP; }); log('An arena duel begins: '+G.players.map(p=>p.name+' ('+FACTIONS[p.fac].one+')').join(' vs ')+'.'); startPvpCombat(G.players,cfg); return G; }
   const who=G.players.map(p=>{
     const rel=p.relics.length?('relics: '+p.relics.map(r=>RELICS[r].name).join(', ')):('no relics');
     return p.name+' ('+FACTIONS[p.fac].one+', '+rel+')';
@@ -2367,7 +2406,7 @@ function awakenToUrsanox(cr, reason){
   cr.tags=(u.tags||c.tags||[]).slice();
   C.flash={text:old+' awakens as '+u.name+'!', uid:cr.uid, at:C.round};
   log(`✨ Awaken: ${old} transforms into ${u.name}. ${reason||'That damage or effect'} is canceled.`);
-  const enemies=cr.side==='hero'?C.boss.field.slice():allHeroCreatures();
+  const enemies=enemyCreaturesOf(cr);
   log(`${u.name} awakens and deals 3 damage to every enemy creature.`);
   enemies.forEach(e=>damageCreature(e,3,{src:u.name}));
   return true;
@@ -2392,7 +2431,7 @@ function returnHeld(host){
 function leavePlay(cr){ if(cr) returnHeld(cr); }
 function exileHighestUntilLeave(F, host){
   const C=G.combat; if(!C||!host) return;
-  const pool=(host.side==='hero'?C.boss.field:allHeroCreatures()).filter(c=>!isImmune(c));
+  const pool=enemyCreaturesOf(host).filter(c=>!isImmune(c));
   if(!pool.length){ log(`${host.name} finds no enemy creature to exile.`); return; }
   pool.sort((a,b)=> (effAtk(b)-effAtk(a)) || (crValue(b)-crValue(a)));
   const t=pool[0];
@@ -2409,6 +2448,8 @@ function effAtk(cr){
     const F=ownerF(cr), p=F?FP(F):null;
     for(const e of cr.eq){ const q=HC[e.id].eq; a+=(q.atk||0)+ups(e,'honed')+(p&&hasRelic(p,'anvil')?1:0); if(q.counterBonus&&cr.counters>0) a+=1; }
     if(cr.def.eqAtk) a+=cr.eq.length;
+    if(cr.def.woundGrow) a+=Math.min(cr.def.woundGrow,cr.dmg);
+    if(cr.def.demonLord&&F) a+=F.field.filter(o=>isDemon(o)).length; // counts itself, as on the approved card
     if(F){ for(const o of F.field){ if(o===cr) continue; if(o.def.lord) a+=o.def.lord; if(o.def.flyLord&&has(cr,'fly')) a+=1; if(o.def.shieldLord&&cr.shield>0) a+=1; }
       for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.lord) a+=A.lord+ups(art,'masterwork'); } }
   } else {
@@ -2421,7 +2462,9 @@ function effAtk(cr){
 function effHp(cr){
   let h=cr.baseHp+cr.counters+cr.temp.hp;
   if(cr.side==='hero'){ for(const e of cr.eq) h+=HC[e.id].eq.hp||0; const F=ownerF(cr); if(F) for(const o of F.field) if(o!==cr&&o.def.flyLord&&has(cr,'fly')) h+=1;
-    if(G.combat.boss.relics.includes('witheringAura')) h-=1; }
+    if(G.combat.boss.relics.includes('witheringAura')) h-=1;
+    if(cr.def.woundGrow) h+=Math.min(cr.def.woundGrow,cr.dmg);
+    if(cr.def.demonLord&&F) h+=F.field.filter(o=>isDemon(o)).length; }
   return Math.max(1,h);
 }
 const hpLeft = cr => effHp(cr)-cr.dmg;
@@ -2446,6 +2489,69 @@ function requireActiveHero(fromPi){
   return true;
 }
 
+// ---------- GM-30: PvP arena helpers, bleed and take-damage triggers ----------
+const PVP_HP = 25;
+function foeOf(F){ const C=G&&G.combat; if(!C||!C.pvp||!F) return null; return C.fighters.find(x=>x!==F)||null; }
+function foeField(F){ const C=G.combat; if(C.pvp){ const D=foeOf(F); return D&&!D.out?D.field:[]; } return C.boss.field; }
+function ctxF(){ const C=G.combat; if(!C) return null; if(C.ctxF) return C.ctxF; if(C.phase==='hero') return activeF(); if(C.pending&&C.pending.atkPi!=null) return C.fighters.find(x=>x.pi===C.pending.atkPi)||null; return null; }
+function enemyCreaturesOf(cr){ const C=G.combat; if(C.pvp) return allHeroCreatures().filter(c=>c.owner!==cr.owner); return cr.side==='hero'?C.boss.field.slice():allHeroCreatures(); }
+function isDemon(cr){ return !!(cr&&cr.tags&&cr.tags.includes('bloodDemon')); }
+function giveBleed(F,n,why){ // "a chosen opponent gains N bleed": the commander in PvE, the other hero in PvP
+  const C=G.combat; if(!C||C.over||!(n>0)) return;
+  if(C.pvp){ const D=foeOf(F); if(!D||D.out) return; D.bleed=(D.bleed||0)+n; log(`🩸 ${FP(D).name} gains ${n} bleed${why?' ('+why+')':''}. Bleed ${D.bleed}.`); }
+  else { const B=C.boss; B.bleed=(B.bleed||0)+n; log(`🩸 ${B.name} gains ${n} bleed${why?' ('+why+')':''}. Bleed ${B.bleed}.`); }
+}
+function healCreature(cr,n,why){ if(!cr||!(n>0)||!crAlive(cr)||!cr.dmg) return 0; const h=Math.min(n,cr.dmg); cr.dmg-=h; log(`${cr.name} heals ${h}${why?' ('+why+')':''}.`); return h; }
+function spawnFor(F,n){ for(let i=0;i<n;i++){ if(!F||F.out||G.combat.over) return; summon(F,TOKENS.spawnling,{token:true}); } }
+function onCreatureDamaged(cr,n){
+  const C=G.combat; if(!C||C.over||n<=0||cr.side!=='hero') return; const F=ownerF(cr); if(!F||F.out) return;
+  const o=cr.def.onDmg, alive=crAlive(cr), tk=C.turnNo||0;
+  if(o){
+    if(o.healOther){ const t=F.field.filter(c=>c!==cr&&c.dmg>0).sort((a,b)=>b.dmg-a.dmg)[0]; if(t) healCreature(t,n,cr.name); }
+    if(o.spawn) spawnFor(F,o.spawn);
+    if(o.spawnFirst&&cr.firstHurtTurn!==tk){ cr.firstHurtTurn=tk; spawnFor(F,o.spawnFirst); }
+    if(o.drawOnce&&cr.drawTurn!==tk){ cr.drawTurn=tk; drawCards(F,1); log(`${cr.name}: ${FP(F).name} draws a card.`); }
+    if(o.counter&&alive){ cr.counters++; log(`${cr.name} gets a +1/+1 counter.`); }
+  }
+  for(const v of F.field.slice()){ if(C.over) return;
+    if(v.def.allyDmg){ const a=v.def.allyDmg; if(a.healSelf) healCreature(v,a.healSelf,v.name); if(a.bleed) giveBleed(F,a.bleed,v.name); }
+    if(v.def.demonHurt&&isDemon(cr)){ const a=v.def.demonHurt; if(a.spawn) spawnFor(F,a.spawn); if(a.bleed) giveBleed(F,a.bleed,v.name); }
+  }
+}
+function onDemonDied(cr){
+  const C=G.combat; if(!C||C.over) return;
+  for(const F of C.fighters){ if(F.out) continue; for(const v of F.field.slice()){ if(C.over) return; if(v===cr) continue;
+    if(v.def.demonDeathBleed) giveBleed(F,1,v.name);
+    if(v.def.demonHurt&&cr.side==='hero'&&cr.owner===F.pi){ const a=v.def.demonHurt; if(a.spawn) spawnFor(F,a.spawn); if(a.bleed) giveBleed(F,a.bleed,v.name); } } }
+}
+function pickHurtAlly(F,n){ const own=F.field.filter(c=>!isImmune(c)); if(!own.length) return null; const sel=own.find(c=>c.uid===F.ally); if(sel) return sel;
+  const score=c=>((c.def.onDmg||c.def.woundGrow)?10:0)+(hpLeft(c)+c.shield>(n||2)?5:-20)+hpLeft(c)*0.1; return own.slice().sort((a,b)=>score(b)-score(a))[0]; }
+function pvpWin(W){
+  const C=G.combat; if(!C||C.over) return; C.winnerPi=W?W.pi:null;
+  log(W?`🏆 ${FP(W).name} wins the duel!`:'The duel ends with no winner.');
+  const local=(typeof TOWN!=='undefined'&&TOWN.on&&!TOWN.hotseat);
+  endCombat(W?(local?W.pi===TOWN.localPi:true):null);
+}
+function startPvpCombat(players,cfg){
+  const B={cid:null, name:'Arena', icon:'⚔️', hp:999, maxHp:999, shield:0, atk:0, manaCap:0, manaPlayed:0, mana:0, deck:[], hand:[], used:[], field:[], arts:[], relics:[], flags:{}, dead:[], exiledN:0, curse:0, temp:0, ramp:0, drawBonus:0, bleed:0};
+  const C={kind:'town', cid:null, town:cfg.town||null, pvp:true, fighters:[], boss:B, round:1, phase:'hero', active:0, step:'main1', pending:null, log:[], uidc:0, smoke:false, sel:null, turnNo:0, winnerPi:null};
+  G.combat=C;
+  for(const p of players){
+    const draw=shuffle(p.owned.slice());
+    const manaDraw=shuffle(p.manaExact?p.mana.slice():(p.mana&&p.mana.length?p.mana.slice():['plain','plain','plain']));
+    const manaHand=[]; while(manaHand.length<MANA_OPEN_HAND && manaDraw.length) manaHand.push(manaDraw.shift());
+    const F={pi:p.idx, hand:[], draw, used:[], field:[], arts:[], dead:[], bench:[], manaHand, manaDraw, manaIn:[], mana:0, block:0,
+      target:null, ally:null, strikeUsed:false, flags:{}, out:false, retreated:false, startBonus:0, spells:0, atkSel:{}, bleed:0};
+    p.owned=[]; C.fighters.push(F);
+    if(hasRelic(p,'hawk')) summon(F,TOKENS.hawk,{token:true});
+    if(hasRelic(p,'impFamiliar')) summon(F,TOKENS.impTok,{token:true});
+    if(hasRelic(p,'golemCore')) summon(F,TOKENS.golem,{token:true});
+  }
+  C.fighters.forEach(F=>drawCards(F,HAND_BOUGHT));
+  C.first=ri(C.fighters.length);
+  log(`⚔️ Arena duel: ${players.map(p=>p.name).join(' vs ')} (${PVP_HP} HP each). ${players[C.first].name} goes first; the other player draws on their first turn.`);
+  startHeroTurn(C.first);
+}
 function crValue(cr){ return effAtk(cr)*2+hpLeft(cr)+cr.shield+(cr.token?-2:0)+(cr.inst?HC[cr.inst.id].cost:0); }
 
 function summon(F, def, o){
@@ -2486,11 +2592,13 @@ function damageCreature(cr,n,o){
   if(canAwaken(cr) && (o.dt || cr.dmg+n>=effHp(cr))){ awakenToUrsanox(cr, 'That damage'); return 0; }
   cr.dmg+=n;
   if(o.dt || cr.dmg>=effHp(cr)) killCreature(cr,o.src);
+  onCreatureDamaged(cr,n);
   return n;
 }
 function crAlive(cr){ const C=G.combat; return cr.side==='boss' ? C.boss.field.includes(cr) : C.fighters.some(F=>F.field.includes(cr)); }
 function damageBoss(n,o){
   o=o||{}; const C=G.combat, B=C.boss; if(n<=0||C.over) return 0;
+  if(C.pvp){ const D=foeOf(o.byF||ctxF()); return D?damageHero(D,n,o.src):0; } // PvP: 'the commander' is the other hero
   if(!o.pierce && B.shield>0){ n-=B.shield; B.shield--; if(n<=0) return 0; }
   B.hp-=n; if(o.src) log(`${o.src} hits ${B.name} for ${n}.`);
   if(B.relics.includes('searingBreath')&&!B.flags.breath&&B.hp>0&&B.hp<B.maxHp/2){ B.flags.breath=1; log(`🔥 Searing Breath! ${B.name} scorches every hero creature for 3.`); allHeroCreatures().forEach(c=>damageCreature(c,3,{})); }
@@ -2515,17 +2623,18 @@ function heroDown(F){
   const ph=F.arts.findIndex(a=>a.id==='phylactery');
   if(ph>=0&&F.field.length&&!F.flags.phyl){ F.flags.phyl=1; const v=F.field.slice().sort((a,b)=>crValue(a)-crValue(b))[0]; log(`Soulstone Phylactery: ${p.name} sacrifices ${v.name} and returns to 5 HP.`); killCreature(v,null); p.hp=5; return; }
   F.out=true; p.hp=0; F.field.slice().forEach(leavePlay); F.bench=F.field; F.field=[]; log(`💀 ${p.name} falls in battle!`);
-  if(liveF().length===0) endCombat(false);
+  if(C.pvp){ const L=liveF(); if(L.length<=1) pvpWin(L[0]||null); }
+  else if(liveF().length===0) endCombat(false);
 }
 function getTarget(F){
-  const B=G.combat.boss; const taunts=B.field.filter(c=>has(c,'taunt')&&!c.tapped);
-  let t=F.target; if(t&&t!=='boss'&&!B.field.some(c=>c.uid===t)) t=null;
+  const FF=foeField(F); const taunts=FF.filter(c=>has(c,'taunt')&&!c.tapped);
+  let t=F.target; if(t&&t!=='boss'&&!FF.some(c=>c.uid===t)) t=null;
   if(taunts.length){ if(!t||t==='boss'||!taunts.some(c=>c.uid===t)) t=taunts[0].uid; }
   if(!t) t='boss'; return t;
 }
 function damageTarget(F,t,n,o){
-  const B=G.combat.boss; if(t==='boss') return damageBoss(n,Object.assign({},o,{src:o.srcName}));
-  const cr=B.field.find(c=>c.uid===t); if(!cr) return damageBoss(n,o); return damageCreature(cr,n,o);
+  if(t==='boss') return damageBoss(n,Object.assign({},o,{src:o.srcName,byF:F}));
+  const cr=foeField(F).find(c=>c.uid===t); if(!cr) return damageBoss(n,Object.assign({},o,{byF:F})); return damageCreature(cr,n,o);
 }
 function getAlly(F,pref){
   let cr=F.field.find(c=>c.uid===F.ally); if(cr) return cr; if(!F.field.length) return null;
@@ -2545,7 +2654,7 @@ function killCreature(cr,src){
     else if(cr.inst && ups(cr.inst,'soulforged') && !cr.inst.sf){ cr.inst.sf=1; back=true; F.hand.push(cr.inst); log(`Soulforged: ${cr.name} returns to ${p.name}'s hand.`); }
     else if(cr.inst){ F.dead.push(cr.inst); }
     const d=cr.def.death; if(d){ if(d.healAll) liveF().forEach(f=>healHero(f,d.healAll)); if(d.heal) healHero(F,d.heal);
-      if(d.token) summon(F,TOKENS[d.token],{token:true}); if(d.dmgBoss) damageBoss(d.dmgBoss,{src:cr.name}); if(d.shieldAlly){ const a=getAlly(F,'sturdy'); if(a){ a.shield++; } } }
+      if(d.token) summon(F,TOKENS[d.token],{token:true}); if(d.dmgBoss) damageBoss(d.dmgBoss,{src:cr.name,byF:F}); if(d.bleed) giveBleed(F,d.bleed,cr.name); if(d.shieldAlly){ const a=getAlly(F,'sturdy'); if(a){ a.shield++; } } }
     for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.altar&&(F.flags.altar||0)<A.altar+ups(art,'masterwork')){ F.flags.altar=(F.flags.altar||0)+1; F.mana++; log('Bone Altar: +1 mana.'); } }
   } else {
     const B=C.boss; B.field.splice(B.field.indexOf(cr),1); log(`☠ ${B.name}'s ${cr.name} dies.`);
@@ -2556,7 +2665,8 @@ function killCreature(cr,src){
   }
   if(C.over) return;
   for(const o of [...allHeroCreatures(),...C.boss.field]) if(o.def.harvest&&o!==cr) o.counters++;
-  for(const F of liveF()) for(const o of F.field) if(o.def.vex&&o!==cr){ healHero(F,1); damageBoss(1,{pierce:true}); }
+  for(const F of liveF()) for(const o of F.field) if(o.def.vex&&o!==cr){ healHero(F,1); damageBoss(1,{pierce:true,byF:F}); }
+  if(isDemon(cr)) onDemonDied(cr);
 }
 function exileCreature(cr){
   const C=G.combat; if(!crAlive(cr)) return;
@@ -2590,6 +2700,7 @@ function tapManaForCost(F,cost){ // called after F.mana-=cost: base/bonus mana i
 function manaProduce(F){ let m=0; for(const x of F.manaIn) m+=manaCardValue(F,x); return m; }
 function startHeroTurn(i){
   const C=G.combat; if(C.over) return;
+  if(C.pvp){ const n=C.fighters.length; i=((i%n)+n)%n; if(C.fighters[i].out) return; if(C.turnNo>0&&i===C.first) C.round++; }
   while(i<C.fighters.length && C.fighters[i].out) i++;
   if(i>=C.fighters.length){ bossTurn(); return; }
   C.phase='hero'; C.active=i; const F=C.fighters[i], p=FP(F);
@@ -2597,7 +2708,10 @@ function startHeroTurn(i){
   F.manaIn.forEach(x=>{ x.sick=false; x.tapped=false; });
   F.bloodAsk=false;
   F.mana=BASE_MANA+manaProduce(F)+F.startBonus;
+  C.turnNo=(C.turnNo||0)+1;
   log(`— ${p.name}'s turn (round ${C.round}) · ${F.mana} mana —`);
+  if(F.bleed>0){ log(`🩸 ${p.name} bleeds for ${F.bleed}.`); loseHp(F,F.bleed,'Bleed'); if(C.over) return; if(F.out){ startHeroTurn(i+1); return; } }
+  for(const cr of F.field.slice()) if(cr.bleed>0){ damageCreature(cr,cr.bleed,{pierce:true,src:'Bleed'}); if(C.over) return; }
   // upkeep
   for(const cr of F.field.slice()){
     if(cr.kw.overgrow){ cr.kw.overgrow=0; cr.baseAtk=Math.max(cr.baseAtk,2); cr.baseHp=Math.max(cr.baseHp,2); }
@@ -2607,12 +2721,14 @@ function startHeroTurn(i){
   }
   for(const art of F.arts){ const A=HC[art.id].art; if(!A) continue; const mw=ups(art,'masterwork');
     if(A.bulwark) F.block+=A.bulwark+mw;
-    if(A.ballista){ const t=C.boss.field.filter(c=>c.tapped).sort((a,b)=>crValue(b)-crValue(a))[0]; if(t) damageCreature(t,A.ballista+mw,{}); else damageBoss(A.ballista+mw,{src:'Steam Ballista'}); }
+    if(A.ballista){ const t=foeField(F).filter(c=>c.tapped).sort((a,b)=>crValue(b)-crValue(a))[0]; if(t) damageCreature(t,A.ballista+mw,{}); else damageBoss(A.ballista+mw,{src:'Steam Ballista',byF:F}); }
+    if(A.ichorPool&&F.field.some(c=>c.dmg>0)){ log('Ichor Pool stirs: a Crimson Spawnling rises.'); spawnFor(F,1); }
     if(C.over) return; }
   if(hasRelic(p,'wolfTotem')&&C.round%2===0&&F.field.filter(c=>c.name==='Wolf Pup').length<2) summon(F,TOKENS.wolfPup,{token:true});
   if(hasRelic(p,'circleThorns')) F.field.forEach(c=>{ if(c.counters>0&&c.shield===0) c.shield=1; });
-  if(C.round>1) drawCards(F,1); // 1 card per turn (the opening hand is the turn-1 hand)
-  if(C.round>1) drawMana(F,1);
+  const drawNow=C.pvp?C.turnNo>1:C.round>1; // PvP: only the very first turn of the duel skips the draw
+  if(drawNow) drawCards(F,1); // 1 card per turn (the opening hand is the turn-1 hand)
+  if(drawNow) drawMana(F,1);
   C.step='main1';
 }
 function drawMana(F,n){
@@ -2640,11 +2756,12 @@ function toggleAttacker(uid){ if(!requireActiveHero()) return; const F=activeF()
 function declareAttack(uids){
   const C=G.combat, F=activeF(); if(!requireActiveHero()||!F||C.step!=='attack') return false;
   const list=(uids||Object.keys(F.atkSel).filter(k=>F.atkSel[k])).map(u=>F.field.find(c=>c.uid===u)).filter(c=>c&&!c.tapped&&effAtk(c)>0);
-  if(list.length) heroAttack(F,list,false); else log(`${FP(F).name} holds their creatures back.`);
+  if(list.length) heroAttack(F,list,false,true); else log(`${FP(F).name} holds their creatures back.`);
   if(C.over) return true;
+  if(C.pvp&&C.phase==='block') return true; // the defender chooses blockers; main 2 starts after that
   clearHeroTemps(F); C.step='main2'; return true;
 }
-function heroAttack(F,list,haste){
+function heroAttack(F,list,haste,declare){
   const C=G.combat, B=C.boss, p=FP(F);
   const items=list.map(a=>({a, blk:null, cancel:false, bonus:0}));
   for(const it of items){ if(!has(it.a,'vig')&&!it.a.mist) it.a.tapped=true; }
@@ -2652,9 +2769,16 @@ function heroAttack(F,list,haste){
   log(`${p.name} attacks with ${items.map(it=>it.a.name+' ('+(effAtk(it.a)+it.bonus)+')').join(', ')}${haste?' (Haste)':''}.`);
   for(const it of items){ const a=it.a;
     if(a.def.onAttack&&a.def.onAttack.untapOther){ const o=items.filter(x=>x.a!==a&&x.a.tapped).sort((x,y)=>effAtk(y.a)-effAtk(x.a))[0]; if(o){ o.a.tapped=false; log(`Windcaller untaps ${o.a.name}.`);} }
-    for(const e of a.eq) if(HC[e.id].eq.pingBoss) damageBoss(1,{src:'Elvish Longbow'});
+    for(const e of a.eq) if(HC[e.id].eq.pingBoss) damageBoss(1,{src:'Elvish Longbow',byF:F});
     if(B.arts.includes('caltrops')) damageCreature(a,1,{});
     if(C.over) return; }
+  if(C.pvp){ // the other player picks blockers with the normal block UI
+    const D=foeOf(F); if(!D||D.out) return; items.forEach(it=>{ it.tgt=D; });
+    C.pending={items, resume:'pvp', atkPi:F.pi, defPi:D.pi, declare:!!declare}; C.phase='block'; C.sel=0; C.blockFi=C.fighters.indexOf(D);
+    log(`${FP(D).name} chooses blockers.`);
+    if(!blockHasOptions(D)) confirmBlocks();
+    return;
+  }
   // commander blocks
   bossBlocks(items);
   // smoke bomb
@@ -2722,7 +2846,7 @@ function fightPair(it,b,side){
 }
 function hitDefender(it,n,side){
   const C=G.combat, a=it.a; if(n<=0) return;
-  if(side==='boss'){ const d=damageBoss(n,{pierce:has(a,'pierce'),src:a.name}); if(has(a,'life')&&d>0) lifelink(a,d); }
+  if(side==='boss'){ const d=damageBoss(n,{pierce:has(a,'pierce'),src:a.name,byF:ownerF(a)}); if(has(a,'life')&&d>0) lifelink(a,d); }
   else { const F=it.tgt; if(!F||F.out) return; if(C.smoke){ log(`Smoke Screen: ${srcName(it)} can't find ${FP(F).name}.`); return; }
     const d=damageHero(F,n,srcName(it)); if(!a.cmd&&has(a,'life')&&d>0) lifelink(a,d);
     if(d>0&&!a.cmd&&C.boss.relics.includes('stolenPurse')){ const p=FP(F); if(p.gold>0){ p.gold--; log(`Stolen Purse: ${p.name} loses 1 gold.`);} } }
@@ -2740,23 +2864,26 @@ function whyNot(F,inst,inBlock){
   if(cardCost(F,inst)>F.mana) return 'Not enough mana';
   if(inBlock && c.type!=='instant') return 'Only instants now';
   const fx=c.fx||{};
-  if((c.type==='equipment'||fx.pump||fx.mistwalk||fx.offering||fx.hammer||fx.untapOne||(c.art&&c.art.shieldNow)) && !F.field.length) return 'Needs a creature';
+  if((c.type==='equipment'||fx.pump||fx.mistwalk||fx.offering||fx.hammer||fx.untapOne||fx.hurtAlly||fx.healAllyFull||(c.art&&c.art.shieldNow)) && !F.field.length) return 'Needs a creature';
   if(fx.raise && !F.dead.length) return 'No creature of yours has died';
   if(fx.destroy){ const t=pickDestroy(F,fx.destroy); if(!t) return 'No valid enemy creature'; }
-  if(fx.cancelAttack && !inBlock) return 'Use it when the commander attacks';
-  if(fx.smoke && !inBlock) return 'Use it when the commander attacks';
+  if(fx.cancelAttack && !inBlock) return G.combat&&G.combat.pvp?'Use it when you are attacked':'Use it when the commander attacks';
+  if(fx.smoke && !inBlock) return G.combat&&G.combat.pvp?'Use it when you are attacked':'Use it when the commander attacks';
   if(fx.recall && !F.used.some(u=>u.id!=='recall'&&!HC[u.id].junk)) return 'Nothing to recall';
   return '';
 }
 function pickDestroy(F,d){
-  const B=G.combat.boss; const t=getTarget(F); let cr=B.field.find(c=>c.uid===t);
+  const FF=foeField(F); const t=getTarget(F); let cr=FF.find(c=>c.uid===t);
   const ok=c=>!d.maxAtk||effAtk(c)<=d.maxAtk;
-  if(cr&&ok(cr)) return cr; return B.field.filter(ok).sort((a,b)=>crValue(b)-crValue(a))[0]||null;
+  if(cr&&ok(cr)) return cr; return FF.filter(ok).sort((a,b)=>crValue(b)-crValue(a))[0]||null;
 }
-function playCard(i,fi){
+function playCard(i,fi){ const C=G.combat; const prev=C&&C.ctxF; try{ return playCard0(i,fi); } finally{ if(C) C.ctxF=prev||null; } }
+function playCard0(i,fi){
   const C=G.combat; if(!C||C.over) return false;
   const inBlock=C.phase==='block'; let F;
   if(inBlock){ F=C.fighters[fi===undefined?0:fi]; if(!F||F.out) return false; if(typeof TOWN!=='undefined'&&TOWN.on){ const pi=actingPi(); if(pi!=null && pi!==F.pi) return false; } } else { F=activeF(); if(!requireActiveHero()||!F||!inMainStep(C.step)) return false; }
+  if(inBlock&&C.pvp&&C.pending&&F.pi!==C.pending.defPi) return false;
+  C.ctxF=F;
   const inst=F.hand[i]; if(!inst) return false; const c=HC[inst.id];
   if(whyNot(F,inst,inBlock)) return false;
   if(inBlock&&C.pending){ const it=C.pending.items[C.sel||0]; if(it&&it.blk&&F.field.includes(it.blk)) F.ally=it.blk.uid; blockUnconfirm(F.pi); }
@@ -2808,9 +2935,13 @@ function resolveFx(F,inst,fx,inBlock){
   if(fx.block) F.block+=fx.block+R;
   if(fx.heal) healHero(F,fx.heal+R);
   if(fx.selfDmg) loseHp(F,fx.selfDmg,HC[inst.id].name);
-  if(fx.aoe){ const n=fx.aoe+R+qb(); B.field.slice().forEach(c=>damageCreature(c,n,{})); damageBoss(n,{src:HC[inst.id].name}); }
+  if(fx.hurtAlly){ const cr=pickHurtAlly(F,fx.hurtAlly+R); if(cr) damageCreature(cr,fx.hurtAlly+R,{src:HC[inst.id].name}); if(C.over) return; }
+  if(fx.hurtOwnAll){ let k=0; for(const c of F.field.slice()){ if(damageCreature(c,fx.hurtOwnAll,{src:HC[inst.id].name})>0) k++; if(C.over) return; } const dn=Math.min(fx.drawPerHurt||0,k); if(dn){ drawCards(F,dn); log(`${HC[inst.id].name}: ${p.name} draws ${dn}.`); } }
+  if(fx.healAllyFull){ const cr=(F.ally&&F.field.find(c=>c.uid===F.ally&&c.dmg>0))||F.field.slice().sort((a,b)=>b.dmg-a.dmg)[0]; if(cr && !tryProtect(cr,HC[inst.id].name)) healCreature(cr,cr.dmg,HC[inst.id].name); }
+  if(fx.bleed) giveBleed(F,fx.bleed+R,HC[inst.id].name);
+  if(fx.aoe){ const n=fx.aoe+R+qb(); foeField(F).slice().forEach(c=>damageCreature(c,n,{})); damageBoss(n,{src:HC[inst.id].name,byF:F}); }
   if(C.over) return;
-  if(fx.volley){ B.field.slice().forEach(c=>damageCreature(c,has(c,'fly')?2:1,{})); damageBoss(1,{}); }
+  if(fx.volley){ foeField(F).slice().forEach(c=>damageCreature(c,has(c,'fly')?2:1,{})); damageBoss(1,{byF:F}); }
   if(fx.tokens) for(let i=0;i<fx.tokens[0];i++) summon(F,TOKENS[fx.tokens[1]],{token:true});
   if(fx.pump){ const cr=getAlly(F); if(cr && !tryProtect(cr,HC[inst.id].name)){ const b=fx.pump.token&&cr.token?1:0; cr.temp.atk+=fx.pump.atk+b; cr.temp.hp+=fx.pump.hp+b; log(`${cr.name} gets +${fx.pump.atk+b}/+${fx.pump.hp+b}.`);} }
   if(fx.untapOne){ const cr=getAlly(F); if(cr && !tryProtect(cr,HC[inst.id].name)) cr.tapped=false; }
@@ -2819,16 +2950,16 @@ function resolveFx(F,inst,fx,inBlock){
   if(fx.untapAll) F.field.forEach(c=>{ if(!isImmune(c)) c.tapped=false; });
   if(fx.pumpAll) F.field.forEach(c=>{ if(!isImmune(c)) c.temp.atk+=fx.pumpAll; });
   if(fx.raise){ for(let i=0;i<fx.raise.n&&F.dead.length;i++){ const di=F.dead.pop(); const cr=summon(F,HC[di.id],{inst:di,noEtb:false,noHasteAttack:true}); cr.tapped=true; if(fx.raise.counter) cr.counters++; if(fx.raise.atk) cr.atkBonus+=fx.raise.atk; if(fx.raise.exile) cr.exileAfter=true; } }
-  if(fx.freeze){ B.field.filter(c=>!c.tapped&&!isImmune(c)).sort((a,b)=>crValue(b)-crValue(a)).slice(0,fx.freeze).forEach(c=>{ c.tapped=true; c.frozen=true; log(`${c.name} is pinned down.`); }); }
+  if(fx.freeze){ foeField(F).filter(c=>!c.tapped&&!isImmune(c)).sort((a,b)=>crValue(b)-crValue(a)).slice(0,fx.freeze).forEach(c=>{ c.tapped=true; c.frozen=true; log(`${c.name} is pinned down.`); }); }
   if(fx.counterShot){ let tc=null; if(inBlock&&C.pending){ const it=C.pending.items[C.sel||0]; if(it&&!it.a.cmd) tc=it.a; }
     if(tc) damageCreature(tc,fx.counterShot+R,{pierce:true}); else damageTarget(F,t,fx.counterShot+R,{pierce:true}); }
   if(fx.cancelAttack&&inBlock&&C.pending){ const it=C.pending.items[C.sel||0]||C.pending.items.find(x=>!x.cancel); if(it){ it.cancel=true; log(`${srcName(it)}'s attack is canceled.`);} }
   if(fx.smoke) { C.smoke=true; log('Smoke Screen: this turn, attacks deal no damage to heroes.'); }
-  if(fx.twin){ let kills=0; for(let k=0;k<2;k++){ const tt=k===0?t:getTarget(F); const target=B.field.find(c=>c.uid===tt); const before=target?1:0; damageTarget(F,tt,1+R,{}); if(target&&!crAlive(target)) kills++; if(C.over) return; } if(kills===2) drawCards(F,1); }
+  if(fx.twin){ let kills=0; for(let k=0;k<2;k++){ const tt=k===0?t:getTarget(F); const target=foeField(F).find(c=>c.uid===tt); const before=target?1:0; damageTarget(F,tt,1+R,{}); if(target&&!crAlive(target)) kills++; if(C.over) return; } if(kills===2) drawCards(F,1); }
   if(fx.mistwalk){ const cr=getAlly(F); if(cr && !tryProtect(cr,HC[inst.id].name)){ cr.mist=true; log(`${cr.name} slips into the mist.`);} }
   if(fx.offering){ const cr=getAlly(F,'weak'); if(cr && !tryProtect(cr,HC[inst.id].name)){ const n=effAtk(cr); log(`${p.name} sacrifices ${cr.name}.`); killCreature(cr,null); damageTarget(F,getTarget(F),n,{}); } }
   if(fx.bloodprice){ const k=Math.max(0,Math.min(fx.bloodprice,p.hp-3,HAND_MAX-F.hand.length,F.draw.length)); if(k){ loseHp(F,k,'Bloodprice'); drawCards(F,k);} }
-  if(fx.curse){ const tc=B.field.find(c=>c.uid===t); if(tc && tryProtect(tc,HC[inst.id].name)){} else if(tc) tc.curse+=fx.curse; else B.curse+=fx.curse; }
+  if(fx.curse){ const tc=foeField(F).find(c=>c.uid===t); if(tc && tryProtect(tc,HC[inst.id].name)){} else if(tc) tc.curse+=fx.curse; else if(!C.pvp) B.curse+=fx.curse; }
   if(fx.destroy){ const tc=pickDestroy(F,fx.destroy); if(tc && !tryProtect(tc,HC[inst.id].name)){ if(fx.destroy.exile) exileCreature(tc); else killCreature(tc,null);} }
   if(fx.shieldAll) F.field.forEach(c=>{ if(!isImmune(c)) c.shield+=fx.shieldAll; });
   if(fx.hammer){ const cr=getAlly(F); if(cr) damageTarget(F,t,effAtk(cr)+cr.shield+R,{}); }
@@ -2847,13 +2978,14 @@ function endHeroTurn(){
   if(C.step==='attack') declareAttack([]); if(C.over) return true;
   for(const cr of F.field.slice()){ const e=cr.def.eot; if(!e||cr.tapped) continue;
     if(e.wolfIfUntapped&&F.field.filter(c=>c.name==='Wolf').length<e.wolfIfUntapped) summon(F,TOKENS.wolf,{token:true});
-    if(e.pingIfUntapped){ const t=C.boss.field.slice().sort((a,b)=>hpLeft(a)-hpLeft(b))[0]; if(t) damageCreature(t,1,{pierce:true}); else damageBoss(1,{pierce:true,src:cr.name}); }
+    if(e.pingIfUntapped){ const t=foeField(F).slice().sort((a,b)=>hpLeft(a)-hpLeft(b))[0]; if(t) damageCreature(t,1,{pierce:true}); else damageBoss(1,{pierce:true,src:cr.name,byF:F}); }
     if(e.healIfUntapped){ const w=liveF().sort((a,b)=>FP(a).hp-FP(b).hp)[0]; if(w) healHero(w,e.healIfUntapped); }
     if(C.over) return true; }
   startHeroTurn(C.active+1); return true;
 }
 function retreat(){
   const C=G.combat, F=activeF(); if(!requireActiveHero()||!F) return false; const p=FP(F);
+  if(C.pvp){ log(`🏳 ${p.name} concedes the duel.`); F.out=true; F.retreated=true; pvpWin(foeOf(F)); return true; }
   F.out=true; F.retreated=true; F.field.slice().forEach(leavePlay); F.bench=F.field; F.field=[]; const l=Math.min(2,p.gold); p.gold-=l; log(`🏃 ${p.name} retreats (−${l} gold).`);
   if(liveF().length===0){ endCombat(null); return true; }
   startHeroTurn(C.active+1); return true;
@@ -2868,7 +3000,10 @@ function bossTurn(){
   C.bossCasts=[];
   const add=sc.mana+(B.ramp||0)+(B.relics.includes('crown')&&C.round>=4?1:0); B.manaPlayed=Math.min(B.manaCap,B.manaPlayed+add); B.mana=B.manaPlayed;
   bossDraw(); // 1 card per turn, same rule as the heroes
+  C.turnNo=(C.turnNo||0)+1;
   log(`— ${B.name}'s turn · ${B.mana} mana · ${B.hand.length} cards in hand —`);
+  if(B.bleed>0){ log(`🩸 ${B.name} bleeds for ${B.bleed}.`); B.hp-=B.bleed; checkBossDead(); if(C.over) return; }
+  for(const cr of B.field.slice()) if(cr.bleed>0){ damageCreature(cr,cr.bleed,{pierce:true,src:'Bleed'}); if(C.over) return; }
   if(B.relics.includes('dragonscale')&&C.round%3===0){ B.shield=Math.max(B.shield,3); log('Dragonscale refills.'); }
   if(B.relics.includes('ironWill')) B.shield=Math.min(4,B.shield+1);
   if(B.relics.includes('broodClutch')&&C.round%3===0) summonBoss(EC.whelp,{token:true,name:'Brood Whelp'});
@@ -2915,6 +3050,7 @@ function assignBlock(ai,uid){ // attacker index, hero creature uid (or '' to cle
   const C=G.combat; if(!C||C.phase!=='block') return false; const it=C.pending.items[ai]; if(!it) return false;
   if(!uid){ if(it.blk && !ownsCreature(it.blk)) return false; it.blk=null; return true; }
   const b=allHeroCreatures().find(c=>c.uid===uid); if(!b||!ownsCreature(b)) return false;
+  if(C.pvp&&b.owner!==C.pending.defPi) return false;
   if(!canBlock(b,it.a)) return false;
   if(it.blk && it.blk!==b && !ownsCreature(it.blk)) return false; // a teammate already blocks this attacker
   C.pending.items.forEach(x=>{ if(x.blk===b) x.blk=null; }); it.blk=b; blockUnconfirm(b.owner); return true;
@@ -2922,16 +3058,18 @@ function assignBlock(ai,uid){ // attacker index, hero creature uid (or '' to cle
 function blockUnconfirm(pi){ const C=G.combat; if(C&&C.pending&&C.pending.ok&&pi!=null) delete C.pending.ok[pi]; }
 function blockHasOptions(F){ // can this hero still do something in the block step?
   const C=G.combat; if(!C||!C.pending||!F||F.out) return false;
+  if(C.pvp&&F.pi!==C.pending.defPi) return false;
   if(F.field.some(b=>C.pending.items.some(it=>canBlock(b,it.a)&&(!it.blk||it.blk.owner===F.pi)))) return true;
   return F.hand.some(h=>HC[h.id].type==='instant'&&!whyNot(F,h,true));
 }
-function blockMultiConfirm(){ const C=G.combat; return !!(C&&typeof TOWN!=='undefined'&&TOWN.on&&C.fighters.filter(F=>!F.out).length>1); }
+function blockMultiConfirm(){ const C=G.combat; if(C&&C.pvp) return false; return !!(C&&typeof TOWN!=='undefined'&&TOWN.on&&C.fighters.filter(F=>!F.out).length>1); }
 function blockWaiting(){ // heroes who still have to confirm (heroes with nothing to block with are not waited on)
   const C=G.combat; if(!C||C.phase!=='block'||!C.pending) return []; const ok=C.pending.ok||{};
   return C.fighters.filter(F=>!F.out&&!ok[F.pi]&&blockHasOptions(F));
 }
 function confirmBlocksBy(){ // one player's Confirm blocks
   const C=G.combat; if(!C||C.phase!=='block'||!C.pending) return false;
+  if(C.pvp&&typeof TOWN!=='undefined'&&TOWN.on&&!TOWN.hotseat&&actingPi()!==C.pending.defPi) return false;
   if(!blockMultiConfirm()) return confirmBlocks();
   const pi=actingPi(); const F=C.fighters.find(x=>x.pi===pi); if(!F||F.out) return false;
   C.pending.ok=C.pending.ok||{}; if(C.pending.ok[pi]) return false;
@@ -2943,6 +3081,13 @@ function confirmBlocks(){
   const C=G.combat; if(!C||C.phase!=='block') return false; const P_=C.pending; C.pending=null;
   // (each block is logged as it resolves in fightPair)
   C.phase='resolving';
+  if(P_.resume==='pvp'){
+    C.phase='hero'; resolveAttacks(P_.items,'heroes'); if(C.over) return true;
+    const A=C.fighters.find(x=>x.pi===P_.atkPi), p=A&&FP(A);
+    if(A&&hasRelic(p,'swiftwind')&&!A.flags.swift){ const t=P_.items.map(it=>it.a).filter(c=>crAlive(c)&&c.tapped).sort((x,y)=>effAtk(y)-effAtk(x))[0]; if(t){ A.flags.swift=1; t.tapped=false; log(`Swiftwind Boots untap ${t.name}.`);} }
+    if(A&&P_.declare){ clearHeroTemps(A); C.step='main2'; }
+    return true;
+  }
   resolveAttacks(P_.items,'heroes');
   if(C.over) return true;
   C.phase='bossMain';
@@ -3102,7 +3247,7 @@ function cleanupFighter(F){
 function endCombat(won){
   const C=G.combat; if(!C||C.over) return; C.over=true; C.won=won; C.phase='over';
   const B=C.boss;
-  if(won===true) log(`🏆 ${B.name} is defeated!`); else if(won===false) log(`💀 The heroes are defeated by ${B.name}.`); else log('The heroes withdraw from the fight.');
+  if(C.pvp){} else if(won===true) log(`🏆 ${B.name} is defeated!`); else if(won===false) log(`💀 The heroes are defeated by ${B.name}.`); else log('The heroes withdraw from the fight.');
 }
 function leaveCombat(){
   const C=G.combat; if(!C||!C.over) return false; const B=C.boss, won=C.won;
@@ -3404,7 +3549,12 @@ if(typeof window!=='undefined'&&!window.__fitBfBound){
   window.addEventListener('resize', ()=>{ if(G&&G.combat) fitBattlefieldCards(); });
 }
 
+function pvpSeat(){ // GM30UI: practice duels on one screen: the seat follows whoever has to act
+  if(!(TOWN.on&&TOWN.hotseat&&G&&G.combat)) return; const C=G.combat;
+  if(C.phase==='block'&&C.pending&&C.pending.defPi!=null) TOWN.localPi=C.pending.defPi; else if(C.phase==='hero'){ const F=activeF(); if(F) TOWN.localPi=F.pi; }
+}
 function render(){
+  pvpSeat();
   const app=typeof document!=='undefined'&&document.getElementById('app'); if(!app) return;
   const keepHand=UI.handHover && !UI.forceHandRender ? app.querySelector('.combat-hand') : null;
   if(!keepHand) hideCardZoom(false);
@@ -3622,7 +3772,11 @@ function fieldHTML(items){
 
 function townHelpSeen(){ try{ return localStorage.getItem('thornhold_town_howto')==='1'; }catch(e){ return false; } }
 function townHelpRemember(){ try{ localStorage.setItem('thornhold_town_howto','1'); }catch(e){} }
-function combatCoach(C,F,myTurn){
+function combatCoach(C,F,myTurn){ const t=combatCoach0(C,F,myTurn); if(!C.pvp) return t;
+  if(C.over) return 'The duel is over. Tap Return to town.';
+  if(C.phase==='block'&&C.pending&&TOWN.localPi!==C.pending.defPi) return 'Your attackers are waiting while your opponent chooses blockers.';
+  return t.replace(/the boss's picture/g,"your opponent's picture").replace(/Tap the boss to target him/g,'Tap your opponent to target them').replace(/attack the boss/g,'attack your opponent').replace(/the boss/g,'your opponent'); }
+function combatCoach0(C,F,myTurn){
   if(C.over) return C.won===true?'You won! Tap Return to town.':'Defeated. Tap Return to town to try again.';
   if(F&&F.bloodAsk) return myTurn?'Bloodwell: choose Yes to pay 2 HP for 1 extra mana, or No.':`${FP(F).name} is deciding whether to pay 2 HP for Bloodwell mana.`;
   if(!myTurn&&F) return `It's ${FP(F).name}'s turn. Wait for them to play.`;
@@ -3648,6 +3802,18 @@ function combatCoach(C,F,myTurn){
   return `Tap a glowing card to play it. Tap the boss to target him. When you're ready, tap ${next}.`;
 }
 function howtoHTML(){
+  if(G&&G.combat&&G.combat.pvp) return `<div class="howto-ov"><div class="howto-card">
+    <h2>How to duel</h2>
+    <p class="howto-lead">Two heroes, ${PVP_HP} HP each. You take turns; the first player skips the first draw.</p>
+    <ol>
+      <li><b>First main:</b> you get <b>${BASE_MANA} mana</b> every turn plus your mana cards. Play <b>1 mana card</b> and cards from your hand. Tap your <b>opponent's picture</b> or one of their creatures to target it.</li>
+      <li><b>Combat:</b> tap your glowing creatures, then <b>Attack</b>. Your opponent chooses blockers. Unblocked attackers hit your opponent.</li>
+      <li><b>When you are attacked:</b> tap your creature, then the attacker it blocks (or drag it), cast ⚡ instants if you like, then <b>Confirm blocks</b>.</li>
+      <li><b>Second main</b>, then <b>End turn</b>. 🩸 <b>Bleed</b>: at the start of a hero's turn they lose 1 HP per bleed.</li>
+      <li>Bring your opponent to 0 HP to win. <b>Concede duel</b> gives up.</li>
+    </ol>
+    <button type="button" class="btn primary howto-gotit" data-a="townHelpClose">Got it</button>
+  </div></div>`;
   return `<div class="howto-ov"><div class="howto-card">
     <h2>How to fight</h2>
     <p class="howto-lead">Your turn has three parts, then the boss takes a turn.</p>
@@ -3692,6 +3858,7 @@ function blockUiClick(a,v){ // local-only selection; the actual block is sent as
   const minePi=TOWN.on?TOWN.localPi:undefined;
   if(a==='bBlk'){
     const b=allHeroCreatures().find(c=>c.uid===v); if(!b||!ownsCreature(b,minePi)) return true;
+    if(C.pvp&&b.owner!==C.pending.defPi) return true;
     const ai=C.pending.items.findIndex(it=>it.blk===b);
     if(UI.blkSel===v){ UI.blkSel=null; render(); return true; }
     if(ai>=0&&!UI.blkSel){ blkSend('bAssign', ai+':'); return true; } // tap again to undo
@@ -3774,8 +3941,12 @@ if(typeof window!=='undefined'&&!window.__blkBound){
   document.addEventListener('pointerup',up,true);
   document.addEventListener('pointercancel',up,true);
 }
+function pvpFoeView(C){ // the other hero shown in the commander's panel
+  const me=C.fighters.find(x=>x.pi===TOWN.localPi)||C.fighters[0], D=foeOf(me)||C.fighters[1], dp=FP(D);
+  return {cid:null, pvpFac:dp.fac, foeF:D, name:dp.name, icon:'⚔️', hp:dp.hp, maxHp:dp.maxHp, shield:0, atk:0, curse:0, temp:0, manaPlayed:D.mana, manaCap:0, hand:D.hand, deck:D.draw, relics:[], arts:[], field:D.field, bleed:D.bleed||0, block:D.block};
+}
 function renderCombat(){
-  const C=G.combat, B=C.boss; const F=activeF();
+  const C=G.combat, B=C.pvp?pvpFoeView(C):C.boss; const F=activeF();
   const tg=F?getTarget(F):null;
   const myF=TOWN.on?C.fighters[TOWN.localPi]:null;
   const myTurn=!(!F||(TOWN.on&&F.pi!==TOWN.localPi));
@@ -3784,18 +3955,21 @@ function renderCombat(){
   else if(UI.blkSel&&!allHeroCreatures().some(b=>b.uid===UI.blkSel&&!b.tapped)) UI.blkSel=null;
   const blkIdx={}; if(blocking) C.pending.items.forEach((it,i)=>{ if(it.blk) blkIdx[it.blk.uid]=i; });
   let h=`<div class="overlay combat-ov"><div class="modal combat-modal${blocking?' blocking':''}${blocking&&UI.blkSel?' blk-picking':''}"><div class="combat-table">`;
-  const bsrc=artForBoss(B.cid);
-  const bossBonus=B.relics.map(r=>relicChip(r,true)).join('')+B.arts.map(a=>{ const asrc=artForEnemy(a); return `<span class="chip${asrc?' artchip':''}" title="${esc(EC[a].text)}"${asrc?` data-zoom="${esc(asrc)}" data-a="zoom" data-v="${esc(asrc)}"`:''}>${asrc?`<img src="${esc(asrc)}" alt="">`:''}<span class="chip-name">⚙️ ${esc(EC[a].name)}</span></span>`; }).join('');
+  const bsrc=C.pvp?artForHeroFac(B.pvpFac):artForBoss(B.cid);
+  const bossBonus=C.pvp?fighterBonusHTML(B.foeF).replace(/<span class="chip base-mana[^>]*>[^<]*<\/span>/,''):B.relics.map(r=>relicChip(r,true)).join('')+B.arts.map(a=>{ const asrc=artForEnemy(a); return `<span class="chip${asrc?' artchip':''}" title="${esc(EC[a].text)}"${asrc?` data-zoom="${esc(asrc)}" data-a="zoom" data-v="${esc(asrc)}"`:''}>${asrc?`<img src="${esc(asrc)}" alt="">`:''}<span class="chip-name">⚙️ ${esc(EC[a].name)}</span></span>`; }).join('');
   const bossGlow=(TOWN.on&&myTurn&&!C.over&&C.phase!=='block'&&C.step!=='attack')?' coach-glow':'';
   const cmdI=blocking?C.pending.items.findIndex(it=>it.a.cmd):-1;
   const bossAttrs=cmdI>=0?`data-a="bPick" data-v="${cmdI}" data-atk="${cmdI}" style="--bc:${blkColor(cmdI)}"`:`data-a="cTarget" data-v="boss"`;
   h+=`<div class="bosspanel"><div class="bossbox ${tg==='boss'?'tgt':''}${bossGlow}${cmdI>=0?' attacking'+(blkDroppable(cmdI)?' droppable':''):''}" ${bossAttrs}>${cmdI>=0?`<span class="blk-badge atk">⚔${cmdI+1}</span>`:''}${bsrc?`<img class="boss-art" src="${esc(bsrc)}" alt="${esc(B.name)}" data-zoom="${esc(bsrc)}">`:''}<div><div class="bname">${B.icon} ${esc(B.name)}</div>
-   <div class="bar"><i style="width:${Math.max(0,B.hp)/B.maxHp*100}%"></i></div><div class="bstats"><span class="bstats-full">❤ ${Math.max(0,B.hp)}/${B.maxHp} ${B.shield?`· 🛡 Shield ${B.shield}`:''} · ⚔ ATK ${Math.max(0,B.atk-B.curse+B.temp)} · 💧 ${B.manaPlayed} mana in play (max ${B.manaCap}) · ✋ ${B.hand.length} · deck ${B.deck.length}</span><span class="bstats-short">❤ ${Math.max(0,B.hp)}/${B.maxHp}${B.shield?` · 🛡 ${B.shield}`:''} · ⚔ ${Math.max(0,B.atk-B.curse+B.temp)} · 💧 ${B.manaPlayed}/${B.manaCap} · ✋ ${B.hand.length} · deck ${B.deck.length}</span></div></div></div>
+   <div class="bar"><i style="width:${Math.max(0,B.hp)/B.maxHp*100}%"></i></div><div class="bstats">${C.pvp?`<span>❤ ${Math.max(0,B.hp)}/${B.maxHp} · 🛡 ${B.block} · 💧 ${B.manaPlayed} mana · ✋ ${B.hand.length} · deck ${B.deck.length}${B.bleed?` · <b class="bleed">🩸 Bleed ${B.bleed}</b>`:''}</span>`:''}<span class="bstats-full"${C.pvp?' hidden':''}>❤ ${Math.max(0,B.hp)}/${B.maxHp} ${B.shield?`· 🛡 Shield ${B.shield}`:''} · ⚔ ATK ${Math.max(0,B.atk-B.curse+B.temp)} · 💧 ${B.manaPlayed} mana in play (max ${B.manaCap}) · ✋ ${B.hand.length} · deck ${B.deck.length}${B.bleed?` · 🩸 Bleed ${B.bleed}`:''}</span><span class="bstats-short"${C.pvp?' hidden':''}>❤ ${Math.max(0,B.hp)}/${B.maxHp}${B.shield?` · 🛡 ${B.shield}`:''} · ⚔ ${Math.max(0,B.atk-B.curse+B.temp)} · 💧 ${B.manaPlayed}/${B.manaCap} · ✋ ${B.hand.length} · deck ${B.deck.length}${B.bleed?` · 🩸 ${B.bleed}`:''}</span></div></div></div>
    ${bossBonus?`<div class="boss-relics">${bossBonus}</div>`:''}
    <div class="clog">${C.log.slice(0,40).map(l=>`<div>${esc(l)}</div>`).join('')}</div></div>`;
   // phase banner
   let ph='';
-  if(C.over) ph=`<b>${C.won===true?'🏆 Victory!':C.won===false?'💀 Defeat':'Withdrawn'}</b> <button class="btn primary" data-a="leave">${TOWN.on?'Return to town':'Continue'}</button>`;
+  const pvpWon=C.pvp&&C.over?(TOWN.hotseat?null:C.winnerPi===TOWN.localPi):null;
+  if(C.over&&C.pvp) ph=`<b>${C.winnerPi==null?'Duel over':TOWN.hotseat?'🏆 '+esc(FP(C.fighters.find(x=>x.pi===C.winnerPi)).name)+' wins!':pvpWon?'🏆 You win the duel!':'💀 You lost the duel'}</b> <button class="btn primary" data-a="leave">${TOWN.on?'Return to town':'Continue'}</button>`;
+  else if(C.over) ph=`<b>${C.won===true?'🏆 Victory!':C.won===false?'💀 Defeat':'Withdrawn'}</b> <button class="btn primary" data-a="leave">${TOWN.on?'Return to town':'Continue'}</button>`;
+  else if(C.phase==='block'&&C.pvp&&C.pending){ const atkN=FP(C.fighters.find(x=>x.pi===C.pending.atkPi)).name, defN=FP(C.fighters.find(x=>x.pi===C.pending.defPi)).name; ph=TOWN.localPi===C.pending.defPi?`<b>${esc(atkN)} attacks you!</b><span class="phase-hint"> Click your creature, then the attacker it blocks (or drag it). Unblocked attackers hit you. You can cast ⚡ instants now. Then confirm.</span>`:`<b>You attack ${esc(defN)}.</b><span class="phase-hint"> Waiting for ${esc(defN)} to choose blockers…</span>`; }
   else if(C.phase==='block') ph=`<b>${esc(B.name)} attacks!</b><span class="phase-hint"> Click your creature, then the attacker it blocks (or drag it onto the attacker). Click it again to undo. Blockers deal their ATK back. You can cast ⚡ instants now. Then confirm.</span>`;
   else if(F&&C.step==='attack') ph=`<b>${esc(FP(F).name)}: combat.</b>`+(myTurn?`<span class="phase-hint"> Click your untapped creatures to choose attackers (they tap and can't block his next attack), then attack or skip.</span>`:`<span class="phase-hint"> Waiting for ${esc(FP(F).name)} to attack.</span>`);
   else if(F&&C.step==='main2') ph=`<b>${esc(FP(F).name)}: second main.</b>`+(myTurn?`<span class="phase-hint"> Play more cards, then End turn. You may play only 1 mana card per turn.</span>`:`<span class="phase-hint"> Waiting for ${esc(FP(F).name)} to play.</span>`);
@@ -3808,20 +3982,23 @@ function renderCombat(){
   const myCreatures=(list)=> minePi==null?list:list.filter(b=>b.owner===minePi);
   const foeCards=B.field.map(c=>{
     const ai=blocking?C.pending.items.findIndex(it=>it.a===c):-1;
+    if(ai<0&&C.pvp&&blocking&&blkIdx[c.uid]!=null){ const bi=blkIdx[c.uid]; return crHTML(c,{cls:'blocking',badge:`<span class="blk-badge blk" style="--bc:${blkColor(bi)}">🛡${bi+1}</span>`,attrs:`data-blk="${c.uid}" style="--bcb:${blkColor(bi)}"`}); }
     if(ai<0) return crHTML(c,{tgt:tg===c.uid,attrs:`data-a="cTarget" data-v="${c.uid}"`});
     return crHTML(c,{tgt:tg===c.uid,cls:'attacking'+(blkDroppable(ai)?' droppable':''),badge:`<span class="blk-badge atk">⚔${ai+1}</span>`,attrs:`data-a="bPick" data-v="${ai}" data-atk="${ai}" style="--bc:${blkColor(ai)}"`}); });
-  h+=`<div class="combat-fields${C.fighters.length>1?' multi':''}"><div class="battle-row is-foe"><div class="muted">Boss battlefield · ${esc(B.name)} <span class="wide-hint">${blocking?'(attackers are numbered)':'(click to target)'}</span></div>${fieldHTML(foeCards)}</div>`;
+  h+=`<div class="combat-fields${C.fighters.length>1?' multi':''}"><div class="battle-row is-foe"><div class="muted">${C.pvp?`Opponent's battlefield · ${esc(B.name)}`:`Boss battlefield · ${esc(B.name)}`} <span class="wide-hint">${blocking?'(attackers are numbered)':'(click to target)'}</span></div>${fieldHTML(foeCards)}</div>`;
   if(blocking){
     h+=`<div class="panel respond blockbar">${C.pending.items.map((it,i)=>`<div class="blk-item${it.blk?' is-blocked':''}${it.cancel?' cancel':''}${blkDroppable(i)?' droppable':''}" style="--bc:${blkColor(i)}" data-a="bPick" data-v="${i}" data-atk-strip="${i}"><span class="blk-num">⚔${i+1}</span> <b>${esc(srcName(it))}</b> ${atkOf(it)} ATK${!it.a.cmd&&has(it.a,'fly')?' · Flying':''}${!it.a.cmd&&has(it.a,'trample')?' · Trample':''} → ${esc(FP(it.tgt).name)} · ${it.blk?`<span class="blk-by">🛡${i+1} ${esc(it.blk.name)}</span>`:'<i>unblocked</i>'}</div>`).join('')}</div>`;
   }
   // player battlefields; two or more sit side by side on desktop so cards aren't cut off
   if(C.fighters.length>1) h+=`<div class="hero-fields">`;
-  C.fighters.forEach((Fx,fi)=>{ const p=FP(Fx); const isA=F===Fx; const mine=!TOWN.on||Fx.pi===TOWN.localPi;
-    const label=(C.fighters.length>1?`${esc(p.name)}'s battlefield`:'Your battlefield')+`<span class="field-stats"> · ❤ ${p.hp}/${p.maxHp} · 🛡 ${Fx.block} · 💧 ${Fx.mana} mana · draw ${Fx.draw.length} · mana deck ${(Fx.manaDraw&&Fx.manaDraw.length)||0}</span>`;
+  C.fighters.forEach((Fx,fi)=>{ if(C.pvp&&TOWN.on&&Fx.pi!==TOWN.localPi) return; const p=FP(Fx); const isA=F===Fx; const mine=!TOWN.on||Fx.pi===TOWN.localPi;
+    const label=(C.fighters.length>1?`${esc(p.name)}'s battlefield`:'Your battlefield')+`<span class="field-stats"> · ❤ ${p.hp}/${p.maxHp} · 🛡 ${Fx.block} · 💧 ${Fx.mana} mana · draw ${Fx.draw.length} · mana deck ${(Fx.manaDraw&&Fx.manaDraw.length)||0}${Fx.bleed?` · <b class="bleed">🩸 Bleed ${Fx.bleed}</b>`:''}</span>`;
     const cards=Fx.field.map(c=>{ let attrs='', cls='', badge='';
       if(blocking){ const bi=blkIdx[c.uid];
         if(bi!=null){ cls+=' blocking'; badge=`<span class="blk-badge blk" style="--bc:${blkColor(bi)}">🛡${bi+1}</span>`; }
-        const able=mine&&C.pending.items.some(it=>canBlock(c,it.a));
+        const able=mine&&(!C.pvp||Fx.pi===C.pending.defPi)&&C.pending.items.some(it=>canBlock(c,it.a));
+        const myAtk=C.pvp?C.pending.items.findIndex(it=>it.a===c):-1;
+        if(myAtk>=0) return crHTML(c,{cls:'attacking',badge:`<span class="blk-badge atk">⚔${myAtk+1}</span>`,attrs:`data-atk="${myAtk}" style="--bc:${blkColor(myAtk)}"`});
         if(mine&&(able||bi!=null)){ attrs=`data-a="bBlk" data-v="${c.uid}" data-blk="${c.uid}"`; if(able) cls+=' can-blk'; if(UI.blkSel===c.uid) cls+=' blk-sel'; }
         else attrs=`data-blk="${c.uid}"`;
         if(bi!=null) attrs+=` style="--bcb:${blkColor(bi)}"`;
@@ -3837,7 +4014,7 @@ function renderCombat(){
   const showHand=!TOWN.on||(F&&F.pi===TOWN.localPi);
   h+=`<div class="combat-hand">${showHand&&F?fighterBonusHTML(F):''}`;
   if(F&&!C.over&&!showHand){
-    h+=`<div class="row hand-actions waiting"><span class="muted">It's ${esc(FP(F).name)}'s turn. Your hand is hidden from your teammate, and theirs is hidden from you.</span></div>`;
+    h+=`<div class="row hand-actions waiting"><span class="muted">It's ${esc(FP(F).name)}'s turn. ${C.pvp?'Your hand is hidden from your opponent, and theirs from you.':'Your hand is hidden from your teammate, and theirs is hidden from you.'}</span></div>`;
   } else if(F&&!C.over){
     if(C.step==='attack'){ const n=Object.values(F.atkSel).filter(x=>x).length; const canAtk=F.field.some(c=>!c.tapped); h+=`<div class="row hand-actions"><button class="btn danger${n>0?' glow':''}" data-a="cDeclare">⚔️ Attack with ${n} creature${n===1?'':'s'}</button><button class="btn${canAtk?'':' primary'} glow" data-a="cSkip">Don't attack</button></div>`; }
     else {
@@ -3845,16 +4022,18 @@ function renderCombat(){
       F.hand.forEach((x,i)=>{ const w=whyNot(F,x,false); h+=cardHTML(x,{F,play:!w,cant:!!w,why:w,attrs:`style="--i:${i}"${w?'':` data-a="cPlay" data-v="${i}"`}`}); });
       if(!F.hand.length) h+=`<i class="muted">No cards in hand${F.draw.length?' — you draw 1 next turn':' and your deck is empty'}.</i>`;
       h+=`</div></div><div class="hand-block"><div class="muted">Mana hand (play 1 per turn${F.manaThisTurn?' — already played this turn':''}) · mana deck ${(F.manaDraw&&F.manaDraw.length)||0}:</div><div class="cards mana-row">${F.manaHand.map((id,i)=>manaCardHTML(id,{play:!F.manaThisTurn,cant:F.manaThisTurn,attrs:F.manaThisTurn?'':`data-a="cMana" data-v="${i}"`})).join('')||`<i class="muted">${(F.manaDraw&&F.manaDraw.length)?'mana deck still has cards':'no mana left'}</i>`}</div></div></div>`;
-      h+=`<div class="row hand-actions"><button class="btn primary glow" data-a="${C.step==='main1'?'cCombat':'cEnd'}">${C.step==='main1'?'Combat ▶':'End turn ▶'}</button>${hasRelic(FP(F),'bloodPact')?`<button class="btn" data-a="cPact" ${F.flags.pact||FP(F).hp<=2?'disabled':''}>Blood Pact: 2 HP → 1 mana</button>`:''}${F.field.filter(c=>c.def.sacMana).map(c=>`<button class="btn small" data-a="cSac" data-v="${c.uid}">Sacrifice ${esc(c.name)} for 1 mana</button>`).join('')}<button class="btn small" data-a="cRetreat">Retreat (−2 gold)</button></div>`;
+      h+=`<div class="row hand-actions"><button class="btn primary glow" data-a="${C.step==='main1'?'cCombat':'cEnd'}">${C.step==='main1'?'Combat ▶':'End turn ▶'}</button>${hasRelic(FP(F),'bloodPact')?`<button class="btn" data-a="cPact" ${F.flags.pact||FP(F).hp<=2?'disabled':''}>Blood Pact: 2 HP → 1 mana</button>`:''}${F.field.filter(c=>c.def.sacMana).map(c=>`<button class="btn small" data-a="cSac" data-v="${c.uid}">Sacrifice ${esc(c.name)} for 1 mana</button>`).join('')}<button class="btn small" data-a="cRetreat">${C.pvp?'Concede duel':'Retreat (−2 gold)'}</button></div>`;
     }
   }
   if(C.phase==='block'&&!C.over){
     C.fighters.forEach((Fx,fi)=>{ if(Fx.out) return;
       if(TOWN.on&&Fx.pi!==TOWN.localPi) return;
+      if(C.pvp&&C.pending&&Fx.pi!==C.pending.defPi) return;
       const inst=Fx.hand.map((x,i)=>({x,i})).filter(o=>HC[o.x.id].type==='instant');
       if(inst.length) h+=`<div class="muted">Instants (${Fx.mana} mana left):</div><div class="cards">${inst.map(o=>{ const w=whyNot(Fx,o.x,true); return cardHTML(o.x,{F:Fx,play:!w,cant:!!w,why:w,attrs:w?'':`data-a="bInstant" data-v="${fi}:${o.i}"`}); }).join('')}</div>`;
     });
-    if(C.pending) h+=blockActionsHTML(C);
+    if(C.pending&&C.pvp&&TOWN.on&&TOWN.localPi!==C.pending.defPi) h+=`<div class="row hand-actions blk-actions"><button class="btn blk-waiting" disabled>⏳ Waiting for ${esc(FP(C.fighters.find(x=>x.pi===C.pending.defPi)).name)} to block…</button></div>`;
+    else if(C.pending) h+=blockActionsHTML(C);
   }
   h+=`</div>`;
   h+=bloodwellPromptHTML(C);
@@ -3951,7 +4130,7 @@ if(typeof location!=='undefined' && new URLSearchParams(location.search).has('em
 })();
 /* ---- end sound hooks ---- */
 function townPost(msg){ if(typeof window==='undefined'||!window.parent||window.parent===window) return; window.parent.postMessage(Object.assign({source:'thornhold-battle'}, msg), '*'); }
-function townMaybeResult(){ if(G&&G.combat&&G.combat.over&&TOWN.lastWon===null){ TOWN.lastWon=G.combat.won; townPost({k:'result', won:TOWN.lastWon, mana:G.combat.fighters.map(F=>({pi:F.pi, used:F.manaIn.map(x=>x.id)}))}); } }
+function townMaybeResult(){ if(G&&G.combat&&G.combat.over&&TOWN.lastWon===null){ TOWN.lastWon=G.combat.pvp?(TOWN.hotseat?null:G.combat.winnerPi===TOWN.localPi):G.combat.won; townPost({k:'result', won:TOWN.lastWon, mana:G.combat.fighters.map(F=>({pi:F.pi, used:F.manaIn.map(x=>x.id)}))}); } }
 function townApply(a,v,fromPi){ act(a,v,fromPi); townMaybeResult(); }
 function townClick(a,v){
   if(a==='townHelp'){ TOWN.help=true; render(); return; }
@@ -3962,6 +4141,7 @@ function townClick(a,v){
     if(G&&G.combat) act('leave');
     render(); return;
   }
+  pvpSeat();
   if(TOWN.role==='client'){ townPost({k:'act', a, v, pi:TOWN.localPi}); return; }
   act(a,v,TOWN.localPi);
   if(TOWN.role==='host') townPost({k:'act', a, v, pi:TOWN.localPi});
@@ -3969,7 +4149,7 @@ function townClick(a,v){
 }
 if(typeof window!=='undefined'){
   window.TownFight={
-    start(cfg){ if(G&&G.combat&&!TOWN.closed) return; TOWN.role=cfg.role||'solo'; TOWN.localPi=cfg.localPi||0; TOWN.closed=false; TOWN.lastWon=null; TOWN.help=!townHelpSeen(); startTownFight(cfg); render(); },
+    start(cfg){ if(G&&G.combat&&!TOWN.closed) return; TOWN.role=cfg.role||'solo'; TOWN.localPi=cfg.localPi||0; TOWN.hotseat=!!cfg.hotseat; TOWN.closed=false; TOWN.lastWon=null; TOWN.help=!townHelpSeen(); startTownFight(cfg); render(); },
     apply(a,v,fromPi){ townApply(a,v,fromPi); },
     getState(){ return G; },
     setState(s){ G=s; render(); },
@@ -3984,7 +4164,7 @@ if(typeof window!=='undefined'){
 if(typeof document!=='undefined'){
   document.addEventListener('click',e=>{ const el=e.target.closest('[data-a]'); if(!el) return; e.stopPropagation(); if(UI.blkDragEnd&&Date.now()-UI.blkDragEnd<400) return; if(blockUiClick(el.dataset.a, el.dataset.v)) return; if(TOWN.on) townClick(el.dataset.a, el.dataset.v); else act(el.dataset.a, el.dataset.v); });
   document.addEventListener('input',e=>{ const t=e.target; if(t&&t.dataset&&t.dataset.name!==undefined) UI.setup.names[+t.dataset.name]=t.value||('Player '+(+t.dataset.name+1)); });
-  window.TH={get G(){return G;}, forgeReveal, act, newGame, startTownFight, setSeed, render, reachable, getActions, activeF, HC, P, callTargets, showCardZoom, hideCardZoom, TOWN, awakenToUrsanox, damageCreature, canAwaken, exileHighestUntilLeave};
+  window.TH={get G(){return G;}, townClick, forgeReveal, act, newGame, startTownFight, setSeed, render, reachable, getActions, activeF, HC, P, callTargets, showCardZoom, hideCardZoom, TOWN, awakenToUrsanox, damageCreature, canAwaken, exileHighestUntilLeave};
   const boot=()=>{ ensureZoom(); if(TOWN.on){ document.body.classList.add('embed'); townPost({k:'ready'}); } render(); };
   document.addEventListener('DOMContentLoaded', boot);
   if(document.readyState!=='loading') boot();

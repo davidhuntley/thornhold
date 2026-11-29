@@ -259,3 +259,14 @@ label.mana-auto{display:flex;gap:8px;align-items:center;justify-content:center;m
 .dd-list{max-height:22vh;overflow:auto}
 .dd-pick{display:flex;flex-direction:column;gap:10px;margin:6px 0}
 .dd-pick .btn{font-size:16px;padding:12px}
+.testtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#7a2a2a;color:#fff;font-size:11px;letter-spacing:.05em;vertical-align:middle}
+.testpick{display:flex;gap:8px;align-items:center;margin:6px 0 2px}
+.bp-filters{display:flex;flex-direction:column;gap:6px;margin:0 0 8px;padding:8px;border:1px solid #6b4f2a;border-radius:8px;background:rgba(0,0,0,.2)}
+.bp-filters input[type=search]{width:100%;box-sizing:border-box;padding:6px 9px;border-radius:6px;border:1px solid #8a6a3a;background:#1c140c;color:#f3e6c8;font:inherit}
+.bp-frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bp-frow select{flex:1 1 30%;min-width:0;padding:4px;border-radius:6px;border:1px solid #8a6a3a;background:#1c140c;color:#f3e6c8;font:inherit;font-size:13px}
+.bp-fcheck{display:flex;gap:6px;align-items:center;font-size:13px}
+.bp-fcount{margin-left:auto}
+.bp-mini[hidden]{display:none!important}
+.bp-fcheck{flex:1 1 auto;white-space:nowrap;margin:0}
+.bp-fcheck input{width:auto!important;margin:0;flex:none}
