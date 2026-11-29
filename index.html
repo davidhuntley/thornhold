@@ -1498,7 +1498,7 @@ hc('vexmora','Vexmora, the Pale Queen','creature','creature',6,9,'Legendary 5/5.
 hc('shadowBolt','Shadow Bolt','spell','spell',1,1,'Deal 3 damage. Lose 1 HP.',{fx:{dmg:3,selfDmg:1}});
 hc('siphon','Siphon','spell','spell',1,1,'Deal 2 damage. Heal 1.',{fx:{dmg:2,heal:1}});
 hc('offering','Offering','instant','spell',0,2,'Instant. Sacrifice your chosen creature: deal damage equal to its ATK to your target.',{fx:{offering:1}});
-hc('bloodprice','Bloodprice','spell','spell',1,2,'Pay up to 3 HP: draw that many cards (up to your hand space).',{fx:{bloodprice:3}});
+hc('bloodprice','Bloodprice','spell','spell',1,2,'Pay up to 3 HP: draw that many cards (up to your hand space, and you can\'t go below 3 HP this way).',{fx:{bloodprice:3}});
 hc('drainLife','Drain Life','spell','spell',2,4,'Deal 4 damage. Heal 4.',{fx:{dmg:4,heal:4}});
 hc('curseWeak','Curse of Weakness','spell','spell',1,3,'Your target gets -2 ATK for the rest of this fight.',{fx:{curse:2}});
 hc('corruption','Corruption','spell','spell',2,4,'Deal 2 damage to every enemy. Lose 1 HP.',{fx:{aoe:2,selfDmg:1}});
@@ -1521,7 +1521,7 @@ hc('runesmith','Runesmith','creature','creature',2,4,'2/3. Start of your turn: y
 hc('ironclad','Ironclad Charger','creature','creature',4,5,'4/4. Armor 1, Trample. +1 ATK for each equipment attached to it.',{c:{atk:4,hp:4,armor:1,kw:{trample:1},eqAtk:1}});
 hc('runeguard','Runeguard Captain','creature','creature',4,5,'3/5. Vigilance. Your other creatures with Shield get +1 ATK.',{c:{atk:3,hp:5,kw:{vig:1},shieldLord:1}});
 hc('steamTank','Steam Tank','creature','creature',3,6,'Artifact creature 3/5. Armor 1, Trample.',{c:{atk:3,hp:5,armor:1,kw:{trample:1}},strong:1});
-hc('thane','Thane of the Hold','creature','creature',3,6,'3/4. Armor 1. Your other creatures get +1 ATK.',{c:{atk:3,hp:4,armor:1,lord:1},strong:1,max:1});
+hc('thane','Thane of the Hold','creature','creature',3,6,'3/4. Armor 1. Your other creatures get +1 ATK. Max 1 copy.',{c:{atk:3,hp:4,armor:1,lord:1},strong:1,max:1});
 hc('brokk','Brokk Stonefather','creature','creature',6,9,'Legendary 5/8. Taunt, Armor 1, Shield 3. Your equipment costs 0.',{c:{atk:5,hp:8,armor:1,shield:3,kw:{taunt:1},brokk:1},legend:1});
 hc('axeSwing','Axe Swing','spell','spell',1,1,'Deal 3 damage.',{fx:{dmg:3}});
 hc('headbutt','Headbutt','spell','spell',1,1,'Deal 2 damage. Gain 2 Block.',{fx:{dmg:2,block:2}});
@@ -1573,8 +1573,8 @@ hc('ursanox','Ursanox, the Moonbound Bear','creature','creature',0,0,'Godly Crea
 hc('bloodboundAcolyte','Bloodbound Acolyte','creature','creature',2,3,'1/4. When Bloodbound Acolyte takes damage, heal another allied creature for that much.',{c:{atk:1,hp:4,onDmg:{healOther:1}},typeline:'Creature — Acolyte',blood:1});
 hc('veinTornBrute','Vein-Torn Brute','creature','creature',4,5,'3/7. Taunt. Whenever Vein-Torn Brute takes damage, create a Crimson Spawnling.',{c:{atk:3,hp:7,kw:{taunt:1},onDmg:{spawn:1}},typeline:'Creature — Brute',blood:1});
 hc('ritualOpenWound','Ritual of the Open Wound','spell','spell',1,1,'Deal 2 damage to your own creature. Draw 2 cards.',{fx:{hurtAlly:2,draw:2},typeline:'Spell — Dark',blood:1});
-hc('bloodDemonLord','Blood Demon Lord','creature','creature',6,8,'5/5. Blood Demon Lord gets +1/+1 for each Blood Demon you control. When a Blood Demon dies, a chosen opponent gains 1 bleed.',{c:{atk:5,hp:5,demonLord:1,demonDeathBleed:1},tags:['bloodDemon'],strong:1,typeline:'Creature — Blood Demon',blood:1});
-hc('woundFedHorror','Wound-Fed Horror','creature','creature',3,4,'1/1. Wound-Fed Horror gets +1/+1 for each damage marked on it (up to +3/+3).',{c:{atk:1,hp:1,woundGrow:3},typeline:'Creature — Horror',blood:1});
+hc('bloodDemonLord','Blood Demon Lord','creature','creature',6,8,'5/5. Blood Demon Lord gets +1/+1 for each other Blood Demon you control. When a Blood Demon dies, a chosen opponent gains 1 bleed.',{c:{atk:5,hp:5,demonLord:1,demonDeathBleed:1},tags:['bloodDemon'],strong:1,typeline:'Creature — Blood Demon',blood:1});
+hc('woundFedHorror','Wound-Fed Horror','creature','creature',3,4,'1/3. Whenever Wound-Fed Horror takes damage, Wound-Fed Horror gets +1/+0 until this fight ends.',{c:{atk:1,hp:3,woundAtk:1},typeline:'Creature — Horror',blood:1});
 hc('lifeFromHurt','Life from Hurt','instant','spell',2,3,'Instant. Heal your chosen creature equal to the damage marked on it.',{fx:{healAllyFull:1},typeline:'Instant — Dark',blood:1});
 hc('openVein','Open Vein','spell','spell',2,3,'Deal 1 damage to each creature you control. Draw a card for each creature damaged this way, up to 3.',{fx:{hurtOwnAll:1,drawPerHurt:3},typeline:'Spell — Dark',blood:1});
 hc('painScribe','Pain Scribe','creature','creature',2,3,'1/3. When Pain Scribe takes damage, draw a card. This can happen only once per turn.',{c:{atk:1,hp:3,onDmg:{drawOnce:1}},typeline:'Creature — Scribe',blood:1});
@@ -1788,7 +1788,7 @@ ec('mnDeepWyrm','Deepfire Wyrm','creature',6,'5/5. Flying, Trample.',{c:{atk:5,h
 ec('mnChampion','Slagjaw Champion','creature',7,'6/6. Double Attack, Trample.',{c:{atk:6,hp:6,kw:{twice:1,trample:1}}});
 ec('mnBrawlerTok','Pit Brawler','creature',0,'2/2 token.',{c:{atk:2,hp:2},token:1});
 ec('mnRockToss','Rock Toss','spell',1,'Deal 2 damage to a hero or creature.',{fx:{hit:2}});
-ec('mnSlagArmor','Slag Armor','spell',2,'He gains Shield 3.',{fx:{shieldSelf:3}});
+ec('mnSlagArmor','Slag Armor','spell',2,'He gains Shield 3 (max Shield 6).',{fx:{shieldSelf:3}});
 ec('mnNightShift','Call the Night Shift','spell',3,'Create two 2/2 Pit Brawlers.',{fx:{summon:{id:'mnBrawlerTok',n:2}}});
 ec('mnRoar',"Foreman's Roar",'spell',2,'Before he attacks: his creatures get +1 ATK and Trample this turn.',{fx:{boost:{atk:1,kw:'trample'}}});
 ec('mnCaveIn','Cave-In','spell',3,'Deal 1 damage to every hero creature.',{fx:{aoeCre:1}});
@@ -1823,7 +1823,7 @@ ec('rnWraith','Hollow Wraith','creature',4,'3/3. Flying, Deathtouch.',{c:{atk:3,
 ec('rnRevenant','Crowned Revenant','creature',7,'5/6. Flying, Lifelink, Double Attack.',{c:{atk:5,hp:6,kw:{fly:1,life:1,twice:1}}});
 ec('rnServantTok','Bone Servant','creature',0,'2/1 token.',{c:{atk:2,hp:1},token:1});
 ec('rnGraveBolt','Grave Bolt','spell',1,'Deal 2 damage to a hero or creature.',{fx:{hit:2}});
-ec('rnWard','Hollow Ward','spell',2,'He gains Shield 3.',{fx:{shieldSelf:3}});
+ec('rnWard','Hollow Ward','spell',2,'He gains Shield 3 (max Shield 6).',{fx:{shieldSelf:3}});
 ec('rnServants','Rise, Servants','spell',3,'Create two 2/1 Bone Servants.',{fx:{summon:{id:'rnServantTok',n:2}}});
 ec('rnHex','Withering Hex','spell',2,"The strongest hero creature gets -2 ATK for the rest of the fight.",{fx:{curseCre:2}});
 ec('rnShroud','Shadow Shroud','spell',2,'Before he attacks: his creatures gain Flying and +1 ATK this turn.',{fx:{boost:{atk:1,kw:'fly'}}});
@@ -2448,8 +2448,8 @@ function effAtk(cr){
     const F=ownerF(cr), p=F?FP(F):null;
     for(const e of cr.eq){ const q=HC[e.id].eq; a+=(q.atk||0)+ups(e,'honed')+(p&&hasRelic(p,'anvil')?1:0); if(q.counterBonus&&cr.counters>0) a+=1; }
     if(cr.def.eqAtk) a+=cr.eq.length;
-    if(cr.def.woundGrow) a+=Math.min(cr.def.woundGrow,cr.dmg);
-    if(cr.def.demonLord&&F) a+=F.field.filter(o=>isDemon(o)).length; // counts itself, as on the approved card
+    if(cr.def.woundAtk) a+=cr.woundAtk||0; // David t409u: +1/+0 each time it takes damage, no cap
+    if(cr.def.demonLord&&F) a+=F.field.filter(o=>o!==cr&&isDemon(o)).length; // David t410u/t411u: each OTHER Blood Demon, not itself
     if(F){ for(const o of F.field){ if(o===cr) continue; if(o.def.lord) a+=o.def.lord; if(o.def.flyLord&&has(cr,'fly')) a+=1; if(o.def.shieldLord&&cr.shield>0) a+=1; }
       for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.lord) a+=A.lord+ups(art,'masterwork'); } }
   } else {
@@ -2463,8 +2463,7 @@ function effHp(cr){
   let h=cr.baseHp+cr.counters+cr.temp.hp;
   if(cr.side==='hero'){ for(const e of cr.eq) h+=HC[e.id].eq.hp||0; const F=ownerF(cr); if(F) for(const o of F.field) if(o!==cr&&o.def.flyLord&&has(cr,'fly')) h+=1;
     if(G.combat.boss.relics.includes('witheringAura')) h-=1;
-    if(cr.def.woundGrow) h+=Math.min(cr.def.woundGrow,cr.dmg);
-    if(cr.def.demonLord&&F) h+=F.field.filter(o=>isDemon(o)).length; }
+    if(cr.def.demonLord&&F) h+=F.field.filter(o=>o!==cr&&isDemon(o)).length; }
   return Math.max(1,h);
 }
 const hpLeft = cr => effHp(cr)-cr.dmg;
@@ -2506,6 +2505,7 @@ function spawnFor(F,n){ for(let i=0;i<n;i++){ if(!F||F.out||G.combat.over) retur
 function onCreatureDamaged(cr,n){
   const C=G.combat; if(!C||C.over||n<=0||cr.side!=='hero') return; const F=ownerF(cr); if(!F||F.out) return;
   const o=cr.def.onDmg, alive=crAlive(cr), tk=C.turnNo||0;
+  if(cr.def.woundAtk){ cr.woundAtk=(cr.woundAtk||0)+cr.def.woundAtk; if(alive) log(`🩸 ${cr.name} grows stronger (+${cr.woundAtk}/+0).`); }
   if(o){
     if(o.healOther){ const t=F.field.filter(c=>c!==cr&&c.dmg>0).sort((a,b)=>b.dmg-a.dmg)[0]; if(t) healCreature(t,n,cr.name); }
     if(o.spawn) spawnFor(F,o.spawn);
@@ -2525,7 +2525,7 @@ function onDemonDied(cr){
     if(v.def.demonHurt&&cr.side==='hero'&&cr.owner===F.pi){ const a=v.def.demonHurt; if(a.spawn) spawnFor(F,a.spawn); if(a.bleed) giveBleed(F,a.bleed,v.name); } } }
 }
 function pickHurtAlly(F,n){ const own=F.field.filter(c=>!isImmune(c)); if(!own.length) return null; const sel=own.find(c=>c.uid===F.ally); if(sel) return sel;
-  const score=c=>((c.def.onDmg||c.def.woundGrow)?10:0)+(hpLeft(c)+c.shield>(n||2)?5:-20)+hpLeft(c)*0.1; return own.slice().sort((a,b)=>score(b)-score(a))[0]; }
+  const score=c=>((c.def.onDmg||c.def.woundAtk)?10:0)+(hpLeft(c)+c.shield>(n||2)?5:-20)+hpLeft(c)*0.1; return own.slice().sort((a,b)=>score(b)-score(a))[0]; }
 function pvpWin(W){
   const C=G.combat; if(!C||C.over) return; C.winnerPi=W?W.pi:null;
   log(W?`🏆 ${FP(W).name} wins the duel!`:'The duel ends with no winner.');
@@ -4164,7 +4164,7 @@ if(typeof window!=='undefined'){
 if(typeof document!=='undefined'){
   document.addEventListener('click',e=>{ const el=e.target.closest('[data-a]'); if(!el) return; e.stopPropagation(); if(UI.blkDragEnd&&Date.now()-UI.blkDragEnd<400) return; if(blockUiClick(el.dataset.a, el.dataset.v)) return; if(TOWN.on) townClick(el.dataset.a, el.dataset.v); else act(el.dataset.a, el.dataset.v); });
   document.addEventListener('input',e=>{ const t=e.target; if(t&&t.dataset&&t.dataset.name!==undefined) UI.setup.names[+t.dataset.name]=t.value||('Player '+(+t.dataset.name+1)); });
-  window.TH={get G(){return G;}, townClick, forgeReveal, act, newGame, startTownFight, setSeed, render, reachable, getActions, activeF, HC, P, callTargets, showCardZoom, hideCardZoom, TOWN, awakenToUrsanox, damageCreature, canAwaken, exileHighestUntilLeave};
+  window.TH={get G(){return G;}, townClick, forgeReveal, act, newGame, startTownFight, setSeed, render, reachable, getActions, activeF, HC, P, callTargets, showCardZoom, hideCardZoom, TOWN, awakenToUrsanox, damageCreature, canAwaken, exileHighestUntilLeave, effAtk, effHp, summon};
   const boot=()=>{ ensureZoom(); if(TOWN.on){ document.body.classList.add('embed'); townPost({k:'ready'}); } render(); };
   document.addEventListener('DOMContentLoaded', boot);
   if(document.readyState!=='loading') boot();
