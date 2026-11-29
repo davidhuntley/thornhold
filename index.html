@@ -145,6 +145,7 @@ svg.board{width:100%;height:auto;display:block}
 .cr .kw{color:#e6d9a8;font-size:10px;min-height:12px}
 .cr .pt{font-weight:bold;font-size:15px;text-align:right}
 .cr .eq{font-size:10px;color:#ffd9a0}
+.cr .actr{position:absolute;top:-8px;left:-6px;z-index:3;background:#8a1f2b;border:1px solid #ffb3b3;border-radius:10px;padding:0 5px;font-size:11px;font-weight:bold;color:#fff}
 .cr .sh{position:absolute;top:-8px;right:-6px;background:#5a7fa8;border:1px solid #cfe6ff;border-radius:10px;padding:0 5px;font-size:11px;font-weight:bold}
 .field{display:flex;flex-wrap:wrap;gap:8px;min-height:30px;padding:6px;border-radius:8px;background:rgba(0,0,0,.2)}
 .bosspanel{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:10px;border-radius:10px;background:linear-gradient(#2a0f33,#120616);border:2px solid #b8862f}
@@ -488,6 +489,7 @@ body.blk-dragging{user-select:none;-webkit-user-select:none}
 /* Opponent's cards face them (180°). Live stats / zoom stay upright. */
 .battle-row.is-foe .cr,
 .battle-row.is-foe .cr.artcr{transform:rotate(180deg)}
+.battle-row.is-foe .cr.artcr .actr{top:auto;left:auto;bottom:-8px;right:-6px;transform:rotate(180deg)}
 .battle-row.is-foe .cr.tapped,
 .battle-row.is-foe .cr.artcr.tapped{transform:rotate(189deg)}
 .battle-row.is-foe .cr .pt,
@@ -1574,7 +1576,7 @@ hc('bloodboundAcolyte','Bloodbound Acolyte','creature','creature',2,3,'1/4. When
 hc('veinTornBrute','Vein-Torn Brute','creature','creature',4,5,'3/7. Taunt. Whenever Vein-Torn Brute takes damage, create a Crimson Spawnling.',{c:{atk:3,hp:7,kw:{taunt:1},onDmg:{spawn:1}},typeline:'Creature — Brute',blood:1});
 hc('ritualOpenWound','Ritual of the Open Wound','spell','spell',1,1,'Deal 2 damage to your own creature. Draw 2 cards.',{fx:{hurtAlly:2,draw:2},typeline:'Spell — Dark',blood:1});
 hc('bloodDemonLord','Blood Demon Lord','creature','creature',6,8,'5/5. Blood Demon Lord gets +1/+1 for each other Blood Demon you control. When a Blood Demon dies, a chosen opponent gains 1 bleed.',{c:{atk:5,hp:5,demonLord:1,demonDeathBleed:1},tags:['bloodDemon'],strong:1,typeline:'Creature — Blood Demon',blood:1});
-hc('woundFedHorror','Wound-Fed Horror','creature','creature',3,4,'1/3. Whenever Wound-Fed Horror takes damage, Wound-Fed Horror gets +1/+0 until this fight ends.',{c:{atk:1,hp:3,woundAtk:1},typeline:'Creature — Horror',blood:1});
+hc('woundFedHorror','Wound-Fed Horror','creature','creature',3,4,'1/3. Whenever Wound-Fed Horror takes damage, put a +1/+0 counter on Wound-Fed Horror.',{c:{atk:1,hp:3,woundAtk:1},typeline:'Creature — Horror',blood:1});
 hc('lifeFromHurt','Life from Hurt','instant','spell',2,3,'Instant. Heal your chosen creature equal to the damage marked on it.',{fx:{healAllyFull:1},typeline:'Instant — Dark',blood:1});
 hc('openVein','Open Vein','spell','spell',2,3,'Deal 1 damage to each creature you control. Draw a card for each creature damaged this way, up to 3.',{fx:{hurtOwnAll:1,drawPerHurt:3},typeline:'Spell — Dark',blood:1});
 hc('painScribe','Pain Scribe','creature','creature',2,3,'1/3. When Pain Scribe takes damage, draw a card. This can happen only once per turn.',{c:{atk:1,hp:3,onDmg:{drawOnce:1}},typeline:'Creature — Scribe',blood:1});
@@ -2448,7 +2450,7 @@ function effAtk(cr){
     const F=ownerF(cr), p=F?FP(F):null;
     for(const e of cr.eq){ const q=HC[e.id].eq; a+=(q.atk||0)+ups(e,'honed')+(p&&hasRelic(p,'anvil')?1:0); if(q.counterBonus&&cr.counters>0) a+=1; }
     if(cr.def.eqAtk) a+=cr.eq.length;
-    if(cr.def.woundAtk) a+=cr.woundAtk||0; // David t409u: +1/+0 each time it takes damage, no cap
+    if(cr.atkCtr) a+=cr.atkCtr; // +1/+0 counters (Wound-Fed Horror, David t414u): stay while it is on the battlefield
     if(cr.def.demonLord&&F) a+=F.field.filter(o=>o!==cr&&isDemon(o)).length; // David t410u/t411u: each OTHER Blood Demon, not itself
     if(F){ for(const o of F.field){ if(o===cr) continue; if(o.def.lord) a+=o.def.lord; if(o.def.flyLord&&has(cr,'fly')) a+=1; if(o.def.shieldLord&&cr.shield>0) a+=1; }
       for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.lord) a+=A.lord+ups(art,'masterwork'); } }
@@ -2505,7 +2507,7 @@ function spawnFor(F,n){ for(let i=0;i<n;i++){ if(!F||F.out||G.combat.over) retur
 function onCreatureDamaged(cr,n){
   const C=G.combat; if(!C||C.over||n<=0||cr.side!=='hero') return; const F=ownerF(cr); if(!F||F.out) return;
   const o=cr.def.onDmg, alive=crAlive(cr), tk=C.turnNo||0;
-  if(cr.def.woundAtk){ cr.woundAtk=(cr.woundAtk||0)+cr.def.woundAtk; if(alive) log(`🩸 ${cr.name} grows stronger (+${cr.woundAtk}/+0).`); }
+  if(cr.def.woundAtk){ cr.atkCtr=(cr.atkCtr||0)+cr.def.woundAtk; if(alive) log(`🩸 ${cr.name} gets a +1/+0 counter (now +${cr.atkCtr}/+0).`); }
   if(o){
     if(o.healOther){ const t=F.field.filter(c=>c!==cr&&c.dmg>0).sort((a,b)=>b.dmg-a.dmg)[0]; if(t) healCreature(t,n,cr.name); }
     if(o.spawn) spawnFor(F,o.spawn);
@@ -3743,9 +3745,9 @@ function crHTML(cr,o){ o=o||{};
   const title=esc((face?face.name+': '+face.text:cr.name)+(kws.length? ' · '+kws.join(', '):'')+(eq? ' · '+eq:''));
   if(src){
     cls.push('artcr');
-    return `<div class="${cls.join(' ')}" ${o.attrs||''} data-zoom="${esc(src)}" title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${faceImg(src,cr.name)}${zoomBtn(src)}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}${cr.counters?` +${cr.counters}`:''}${eq?' 🗡':''}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
+    return `<div class="${cls.join(' ')}" ${o.attrs||''} data-zoom="${esc(src)}" title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}${faceImg(src,cr.name)}${zoomBtn(src)}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}${cr.counters?` +${cr.counters}`:''}${eq?' 🗡':''}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
   }
-  return `<div class="${cls.join(' ')}" ${o.attrs||''} title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}<div class="mn">${esc(cr.name)}</div><div class="kw">${esc(kws.join(', '))}${cr.counters?` <span class="ctr">+${cr.counters}</span>`:''}</div>${eq?`<div class="eq">🗡 ${esc(eq)}</div>`:''}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
+  return `<div class="${cls.join(' ')}" ${o.attrs||''} title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}<div class="mn">${esc(cr.name)}</div><div class="kw">${esc(kws.join(', '))}${cr.counters?` <span class="ctr">+${cr.counters}</span>`:''}</div>${eq?`<div class="eq">🗡 ${esc(eq)}</div>`:''}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
 }
 function fighterBonusHTML(Fx){
   const p=FP(Fx);
@@ -4164,7 +4166,7 @@ if(typeof window!=='undefined'){
 if(typeof document!=='undefined'){
   document.addEventListener('click',e=>{ const el=e.target.closest('[data-a]'); if(!el) return; e.stopPropagation(); if(UI.blkDragEnd&&Date.now()-UI.blkDragEnd<400) return; if(blockUiClick(el.dataset.a, el.dataset.v)) return; if(TOWN.on) townClick(el.dataset.a, el.dataset.v); else act(el.dataset.a, el.dataset.v); });
   document.addEventListener('input',e=>{ const t=e.target; if(t&&t.dataset&&t.dataset.name!==undefined) UI.setup.names[+t.dataset.name]=t.value||('Player '+(+t.dataset.name+1)); });
-  window.TH={get G(){return G;}, townClick, forgeReveal, act, newGame, startTownFight, setSeed, render, reachable, getActions, activeF, HC, P, callTargets, showCardZoom, hideCardZoom, TOWN, awakenToUrsanox, damageCreature, canAwaken, exileHighestUntilLeave, effAtk, effHp, summon};
+  window.TH={get G(){return G;}, townClick, forgeReveal, act, newGame, startTownFight, setSeed, render, reachable, getActions, activeF, HC, P, callTargets, showCardZoom, hideCardZoom, TOWN, awakenToUrsanox, damageCreature, canAwaken, exileHighestUntilLeave, effAtk, effHp, summon, crHTML, render};
   const boot=()=>{ ensureZoom(); if(TOWN.on){ document.body.classList.add('embed'); townPost({k:'ready'}); } render(); };
   document.addEventListener('DOMContentLoaded', boot);
   if(document.readyState!=='loading') boot();
