@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1b140c">
-<title>Thornhold: 3D Town (test)</title>
+<title>DarkReave</title><!-- fallback before game.js runs; the name comes from src/title.js -->
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="../favicon.svg">
 </head>
@@ -28,7 +28,7 @@
 <div id="invite" class="hidden"><p id="inviteText"></p><div class="btns"><button id="inviteJoin" class="btn small">Join fight</button><button id="inviteNo" class="btn small ghost">Not now</button></div></div>
 <div id="profiles" class="overlay hidden">
   <div class="panel">
-    <h1>Thornhold</h1>
+    <h1 class="game-title">DarkReave</h1>
     <p class="sub">Pick the character you want to play. If it already has a hero, you will go straight in as that hero.</p>
     <div id="profList"></div>
     <div class="joinrow"><input id="newProfName" maxlength="20" placeholder="New character name" autocomplete="off"><button id="newProfBtn" class="btn">Create</button></div>
@@ -40,7 +40,7 @@
 <div id="select" class="overlay hidden">
   <div class="panel wide">
     <button id="selectBack" class="x hidden" title="Back">✕</button>
-    <h1>Thornhold</h1>
+    <h1 class="game-title">DarkReave</h1>
     <p id="selectSub" class="sub">Choose your hero</p>
     <div id="tiles"></div>
     <div id="heroView" class="hero-view hidden">
