@@ -270,3 +270,6 @@ label.mana-auto{display:flex;gap:8px;align-items:center;justify-content:center;m
 .bp-mini[hidden]{display:none!important}
 .bp-fcheck{flex:1 1 auto;white-space:nowrap;margin:0}
 .bp-fcheck input{width:auto!important;margin:0;flex:none}
+
+#fpDot{display:none;position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,246,210,.75);box-shadow:0 0 3px rgba(0,0,0,.7);pointer-events:none;z-index:5}
+body.fpv #fpDot{display:block}
