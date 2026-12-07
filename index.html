@@ -146,6 +146,7 @@ svg.board{width:100%;height:auto;display:block}
 .cr .pt{font-weight:bold;font-size:15px;text-align:right}
 .cr .eq{font-size:10px;color:#ffd9a0}
 .cr .actr{position:absolute;top:-8px;left:-6px;z-index:3;background:#8a1f2b;border:1px solid #ffb3b3;border-radius:10px;padding:0 5px;font-size:11px;font-weight:bold;color:#fff}
+.cr .arm{position:absolute;top:-8px;left:34%;z-index:3;background:#55595f;border:1px solid #d9dee4;border-radius:10px;padding:0 5px;font-size:11px;font-weight:bold;color:#fff}
 .cr .sh{position:absolute;top:-8px;right:-6px;background:#5a7fa8;border:1px solid #cfe6ff;border-radius:10px;padding:0 5px;font-size:11px;font-weight:bold}
 .field{display:flex;flex-wrap:wrap;gap:8px;min-height:30px;padding:6px;border-radius:8px;background:rgba(0,0,0,.2)}
 .bosspanel{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:10px;border-radius:10px;background:linear-gradient(#2a0f33,#120616);border:2px solid #b8862f}
@@ -495,6 +496,7 @@ body.blk-dragging{user-select:none;-webkit-user-select:none}
 .battle-row.is-foe .cr .pt,
 .battle-row.is-foe .cr .zoom-btn,
 .battle-row.is-foe .cr .sh,
+.battle-row.is-foe .cr .arm,
 .battle-row.is-foe .cr > .muted{transform:rotate(180deg)}
 
 
@@ -1008,6 +1010,48 @@ body.embed .modal.combat-modal{max-width:100%;border-radius:0;border-width:0 0 0
 'use strict';
 /* Auto-generated card art map. Do not edit by hand. */
 const CARD_ART = {
+  "hc:aelindra": "assets/cards/aelindra.webp",
+  "hc:anvilfall": "assets/cards/anvilfall.webp",
+  "hc:anvilguardCaptain": "assets/cards/anvilguardCaptain.webp",
+  "hc:bulwarkDelver": "assets/cards/bulwarkDelver.webp",
+  "hc:cogworkSapper": "assets/cards/cogworkSapper.webp",
+  "hc:coldQuench": "assets/cards/coldQuench.webp",
+  "hc:dawnbreakSalvo": "assets/cards/dawnbreakSalvo.webp",
+  "hc:deepforgeFurnace": "assets/cards/deepforgeFurnace.webp",
+  "hc:durnhelmAnvilheart": "assets/cards/durnhelmAnvilheart.webp",
+  "hc:eyriePerch": "assets/cards/eyriePerch.webp",
+  "hc:eyrieWarden": "assets/cards/eyrieWarden.webp",
+  "hc:falconersBow": "assets/cards/falconersBow.webp",
+  "hc:falconersCall": "assets/cards/falconersCall.webp",
+  "hc:gatherTheHold": "assets/cards/gatherTheHold.webp",
+  "hc:golemShaper": "assets/cards/golemShaper.webp",
+  "hc:hushwingOwl": "assets/cards/hushwingOwl.webp",
+  "hc:ironboundBanner": "assets/cards/ironboundBanner.webp",
+  "hc:lanternbearer": "assets/cards/lanternbearer.webp",
+  "hc:longVigil": "assets/cards/longVigil.webp",
+  "hc:mithrilPlate": "assets/cards/mithrilPlate.webp",
+  "hc:moonstep": "assets/cards/moonstep.webp",
+  "hc:moonwatchCaptain": "assets/cards/moonwatchCaptain.webp",
+  "hc:moonwatchSentry": "assets/cards/moonwatchSentry.webp",
+  "hc:moonwatchStandard": "assets/cards/moonwatchStandard.webp",
+  "hc:mountainheartWarden": "assets/cards/mountainheartWarden.webp",
+  "hc:mountainsWeight": "assets/cards/mountainsWeight.webp",
+  "hc:nightfallVolley": "assets/cards/nightfallVolley.webp",
+  "hc:pinningShot": "assets/cards/pinningShot.webp",
+  "hc:quakecallersVerdict": "assets/cards/quakecallersVerdict.webp",
+  "hc:rivetsmith": "assets/cards/rivetsmith.webp",
+  "hc:runeOfTheHold": "assets/cards/runeOfTheHold.webp",
+  "hc:sentinelsReply": "assets/cards/sentinelsReply.webp",
+  "hc:sentrysCloak": "assets/cards/sentrysCloak.webp",
+  "hc:slagbreaker": "assets/cards/slagbreaker.webp",
+  "hc:slagironMace": "assets/cards/slagironMace.webp",
+  "hc:springstepCourier": "assets/cards/springstepCourier.webp",
+  "hc:starlitVigil": "assets/cards/starlitVigil.webp",
+  "hc:starwatchSeer": "assets/cards/starwatchSeer.webp",
+  "hc:stonewrightApprentice": "assets/cards/stonewrightApprentice.webp",
+  "hc:temperedStrike": "assets/cards/temperedStrike.webp",
+  "hc:temperplate": "assets/cards/temperplate.webp",
+  "hc:windwatchFalcon": "assets/cards/windwatchFalcon.webp",
   "boss:apprentice": "assets/cards/apprentice.webp",
   "boss:bandit": "assets/cards/bandit.webp",
   "boss:banditBoss": "assets/cards/banditBoss.webp",
@@ -1387,8 +1431,10 @@ const RELICS = {
 };
 
 // ===== Keywords =====
-const KW = {fly:'Flying', reach:'Reach', first:'First Strike', life:'Lifelink', trample:'Trample', taunt:'Taunt', haste:'Haste', dt:'Deathtouch', twice:'Double Attack', pierce:'Pierce', vig:'Vigilance', ward:'Ward', rally:'Rally', fortify:'Fortify', overgrow:'Overgrow', stealth:'Stealth', noblock:"Can't block"};
+const KW = {fly:'Flying', reach:'Reach', first:'First Strike', life:'Lifelink', trample:'Trample', taunt:'Taunt', haste:'Haste', dt:'Deathtouch', twice:'Double Attack', pierce:'Pierce', vig:'Vigilance', ward:'Ward', rally:'Rally', fortify:'Fortify', overgrow:'Overgrow', stealth:'Stealth', noblock:"Can't block", temper:'Temper', watch:'Watch'};
 const KW_HELP = {
+  temper:'Start of your turn: this creature gains 1 Armor. Armor keeps growing, there is no cap.',
+  watch:'End of your turn: if this creature is untapped, its Watch effect happens. Vigilance and untap effects keep it untapped.',
   fly:'Can only be blocked by creatures with Flying or Reach.',
   reach:'Can block creatures with Flying.',
   first:'Deals its combat damage first; if that kills the other creature, it takes no damage back.',
@@ -1590,6 +1636,51 @@ hc('scarletMark','Scarlet Mark','instant','spell',1,1,'Instant. A chosen opponen
 hc('emberveinImp','Embervein Imp','creature','creature',1,1,'1/1. Flying. Dies: a chosen opponent gains 1 bleed.',{c:{atk:1,hp:1,kw:{fly:1},death:{bleed:1}},tags:['bloodDemon'],typeline:'Creature — Blood Demon',blood:1});
 hc('caelthorn','Caelthorn, Last Light of Thornhold','creature','creature',8,9,'Godly Creature — Celestial. 6/6. Flying, Lifelink. ETB: exile the enemy creature with the highest ATK until Caelthorn leaves this fight. You lose 2 HP. Max 1 copy.',{c:{atk:6,hp:6,kw:{fly:1,life:1},etb:{exileHighest:1,selfDmg:2}},strong:1,godly:1,typeline:'Godly Creature — Celestial'});
 
+// --- Deepforge (Dwarf deck, GM-53, approved Dec 5-7; no caps) ---
+hc('stonewrightApprentice','Stonewright Apprentice','creature','creature',1,2,'1/2. Temper — Start of your turn: Stonewright Apprentice gains 1 Armor.',{c:{atk:1,hp:2,kw:{temper:1},temper:1},typeline:'Creature — Dwarf'});
+hc('bulwarkDelver','Bulwark Delver','creature','creature',2,3,'1/3. Taunt. Temper — Start of your turn: Bulwark Delver gains 1 Armor.',{c:{atk:1,hp:3,kw:{taunt:1,temper:1},temper:1},typeline:'Creature — Dwarf'});
+hc('slagbreaker','Slagbreaker','creature','creature',3,4,'1/4. Armor 1. Slagbreaker gets +1/+0 for each Armor it has. Temper — Start of your turn: Slagbreaker gains 1 Armor.',{c:{atk:1,hp:4,armor:1,kw:{temper:1},temper:1,atkPerArmor:1},typeline:'Creature — Dwarf'});
+hc('mountainheartWarden','Mountainheart Warden','creature','creature',5,7,'4/6. Taunt, Armor 2. Temper — Start of your turn: Mountainheart Warden gains 1 Armor.',{c:{atk:4,hp:6,armor:2,kw:{taunt:1,temper:1},temper:1},strong:1,typeline:'Creature — Dwarf'});
+hc('durnhelmAnvilheart','Durnhelm Anvilheart','creature','creature',6,9,'Legendary 5/7. Taunt, Armor 2. Temper — Start of your turn: each creature you control gains 1 Armor. Max 1 copy.',{c:{atk:5,hp:7,armor:2,kw:{taunt:1,temper:1},temperAll:1},legend:1,max:1,typeline:'Legendary Creature — Dwarf'});
+hc('rivetsmith','Rivetsmith','creature','creature',2,3,'2/2. ETB: your chosen creature gains 1 Armor.',{c:{atk:2,hp:2,etb:{armorAlly:1}},typeline:'Creature — Dwarf Artificer'});
+hc('cogworkSapper','Cogwork Sapper','creature','creature',3,4,'Artifact creature 2/3. Armor 1. Dies: your chosen creature gains 2 Armor.',{c:{atk:2,hp:3,armor:1,death:{armorAlly:2}},typeline:'Artifact Creature — Construct'});
+hc('anvilguardCaptain','Anvilguard Captain','creature','creature',4,5,'3/5. Armor 1, Vigilance. Whenever you play an Equipment, the equipped creature gains 1 Armor.',{c:{atk:3,hp:5,armor:1,kw:{vig:1},equipArmor:1},typeline:'Creature — Dwarf'});
+hc('coldQuench','Cold Quench','instant','spell',1,2,'Instant. Your chosen creature gains 2 Armor.',{fx:{armorAlly:2},typeline:'Instant — Rune'});
+hc('runeOfTheHold','Rune of the Hold','spell','spell',2,3,'Each creature you control gains 1 Armor.',{fx:{armorAll:1},typeline:'Spell — Rune'});
+hc('temperplate','Temperplate','equipment','artifact',2,3,'Equipment. +1 Armor. Temper — Start of your turn: the equipped creature gains 1 Armor.',{eq:{armor:1,temper:1,kw:{temper:1}},typeline:'Equipment — Armor'});
+hc('deepforgeFurnace','Deepforge Furnace','artifact','artifact',3,4,'Artifact. Start of your turn: the creature you control with the least Armor gains 1 Armor.',{art:{furnace:1},typeline:'Artifact — Engine'});
+hc('mithrilPlate','Mithril Plate','equipment','artifact',3,5,'Equipment. +2 Armor and +0/+2. Temper — Start of your turn: the equipped creature gains 1 Armor.',{eq:{armor:2,hp:2,temper:1,kw:{temper:1}},strong:1,typeline:'Equipment — Armor'});
+hc('golemShaper','Golem-Shaper','creature','creature',4,5,'2/3. ETB: create a Stone Golem token. Start of your turn: each Stone Golem you control gains 1 Armor.',{c:{atk:2,hp:3,etb:{tokens:[1,'golem']},upkeep:{golemArmor:1}},typeline:'Creature — Dwarf Artificer'});
+hc('gatherTheHold','Gather the Hold','spell','spell',3,4,'Create a Stone Golem token.',{fx:{tokens:[1,'golem']},typeline:'Spell — Rune'});
+hc('temperedStrike','Tempered Strike','spell','spell',1,2,'Deal damage to a creature a chosen opponent controls equal to the highest Armor among creatures you control, plus 1.',{fx:{armorStrike:1},typeline:'Spell — Martial'});
+hc('anvilfall','Anvilfall','spell','spell',3,4,'Deal damage to a creature a chosen opponent controls equal to the highest Armor among creatures you control, plus 3. Pierce.',{fx:{armorStrike:3,pierce:1},typeline:'Spell — Martial'});
+hc('mountainsWeight',"Mountain's Weight",'spell','spell',5,7,'Deal damage to a chosen opponent equal to the total Armor of creatures you control. Then each creature you control loses all its Armor.',{fx:{mountain:1},strong:1,typeline:'Spell — Rune'});
+hc('quakecallersVerdict',"Quakecaller's Verdict",'spell','spell',5,7,'As an additional cost, sacrifice a creature you control. Deal damage to each creature a chosen opponent controls equal to the highest Armor among creatures you control.',{fx:{quake:1},strong:1,typeline:'Spell — Martial'});
+hc('slagironMace','Slagiron Mace','equipment','artifact',3,4,'Equipment. +0/-2. The equipped creature gets +1 ATK for each Armor it has.',{eq:{hp:-2,atkPerArmor:1},typeline:'Equipment — Weapon'});
+hc('ironboundBanner','Ironbound Banner','artifact','artifact',3,5,'Artifact. Your creatures with Armor get +1 ATK.',{art:{armorLord:1},strong:1,typeline:'Artifact — Relic'});
+// --- Moonwatch (Elf deck, GM-53, approved Dec 5-7; no caps) ---
+hc('moonwatchSentry','Moonwatch Sentry','creature','creature',1,2,'1/2. Vigilance. Watch — End of your turn: if Moonwatch Sentry is untapped, Scry 1.',{c:{atk:1,hp:2,kw:{vig:1,watch:1},eot:{watchScry:1}},typeline:'Creature — Elf Scout'});
+hc('lanternbearer','Lanternbearer','creature','creature',2,3,'1/3. Watch — End of your turn: if Lanternbearer is untapped, your chosen creature gets +1/+1 until the start of your next turn.',{c:{atk:1,hp:3,kw:{watch:1},eot:{watchGuard:1}},typeline:'Creature — Elf Scout'});
+hc('hushwingOwl','Hushwing Owl','creature','creature',4,5,'1/2. Flying. Watch — End of your turn: if Hushwing Owl is untapped, draw a card.',{c:{atk:1,hp:2,kw:{fly:1,watch:1},eot:{watchDraw:1}},typeline:'Creature — Bird'});
+hc('starwatchSeer','Starwatch Seer','creature','creature',4,5,'2/4. Watch — End of your turn: if Starwatch Seer is untapped, Scry 2. Then if you control three or more untapped creatures, draw a card.',{c:{atk:2,hp:4,kw:{watch:1},eot:{watchSeer:1}},typeline:'Creature — Elf Wizard'});
+hc('aelindra','Aelindra, the Unsleeping','creature','creature',7,10,'Legendary 3/6. Flying, Vigilance. Watch — End of your turn: if Aelindra, the Unsleeping is untapped, deal damage to a chosen opponent equal to the number of untapped creatures you control. Max 1 copy.',{c:{atk:3,hp:6,kw:{fly:1,vig:1,watch:1},eot:{watchAelindra:1}},legend:1,max:1,typeline:'Legendary Creature — Elf'});
+hc('springstepCourier','Springstep Courier','creature','creature',2,3,'1/1. Haste. ETB: untap your chosen creature.',{c:{atk:1,hp:1,kw:{haste:1},etb:{untapAlly:1}},typeline:'Creature — Elf Scout'});
+hc('windwatchFalcon','Windwatch Falcon','creature','creature',3,4,'2/2. Flying. Watch — End of your turn: if Windwatch Falcon is untapped, untap another creature you control.',{c:{atk:2,hp:2,kw:{fly:1,watch:1},eot:{watchUntap:1}},typeline:'Creature — Bird'});
+hc('moonwatchCaptain','Moonwatch Captain','creature','creature',4,6,'3/4. Vigilance. Watch — End of your turn: if Moonwatch Captain is untapped, untap two other creatures you control.',{c:{atk:3,hp:4,kw:{vig:1,watch:1},eot:{watchUntap:2}},strong:1,typeline:'Creature — Elf Noble'});
+hc('moonstep','Moonstep','instant','spell',2,3,'Instant. Untap two creatures you control. They get +0/+1 until your next attack ends.',{fx:{moonstep:1},typeline:'Instant — Arcane'});
+hc('longVigil','Long Vigil','spell','spell',3,4,'Each creature you control has Vigilance until your next attack ends. Scry 1.',{fx:{longVigil:1},typeline:'Spell — Arcane'});
+hc('sentrysCloak',"Sentry's Cloak",'equipment','artifact',2,3,'Equipment. +0/+2 and Vigilance.',{eq:{hp:2,kw:{vig:1}},typeline:'Equipment — Cloak'});
+hc('moonwatchStandard','Moonwatch Standard','artifact','artifact',4,6,'Artifact. Your creatures have Vigilance.',{art:{vigAll:1},strong:1,typeline:'Artifact — Relic'});
+hc('eyrieWarden','Eyrie Warden','creature','creature',5,6,'1/4. Watch — End of your turn: if Eyrie Warden is untapped, create a 2/2 Flying Hawk token, tapped.',{c:{atk:1,hp:4,kw:{watch:1},eot:{watchHawk:1}},typeline:'Creature — Elf Ranger'});
+hc('falconersCall',"Falconer's Call",'spell','spell',3,4,'Create a 2/2 Flying Hawk token, tapped.',{fx:{tokens:[1,'hawk']},typeline:'Spell — Arcane'});
+hc('eyriePerch','Eyrie Perch','artifact','artifact',3,4,'Artifact. Your Hawks get +1/+1 and have Vigilance.',{art:{hawkLord:1},typeline:'Artifact — Relic'});
+hc('pinningShot','Pinning Shot','spell','spell',1,2,'Deal 2 damage to a creature a chosen opponent controls, or 4 damage if that creature is tapped. Pierce.',{fx:{pin:1},typeline:'Spell — Arcane'});
+hc('sentinelsReply',"Sentinel's Reply",'instant','spell',1,2,'Instant. Deal 2 damage to an attacking creature a chosen opponent controls. If it dies, untap your chosen creature.',{fx:{reply:2},typeline:'Instant — Arcane'});
+hc('nightfallVolley','Nightfall Volley','spell','spell',3,4,'Deal 1 damage to each creature a chosen opponent controls. Deal 2 damage instead to each of those creatures that is tapped.',{fx:{nightfall:1},typeline:'Spell — Arcane'});
+hc('dawnbreakSalvo','Dawnbreak Salvo','spell','spell',5,7,'Deal damage to a chosen opponent equal to the number of untapped creatures you control. Then tap each creature you control.',{fx:{dawnbreak:1},strong:1,typeline:'Spell — Arcane'});
+hc('starlitVigil','Starlit Vigil','spell','spell',4,5,'Scry 1. Then draw a card for each untapped creature you control.',{fx:{starlitVigil:1},typeline:'Spell — Arcane'});
+hc('falconersBow',"Falconer's Bow",'equipment','artifact',2,3,'Equipment. +1 ATK and Vigilance. Watch — End of your turn: if the equipped creature is untapped, deal 1 damage to a chosen opponent.',{eq:{atk:1,kw:{vig:1,watch:1},watchPing:1},typeline:'Equipment — Weapon'});
+
 // Vanilla 1/1s, grouped by faction from card_art/manifest.json and the site DECKS.
 // A class starter is 50 of that class's 1/1s, split as evenly as possible. Magmaling is not above the other Warlock 1/1s.
 const STARTER_ONES = ['pebbleCarrier','rubbleMiner','drowsyCobble','tumblestone','moonkitPouncer','moonkitStalker','moonkitHowler','moonkitSentry','acornHauler','rootDigger','thornSprout','vineClimber','cinderling','frostling','gloomling','stormling','magmaling'];
@@ -1643,6 +1734,16 @@ const DECKS = {
     spell:{shadowBolt:4,siphon:4,offering:4,bloodprice:4,drainLife:3,curseWeak:3,corruption:3,unholyReturn:3,raiseDead:2,soulRend:2,hellfire:2},
     artifact:{boneAltar:4,cursedDagger:4,shortsword:4,luckyCharm:4,buckler:3,crossbow:3,warBanner:3,phylactery:1},
     combos:['Sacrifice a Bone Thrall with Offering; Bone Altar refunds mana and Soul Harvester grows.','Skeletal Minion, Grave Hound and Summon Imp leave something behind when they die.','Unholy Return or Raise Dead brings back the Blood Knight or Lich Lord you lost.','Cursed Dagger on a Lifelink creature pays back its HP cost.']},
+  deepforge:{name:'Deepforge', fac:'dwarf', blurb:'Forge the plate, let it harden every turn with Temper, then throw the weight of the mountain: damage equal to your Armor.',
+    creature:{stonewrightApprentice:4,bulwarkDelver:4,slagbreaker:3,mountainheartWarden:3,durnhelmAnvilheart:1,rivetsmith:4,cogworkSapper:3,anvilguardCaptain:2,golemShaper:3,recruit:4,ironhide:4,steamTank:4,thane:1,pebbleCarrier:1,rubbleMiner:1,drowsyCobble:1,tumblestone:1},
+    spell:{coldQuench:4,runeOfTheHold:4,gatherTheHold:4,temperedStrike:4,anvilfall:3,mountainsWeight:3,quakecallersVerdict:3,deepDelve:3,hammerBlow:3,axeSwing:3},
+    artifact:{temperplate:4,deepforgeFurnace:3,mithrilPlate:3,slagironMace:3,ironboundBanner:3,towerPlate:3,shortsword:2,buckler:2,warhammer:3},
+    combos:['Stonewright Apprentice plus Temperplate gains 2 Armor every turn.','Golem-Shaper tempers every Stone Golem; Slagiron Mace turns an armored Golem into an attacker.','Anvilfall, Quakecaller\'s Verdict and Mountain\'s Weight turn all that plate into damage.','Cogwork Sapper is a good sacrifice for Quakecaller\'s Verdict: its 2 Armor lands before the damage.']},
+  moonwatch:{name:'Moonwatch', fac:'elf', blurb:'Strike, slip back into the branches and keep watch: every creature that ends your turn untapped pays you with a Scry, a card, a Hawk or damage.',
+    creature:{moonwatchSentry:4,lanternbearer:3,hushwingOwl:4,starwatchSeer:2,aelindra:1,springstepCourier:4,windwatchFalcon:3,moonwatchCaptain:3,eyrieWarden:3,windcaller:4,moonScout:4,marksman:4,ilyara:1,moonkitPouncer:1,moonkitStalker:1,moonkitHowler:1,moonkitSentry:1},
+    spell:{moonstep:4,longVigil:3,falconersCall:3,pinningShot:4,sentinelsReply:3,nightfallVolley:2,dawnbreakSalvo:3,starlitVigil:3,mistwalk:3,galeBurst:3,evasion:2,counterShot:1},
+    artifact:{sentrysCloak:4,moonwatchStandard:3,eyriePerch:4,falconersBow:4,longbow:4,leafCloak:4,luckyCharm:3},
+    combos:['Springstep Courier untaps a creature that attacked, so its Watch still fires.','Moonwatch Standard gives every creature Vigilance: attack and still keep watch.','Eyrie Perch makes every Hawk a 3/3 Flying Vigilance watcher; Eyrie Warden and Falconer\'s Call keep adding Hawks.','Aelindra and Dawnbreak Salvo turn a board of untapped creatures into damage.']},
   ironHold:{name:'Iron Hold', fac:'dwarf', blurb:'Wall up with Taunt and Shield, strap gear onto heavy hitters, turn shields into damage.',
     creature:{holdSentinel:4,recruit:4,ironhide:4,forgehand:4,gearDrone:4,axethrower:4,clockWall:3,runesmith:3,ironclad:3,runeguard:3,steamTank:2,thane:1,brokk:1,pebbleCarrier:1,rubbleMiner:1,drowsyCobble:1,tumblestone:1},
     spell:{axeSwing:4,headbutt:4,shieldBash:4,shieldWall:4,hammerAnvil:4,deepDelve:4,stoneskin:3,hammerBlow:3,throwingAxe:2,mkWrath:2},
@@ -2382,7 +2483,42 @@ function has(cr,k){
   if(cr.kw[k]) return true;
   for(const e of cr.eq){ const q=HC[e.id].eq; if(q.kw&&q.kw[k]) return true; }
   if(k==='haste'&&cr.side==='boss'&&G.combat.boss.arts.includes('warDrums')) return true;
+  if(k==='vig'&&cr.side==='hero'){ if(cr.tempVig) return true; const F=ownerF(cr); if(F) for(const a of F.arts){ const A=HC[a.id].art; if(A&&(A.vigAll||(A.hawkLord&&isHawk(cr)))) return true; } } // Moonwatch Standard, Eyrie Perch, Long Vigil
   return false;
+}
+// ---------- GM-53: Armor, Temper and Watch helpers (Deepforge / Moonwatch) ----------
+function isHawk(cr){ return !!cr && cr.name==='Hawk'; }
+function eqArmor(cr){ let a=0; for(const e of cr.eq) a+=HC[e.id].eq.armor||0; return a; }
+function crArmor(cr){ return Math.max(0,(cr.armor||0)+eqArmor(cr)); } // total Armor: the creature's own (Temper etc.) plus its gear
+function gainArmor(cr,n){ if(!cr||n<=0) return; cr.armor=(cr.armor||0)+n; } // no cap (David, Dec 5)
+function maxArmor(F){ return F.field.reduce((m,c)=>Math.max(m,crArmor(c)),0); }
+function totalArmor(F){ return F.field.reduce((m,c)=>m+crArmor(c),0); }
+function untappedCount(F){ return F.field.filter(c=>!c.tapped).length; }
+function chosenAlly(F,mode){ // "your chosen creature": the creature picked in the battle UI, else a sensible default
+  const cr=F.field.find(c=>c.uid===F.ally); if(cr) return cr; if(!F.field.length) return null;
+  if(mode==='untap') return F.field.filter(c=>c.tapped).sort((a,b)=>crValue(b)-crValue(a))[0]||null;
+  return F.field.slice().sort((a,b)=>crValue(b)-crValue(a))[0];
+}
+function quakeSacrifice(F){ // Quakecaller's Verdict cost: the chosen creature, else the cheapest one that keeps your highest Armor
+  const cr=F.field.find(c=>c.uid===F.ally); if(cr) return cr;
+  const top=(x)=>F.field.filter(c=>c!==x).reduce((m,c)=>Math.max(m,crArmor(c)),0);
+  return F.field.slice().sort((a,b)=>(top(b)-top(a))||(crValue(a)-crValue(b)))[0]||null;
+}
+function replyTarget(F){ // Sentinel's Reply: the attacker picked in the block step, else the first attacking creature
+  const C=G.combat; if(C.phase!=='block'||!C.pending) return null; const ok=it=>it&&!it.a.cmd&&!it.cancel&&crAlive(it.a)&&it.a.owner!==F.pi;
+  const it=C.pending.items[C.sel||0]; if(ok(it)) return it.a; const o=C.pending.items.find(ok); return o?o.a:null;
+}
+function runWatch(F,cr){ // Watch: end of your turn, only if this creature is untapped (checked by the caller)
+  const C=G.combat, e=cr.def.eot||{}, nm=cr.name;
+  if(e.watchScry){ scry(F,e.watchScry); log(`Watch — ${nm}: Scry ${e.watchScry}.`); }
+  if(e.watchGuard){ const a=chosenAlly(F); if(a&&!tryProtect(a,nm)){ a.untilNext=a.untilNext||{atk:0,hp:0}; a.untilNext.atk+=1; a.untilNext.hp+=1; log(`Watch — ${nm}: ${a.name} gets +1/+1 until the start of your next turn.`); } }
+  if(e.watchDraw){ drawCards(F,e.watchDraw); log(`Watch — ${nm}: ${FP(F).name} draws a card.`); }
+  if(e.watchSeer){ scry(F,2); const u=untappedCount(F); if(u>=3) drawCards(F,1); log(`Watch — ${nm}: Scry 2${u>=3?', then draws a card ('+u+' untapped creatures)':''}.`); }
+  if(e.watchAelindra){ const n=untappedCount(F); log(`Watch — ${nm}: ${n} untapped creature${n===1?'':'s'}.`); if(n>0) damageBoss(n,{src:nm,byF:F}); if(C.over) return true; }
+  if(e.watchUntap){ const t=F.field.filter(c=>c!==cr&&c.tapped).sort((a,b)=>crValue(b)-crValue(a)).slice(0,e.watchUntap); t.forEach(c=>{ c.tapped=false; }); if(t.length) log(`Watch — ${nm} untaps ${t.map(c=>c.name).join(' and ')}.`); }
+  if(e.watchHawk){ log(`Watch — ${nm} calls a Hawk.`); summon(F,TOKENS.hawk,{token:true}); }
+  for(const q of cr.eq.map(x=>HC[x.id])){ if(q.eq.watchPing&&!cr.tapped&&crAlive(cr)){ log(`Watch — ${q.name} on ${nm}.`); damageBoss(q.eq.watchPing,{src:q.name,byF:F}); if(C.over) return true; } }
+  return !!C.over;
 }
 function tryWard(cr, spellName){
   if(!cr || !has(cr,'ward') || cr.wardUsed) return false;
@@ -2450,10 +2586,12 @@ function effAtk(cr){
     const F=ownerF(cr), p=F?FP(F):null;
     for(const e of cr.eq){ const q=HC[e.id].eq; a+=(q.atk||0)+ups(e,'honed')+(p&&hasRelic(p,'anvil')?1:0); if(q.counterBonus&&cr.counters>0) a+=1; }
     if(cr.def.eqAtk) a+=cr.eq.length;
+    if(cr.untilNext) a+=cr.untilNext.atk; // Lanternbearer
+    { const arm=crArmor(cr); if(cr.def.atkPerArmor) a+=arm*cr.def.atkPerArmor; for(const e of cr.eq){ const q=HC[e.id].eq; if(q.atkPerArmor) a+=arm*q.atkPerArmor; } } // Slagbreaker, Slagiron Mace
     if(cr.atkCtr) a+=cr.atkCtr; // +1/+0 counters (Wound-Fed Horror, David t414u): stay while it is on the battlefield
     if(cr.def.demonLord&&F) a+=F.field.filter(o=>o!==cr&&isDemon(o)).length; // David t410u/t411u: each OTHER Blood Demon, not itself
     if(F){ for(const o of F.field){ if(o===cr) continue; if(o.def.lord) a+=o.def.lord; if(o.def.flyLord&&has(cr,'fly')) a+=1; if(o.def.shieldLord&&cr.shield>0) a+=1; }
-      for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.lord) a+=A.lord+ups(art,'masterwork'); } }
+      for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.lord) a+=A.lord+ups(art,'masterwork'); if(A&&A.armorLord&&crArmor(cr)>0) a+=A.armorLord+ups(art,'masterwork'); if(A&&A.hawkLord&&isHawk(cr)) a+=A.hawkLord+ups(art,'masterwork'); } }
   } else {
     const B=C.boss; if(B.relics.includes('crown')) a+=1;
     if(B.relics.includes('packHunt')&&B.field.length>=2) a+=1;
@@ -2464,6 +2602,7 @@ function effAtk(cr){
 function effHp(cr){
   let h=cr.baseHp+cr.counters+cr.temp.hp;
   if(cr.side==='hero'){ for(const e of cr.eq) h+=HC[e.id].eq.hp||0; const F=ownerF(cr); if(F) for(const o of F.field) if(o!==cr&&o.def.flyLord&&has(cr,'fly')) h+=1;
+    if(cr.untilNext) h+=cr.untilNext.hp; if(F&&isHawk(cr)) for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.hawkLord) h+=A.hawkLord+ups(art,'masterwork'); }
     if(G.combat.boss.relics.includes('witheringAura')) h-=1;
     if(cr.def.demonLord&&F) h+=F.field.filter(o=>o!==cr&&isDemon(o)).length; }
   return Math.max(1,h);
@@ -2572,6 +2711,8 @@ function summon(F, def, o){
     if(e.selfDmg) loseHp(F,e.selfDmg,cr.name);
     if(e.freeEquip) F.flags.freeEquip=1;
     if(e.scry) scry(F,e.scry);
+    if(e.armorAlly){ const a=chosenAlly(F); if(a&&!tryProtect(a,cr.name)){ gainArmor(a,e.armorAlly); log(`${cr.name}: ${a.name} gains ${e.armorAlly} Armor.`); } }
+    if(e.untapAlly){ const a=chosenAlly(F,'untap'); if(a&&!tryProtect(a,cr.name)){ a.tapped=false; log(`${cr.name} untaps ${a.name}.`); } }
   }
   if(cr.kw.haste && !o.noHasteAttack && !G.combat.over){ heroAttack(F,[cr],true); }
   return cr;
@@ -2583,13 +2724,14 @@ function summonBoss(def,o){
   const c=def.c||def; if(c.etb&&c.etb.hit) bossHit(c.etb.hit,'any',cr.name);
   return cr;
 }
-function scry(F,n){ const top=F.draw.slice(0,n); if(top.length<2) return; const cheap=top.reduce((a,b)=>HC[a.id].cost<=HC[b.id].cost?a:b); F.draw.splice(F.draw.indexOf(cheap),1); F.draw.push(cheap); }
+function scry(F,n){ if(n===1){ const c=F.draw[0]; if(!c) return; const H=HC[c.id], next=BASE_MANA+manaProduce(F)+(F.startBonus||0)+(F.manaHand&&F.manaHand.length?1:0); if(H.junk||H.cost>next){ F.draw.push(F.draw.shift()); log(`Scry 1: ${FP(F).name} puts the top card on the bottom.`); } return; } // GM-53: automatic Scry 1 (bottom it if you could not pay for it next turn)
+  const top=F.draw.slice(0,n); if(top.length<2) return; const cheap=top.reduce((a,b)=>HC[a.id].cost<=HC[b.id].cost?a:b); F.draw.splice(F.draw.indexOf(cheap),1); F.draw.push(cheap); }
 
 // ---------- damage ----------
 function damageCreature(cr,n,o){
   o=o||{}; if(n<=0||!crAlive(cr)) return 0;
   if(isImmune(cr)){ log(`${cr.name} takes no damage.`); return 0; }
-  if(!o.pierce){ n-=cr.armor; for(const e of cr.eq) n-=HC[e.id].eq.armor||0; if(n<=0) return 0;
+  if(!o.pierce){ n-=crArmor(cr); if(n<=0) return 0;
     if(cr.shield>0){ n-=cr.shield; cr.shield--; if(n<=0){ return 0; } } }
   if(canAwaken(cr) && (o.dt || cr.dmg+n>=effHp(cr))){ awakenToUrsanox(cr, 'That damage'); return 0; }
   cr.dmg+=n;
@@ -2656,7 +2798,8 @@ function killCreature(cr,src){
     else if(cr.inst && ups(cr.inst,'soulforged') && !cr.inst.sf){ cr.inst.sf=1; back=true; F.hand.push(cr.inst); log(`Soulforged: ${cr.name} returns to ${p.name}'s hand.`); }
     else if(cr.inst){ F.dead.push(cr.inst); }
     const d=cr.def.death; if(d){ if(d.healAll) liveF().forEach(f=>healHero(f,d.healAll)); if(d.heal) healHero(F,d.heal);
-      if(d.token) summon(F,TOKENS[d.token],{token:true}); if(d.dmgBoss) damageBoss(d.dmgBoss,{src:cr.name,byF:F}); if(d.bleed) giveBleed(F,d.bleed,cr.name); if(d.shieldAlly){ const a=getAlly(F,'sturdy'); if(a){ a.shield++; } } }
+      if(d.token) summon(F,TOKENS[d.token],{token:true}); if(d.dmgBoss) damageBoss(d.dmgBoss,{src:cr.name,byF:F}); if(d.bleed) giveBleed(F,d.bleed,cr.name); if(d.shieldAlly){ const a=getAlly(F,'sturdy'); if(a){ a.shield++; } }
+      if(d.armorAlly){ const a=chosenAlly(F); if(a&&!tryProtect(a,cr.name)){ gainArmor(a,d.armorAlly); log(`${cr.name}: ${a.name} gains ${d.armorAlly} Armor.`); } } }
     for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.altar&&(F.flags.altar||0)<A.altar+ups(art,'masterwork')){ F.flags.altar=(F.flags.altar||0)+1; F.mana++; log('Bone Altar: +1 mana.'); } }
   } else {
     const B=C.boss; B.field.splice(B.field.indexOf(cr),1); log(`☠ ${B.name}'s ${cr.name} dies.`);
@@ -2709,6 +2852,7 @@ function startHeroTurn(i){
   F.field.forEach(c=>{ c.tapped=false; }); F.block=0; F.strikeUsed=false; F.spells=0; F.flags.pact=false; F.flags.altar=0; F.flags.swift=false; F.flags.sylvan=false; F.flags.quiver=false; F.flags.junk=false; F.manaThisTurn=false; F.atkSel={};
   F.manaIn.forEach(x=>{ x.sick=false; x.tapped=false; });
   F.bloodAsk=false;
+  if(F.field.some(c=>c.untilNext)){ F.field.forEach(c=>{ c.untilNext=null; }); F.field.slice().forEach(c=>{ if(c.dmg>=effHp(c)) killCreature(c,null); }); } // Lanternbearer's +1/+1 ends
   F.mana=BASE_MANA+manaProduce(F)+F.startBonus;
   C.turnNo=(C.turnNo||0)+1;
   log(`— ${p.name}'s turn (round ${C.round}) · ${F.mana} mana —`);
@@ -2719,11 +2863,15 @@ function startHeroTurn(i){
     if(cr.kw.overgrow){ cr.kw.overgrow=0; cr.baseAtk=Math.max(cr.baseAtk,2); cr.baseHp=Math.max(cr.baseHp,2); }
     const u=cr.def.upkeep; if(u){ if(u.counterSelf) cr.counters+=u.counterSelf; if(u.countersOthers) F.field.forEach(x=>{ if(x!==cr) x.counters++; }); if(u.block) F.block+=u.block; if(u.selfDmg) loseHp(F,u.selfDmg,cr.name); if(u.token) summon(F,TOKENS[u.token],{token:true}); }
     for(const e of cr.eq){ const q=HC[e.id].eq; if(q.refill) cr.shield=Math.max(cr.shield,q.refill); if(q.upkeepSelfDmg) loseHp(F,q.upkeepSelfDmg,'Cursed Dagger'); }
+    { let tg=cr.def.temper?1:0; for(const e of cr.eq) if(HC[e.id].eq.temper) tg+=1; if(tg){ gainArmor(cr,tg); log(`Temper: ${cr.name} gains ${tg} Armor (Armor ${crArmor(cr)}).`); } } // GM-53 Temper, no cap
+    if(cr.def.temperAll&&crAlive(cr)){ F.field.forEach(x=>gainArmor(x,1)); log(`Temper — ${cr.name}: each of ${p.name}'s creatures gains 1 Armor.`); }
+    if(u&&u.golemArmor){ const gs=F.field.filter(x=>x.name==='Stone Golem'); gs.forEach(x=>gainArmor(x,u.golemArmor)); if(gs.length) log(`${cr.name}: each Stone Golem gains ${u.golemArmor} Armor.`); }
     if(C.over) return; if(F.out){ startHeroTurn(i+1); return; }
   }
   for(const art of F.arts){ const A=HC[art.id].art; if(!A) continue; const mw=ups(art,'masterwork');
     if(A.bulwark) F.block+=A.bulwark+mw;
     if(A.ballista){ const t=foeField(F).filter(c=>c.tapped).sort((a,b)=>crValue(b)-crValue(a))[0]; if(t) damageCreature(t,A.ballista+mw,{}); else damageBoss(A.ballista+mw,{src:'Steam Ballista',byF:F}); }
+    if(A.furnace&&F.field.length){ const t=F.field.slice().sort((a,b)=>crArmor(a)-crArmor(b))[0]; gainArmor(t,A.furnace+mw); log(`Deepforge Furnace: ${t.name} gains ${A.furnace+mw} Armor.`); }
     if(A.ichorPool&&F.field.some(c=>c.dmg>0)){ log('Ichor Pool stirs: a Crimson Spawnling rises.'); spawnFor(F,1); }
     if(C.over) return; }
   if(hasRelic(p,'wolfTotem')&&C.round%2===0&&F.field.filter(c=>c.name==='Wolf Pup').length<2) summon(F,TOKENS.wolfPup,{token:true});
@@ -2752,7 +2900,7 @@ function drawOne(F){
   return false;
 }
 function drawCards(F,n){ for(let i=0;i<n;i++) if(!drawOne(F)) break; }
-function clearHeroTemps(F){ F.field.forEach(c=>{ c.temp={atk:0,hp:0}; c.mist=false; }); F.field.slice().forEach(c=>{ if(c.dmg>=effHp(c)) killCreature(c,null); }); }
+function clearHeroTemps(F){ F.field.forEach(c=>{ c.temp={atk:0,hp:0}; c.mist=false; c.tempVig=false; }); F.field.slice().forEach(c=>{ if(c.dmg>=effHp(c)) killCreature(c,null); }); }
 
 function toggleAttacker(uid){ if(!requireActiveHero()) return; const F=activeF(); if(!F||G.combat.step!=='attack') return; const c=F.field.find(x=>x.uid===uid); if(!c||c.tapped||!ownsCreature(c)) return; F.atkSel[uid]=!F.atkSel[uid]; }
 function declareAttack(uids){
@@ -2796,7 +2944,7 @@ function bossBlocks(items){
   for(const it of sorted){ const a=it.a; if(a.mist||!crAlive(a)) continue;
     const cand=avail.filter(b=>canBlock(b,a)); if(!cand.length) continue; let pick=null; const atk=effAtk(a)+it.bonus;
     const taunt=cand.filter(b=>has(b,'taunt'));
-    const kills=b=>effAtk(b)>=hpLeft(a)+a.shield||has(b,'dt'); const survives=b=>atk<hpLeft(b)+b.shield+b.armor&&!has(a,'dt')||(has(b,'first')&&kills(b)&&!has(a,'first'));
+    const kills=b=>effAtk(b)>=hpLeft(a)+a.shield||has(b,'dt'); const survives=b=>atk<hpLeft(b)+b.shield+crArmor(b)&&!has(a,'dt')||(has(b,'first')&&kills(b)&&!has(a,'first'));
     if(taunt.length) pick=taunt.sort((x,y)=>(survives(y)-survives(x))||(hpLeft(y)-hpLeft(x)))[0];
     else if(ai==='easy'){ if(rnd()<0.35) pick=pick||cand[ri(cand.length)]; }
     else { pick=cand.find(b=>kills(b)&&survives(b))||cand.find(b=>survives(b))||cand.find(b=>kills(b)&&crValue(b)<=crValue(a)+2);
@@ -2866,7 +3014,9 @@ function whyNot(F,inst,inBlock){
   if(cardCost(F,inst)>F.mana) return 'Not enough mana';
   if(inBlock && c.type!=='instant') return 'Only instants now';
   const fx=c.fx||{};
-  if((c.type==='equipment'||fx.pump||fx.mistwalk||fx.offering||fx.hammer||fx.untapOne||fx.hurtAlly||fx.healAllyFull||(c.art&&c.art.shieldNow)) && !F.field.length) return 'Needs a creature';
+  if((c.type==='equipment'||fx.pump||fx.mistwalk||fx.offering||fx.hammer||fx.untapOne||fx.hurtAlly||fx.healAllyFull||fx.armorAlly||fx.moonstep||fx.quake||(c.art&&c.art.shieldNow)) && !F.field.length) return 'Needs a creature';
+  if((fx.armorStrike||fx.pin) && !foeField(F).length) return 'No valid enemy creature';
+  if(fx.reply){ if(!inBlock) return G.combat&&G.combat.pvp?'Use it when you are attacked':'Use it when the commander attacks'; if(!replyTarget(F)) return 'No attacking enemy creature'; }
   if(fx.raise && !F.dead.length) return 'No creature of yours has died';
   if(fx.destroy){ const t=pickDestroy(F,fx.destroy); if(!t) return 'No valid enemy creature'; }
   if(fx.cancelAttack && !inBlock) return G.combat&&G.combat.pvp?'Use it when you are attacked':'Use it when the commander attacks';
@@ -2898,7 +3048,9 @@ function playCard0(i,fi){
   if(c.type==='creature'){ summon(F,c,{inst}); }
   else if(c.type==='equipment'){ const cr=getAlly(F); if(!cr){ F.used.push(inst); }
     else if(tryProtect(cr,c.name)){ F.used.push(inst); }
-    else { cr.eq.push(inst); const q=c.eq; if(q.shield) cr.shield+=q.shield; log(`${c.name} is attached to ${cr.name}.`); } }
+    else { cr.eq.push(inst); const q=c.eq; if(q.shield) cr.shield+=q.shield; log(`${c.name} is attached to ${cr.name}.`);
+      F.field.forEach(o=>{ if(o.def.equipArmor&&crAlive(cr)){ gainArmor(cr,o.def.equipArmor); log(`${o.name}: ${cr.name} gains ${o.def.equipArmor} Armor.`); } });
+      if(cr.dmg>=effHp(cr)) killCreature(cr,null); } }
   else if(c.type==='artifact'){ const A=c.art, mw=ups(inst,'masterwork');
     if(A.drawNow){ drawCards(F,A.drawNow+mw); F.used.push(inst); }
     else if(A.shieldNow){ const cr=getAlly(F,'sturdy'); cr.shield+=A.shieldNow+mw; log(`${cr.name} gains Shield ${A.shieldNow+mw}.`); F.used.push(inst); }
@@ -2966,6 +3118,21 @@ function resolveFx(F,inst,fx,inBlock){
   if(fx.shieldAll) F.field.forEach(c=>{ if(!isImmune(c)) c.shield+=fx.shieldAll; });
   if(fx.hammer){ const cr=getAlly(F); if(cr) damageTarget(F,t,effAtk(cr)+cr.shield+R,{}); }
   if(fx.delve){ const j=F.draw.findIndex(x=>{ const ty=HC[x.id].type; return ty==='artifact'||ty==='equipment'; }); if(j>=0&&F.hand.length<HAND_MAX){ F.hand.push(F.draw.splice(j,1)[0]); } else drawCards(F,1); }
+  { const nm=HC[inst.id].name; // GM-53 Deepforge / Moonwatch spells
+  if(fx.armorAlly){ const cr=chosenAlly(F); if(cr&&!tryProtect(cr,nm)){ gainArmor(cr,fx.armorAlly); log(`${cr.name} gains ${fx.armorAlly} Armor.`); } }
+  if(fx.armorAll){ F.field.forEach(c=>{ if(!isImmune(c)) gainArmor(c,fx.armorAll); }); log(`Each of ${p.name}'s creatures gains ${fx.armorAll} Armor.`); }
+  if(fx.armorStrike){ const tc=pickDestroy(F,{}); if(tc&&!tryProtect(tc,nm)){ const n=maxArmor(F)+fx.armorStrike+R+qb(); log(`${nm} hits ${tc.name} for ${n}${fx.pierce?' (Pierce)':''}.`); damageCreature(tc,n,{pierce:!!fx.pierce,src:nm}); } }
+  if(fx.pin){ const tc=pickDestroy(F,{}); if(tc&&!tryProtect(tc,nm)){ const n=(tc.tapped?4:2)+R+qb(); log(`${nm} hits ${tc.name} for ${n}${tc.tapped?' (tapped)':''}, Pierce.`); damageCreature(tc,n,{pierce:true,src:nm}); } }
+  if(fx.reply&&inBlock){ const tc=replyTarget(F); if(tc&&!tryProtect(tc,nm)){ const n=fx.reply+R+qb(); log(`${nm} hits ${tc.name} for ${n}.`); damageCreature(tc,n,{src:nm}); if(!crAlive(tc)){ const a=chosenAlly(F,'untap'); if(a&&!tryProtect(a,nm)){ a.tapped=false; log(`${nm}: ${a.name} untaps.`); } } } }
+  if(fx.nightfall){ const b=R+qb(); foeField(F).slice().forEach(c=>damageCreature(c,(c.tapped?2:1)+b,{src:nm})); log(`${nm}: 1 damage to each enemy creature, 2 to tapped ones.`); }
+  if(fx.mountain){ const n=totalArmor(F)+R+qb(); log(`${nm}: total Armor ${n}.`); if(n>0) damageBoss(n,{src:nm,byF:F}); if(C.over) return; F.field.forEach(c=>{ c.armor=-eqArmor(c); }); log(`Each of ${p.name}'s creatures loses all its Armor.`); }
+  if(fx.quake){ const v=quakeSacrifice(F); if(v){ log(`${p.name} sacrifices ${v.name}.`); killCreature(v,null); } if(C.over) return; const n=maxArmor(F)+R+qb(); log(`${nm}: ${n} damage to each enemy creature (highest Armor).`); if(n>0) foeField(F).slice().forEach(c=>damageCreature(c,n,{src:nm})); }
+  if(fx.dawnbreak){ const n=untappedCount(F)+R+qb(); log(`${nm}: ${untappedCount(F)} untapped creatures.`); if(n>0) damageBoss(n,{src:nm,byF:F}); if(C.over) return; F.field.forEach(c=>{ c.tapped=true; }); log(`${p.name} taps each creature.`); }
+  if(fx.starlitVigil){ scry(F,1); const n=untappedCount(F); drawCards(F,n); log(`${nm}: draw ${n} (untapped creatures).`); }
+  if(fx.moonstep){ const picks=[]; const a=F.field.find(c=>c.uid===F.ally); if(a) picks.push(a); F.field.filter(c=>!picks.includes(c)).sort((x,y)=>(y.tapped-x.tapped)||(crValue(y)-crValue(x))).forEach(c=>{ if(picks.length<2) picks.push(c); });
+    picks.forEach(c=>{ if(tryProtect(c,nm)) return; c.tapped=false; c.temp.hp+=1; }); log(`${nm}: ${picks.map(c=>c.name).join(' and ')} untap and get +0/+1.`); }
+  if(fx.longVigil){ F.field.forEach(c=>{ c.tempVig=true; }); log(`${nm}: ${p.name}'s creatures have Vigilance until the next attack ends.`); scry(F,1); }
+  }
   if(fx.draw) drawCards(F,fx.draw);
   if(fx.recall){ recallBest(F); }
 }
@@ -2978,7 +3145,8 @@ function endHeroTurn(){
   const C=G.combat, F=activeF(); if(!requireActiveHero()||!F) return false;
   if(C.step==='main1') return goToCombat();
   if(C.step==='attack') declareAttack([]); if(C.over) return true;
-  for(const cr of F.field.slice()){ const e=cr.def.eot; if(!e||cr.tapped) continue;
+  for(const cr of F.field.slice()){ const e=cr.def.eot||{}; if(cr.tapped||!crAlive(cr)) continue;
+    if(runWatch(F,cr)) return true;
     if(e.wolfIfUntapped&&F.field.filter(c=>c.name==='Wolf').length<e.wolfIfUntapped) summon(F,TOKENS.wolf,{token:true});
     if(e.pingIfUntapped){ const t=foeField(F).slice().sort((a,b)=>hpLeft(a)-hpLeft(b))[0]; if(t) damageCreature(t,1,{pierce:true}); else damageBoss(1,{pierce:true,src:cr.name,byF:F}); }
     if(e.healIfUntapped){ const w=liveF().sort((a,b)=>FP(a).hp-FP(b).hp)[0]; if(w) healHero(w,e.healIfUntapped); }
@@ -3147,7 +3315,7 @@ function bossScore(id){
   if(fx.hitHero){ if(liveF().some(F=>FP(F).hp+F.block<=fx.hitHero)) s+=50; }
   if(fx.hit||fx.hitCre){ const n=fx.hit||fx.hitCre; if(hc.some(c=>hpLeft(c)+c.shield<=n&&crValue(c)>=4)) s+=6; else if(!hc.length&&fx.hitCre) s-=2; }
   if(fx.destroyTapped) s+=8; if(fx.aoeHeroes) s+=hc.length*2;
-  if(fx.aoeCre) s+=hc.filter(c=>hpLeft(c)+c.shield+c.armor<=fx.aoeCre).length*3;
+  if(fx.aoeCre) s+=hc.filter(c=>hpLeft(c)+c.shield+crArmor(c)<=fx.aoeCre).length*3;
   if(fx.summon) s+=5; if(fx.shieldSelf) s+=3; if(fx.heal&&!fx.hitHero) s+=4;
   if(fx.pumpAll) s+=G.combat.boss.field.length*2*fx.pumpAll;
   if(fx.boost) s+=G.combat.boss.field.filter(c=>!c.tapped).length*2;
@@ -3161,7 +3329,7 @@ function bossHit(n,mode,src){ // mode: any | creature | creatureFirst | hero
   if(mode!=='hero'){
     let pool=taunts.length?taunts:hc;
     if(pool.length&&(mode!=='any'||taunts.length||ai==='easy'&&rnd()<0.5||pool.some(c=>hpLeft(c)+c.shield<=n&&crValue(c)>=4))){
-      const kill=pool.filter(c=>hpLeft(c)+c.shield+c.armor<=n).sort((a,b)=>crValue(b)-crValue(a))[0];
+      const kill=pool.filter(c=>hpLeft(c)+c.shield+crArmor(c)<=n).sort((a,b)=>crValue(b)-crValue(a))[0];
       const t=kill||pool.slice().sort((a,b)=>crValue(b)-crValue(a))[0]; log(`${src} hits ${t.name} for ${n}.`); damageCreature(t,n,{}); return; }
   }
   const h=pickHeroTarget(0); damageHero(h,n,src);
@@ -3173,7 +3341,7 @@ function pickSpellCreature(mode,n){
   if(!pool.length) return null;
   const ai=DIFF().ai;
   if(!(mode!=='any'||taunts.length||ai==='easy'&&rnd()<0.5||pool.some(c=>hpLeft(c)+c.shield<=n&&crValue(c)>=4))) return null;
-  const kill=pool.filter(c=>hpLeft(c)+c.shield+c.armor<=n).sort((a,b)=>crValue(b)-crValue(a))[0];
+  const kill=pool.filter(c=>hpLeft(c)+c.shield+crArmor(c)<=n).sort((a,b)=>crValue(b)-crValue(a))[0];
   return kill||pool.slice().sort((a,b)=>crValue(b)-crValue(a))[0];
 }
 function bossFx(e){
@@ -3738,14 +3906,14 @@ function renderModal(m){
 // ===== Combat screen =====
 function crHTML(cr,o){ o=o||{};
   const cls=['cr']; if(o.cls) cls.push(o.cls); if(cr.side==='boss') cls.push('boss'); if(cr.token) cls.push('token'); if(cr.tapped) cls.push('tapped'); if(o.atk) cls.push('atk'); if(o.ally) cls.push('ally'); if(o.tgt) cls.push('tgt'); if(cr.awakened) cls.push('awakened'); if(G.combat&&G.combat.flash&&G.combat.flash.uid===cr.uid) cls.push('awaken-flash');
-  const kws=Object.keys(KW).filter(k=>has(cr,k)).map(k=>KW[k]); if(cr.armor) kws.push('Armor '+cr.armor); if(cr.immune) kws.push('Immune');
+  const kws=Object.keys(KW).filter(k=>has(cr,k)).map(k=>KW[k]); if(crArmor(cr)) kws.push('Armor '+crArmor(cr)); if(cr.immune) kws.push('Immune');
   const eq=cr.eq.map(e=>HC[e.id].name).join(', ');
   const src=artForCreature(cr);
   const face=(cr.formId&&HC[cr.formId])||(cr.id&&HC[cr.id]&&(!cr.inst||cr.id!==cr.inst.id)?HC[cr.id]:null)||(cr.inst?HC[cr.inst.id]:null);
   const title=esc((face?face.name+': '+face.text:cr.name)+(kws.length? ' · '+kws.join(', '):'')+(eq? ' · '+eq:''));
   if(src){
     cls.push('artcr');
-    return `<div class="${cls.join(' ')}" ${o.attrs||''} data-zoom="${esc(src)}" title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}${faceImg(src,cr.name)}${zoomBtn(src)}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}${cr.counters?` +${cr.counters}`:''}${eq?' 🗡':''}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
+    return `<div class="${cls.join(' ')}" ${o.attrs||''} data-zoom="${esc(src)}" title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${crArmor(cr)?`<div class="arm" title="Armor ${crArmor(cr)}">⛨${crArmor(cr)}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}${faceImg(src,cr.name)}${zoomBtn(src)}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}${cr.counters?` +${cr.counters}`:''}${eq?' 🗡':''}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
   }
   return `<div class="${cls.join(' ')}" ${o.attrs||''} title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}<div class="mn">${esc(cr.name)}</div><div class="kw">${esc(kws.join(', '))}${cr.counters?` <span class="ctr">+${cr.counters}</span>`:''}</div>${eq?`<div class="eq">🗡 ${esc(eq)}</div>`:''}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
 }
