@@ -257,6 +257,7 @@ body.blk-dragging{user-select:none;-webkit-user-select:none}
 #cardzoom img{max-width:min(520px,92vw);max-height:92vh;height:auto;border-radius:14px;box-shadow:0 12px 40px #000;pointer-events:none}
 #cardzoom.anchored{background:transparent;align-items:flex-start;justify-content:flex-start}
 #cardzoom.anchored img{position:fixed;z-index:81}
+#cardzoom .cardzoom-cap{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(520px,92vw);background:rgba(20,12,6,.92);color:#f6ecd2;border:1px solid #c9a24a;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.3;text-align:center;z-index:82;pointer-events:none}
 #cardzoom .cardzoom-close{display:none;position:fixed;top:16px;right:18px;width:40px;height:40px;border:0;border-radius:20px;background:#3a2a18;color:#f6ecd2;font-size:24px;cursor:pointer}
 #cardzoom.pinned .cardzoom-close{display:block}
 
@@ -696,6 +697,9 @@ body.embed .overlay.combat-ov{padding:0;background:#140e08}
 body.embed .modal.combat-modal{max-width:100%;border-radius:0;border-width:0 0 0 0;box-shadow:none}
 .combat-hand .waiting{padding:10px 12px;text-align:center}
 
+.relic-pips{color:#ffd85a;font-size:.8em;margin-left:3px;letter-spacing:1px}
+.standin-badge{position:absolute;left:2px;top:2px;z-index:3;background:rgba(120,20,20,.85);color:#fff;font-size:8px;padding:1px 3px;border-radius:3px;letter-spacing:.5px;pointer-events:none}
+.cr,.bc-spell{position:relative}
 /* Narrow / phone portrait: keep boss stats on one line, don't wrap the log mid-word */
 @media (max-width:520px){
   .combat-modal .clog{display:none}
@@ -1082,6 +1086,32 @@ const CARD_ART = {
   "enemy:banshee": "assets/cards/banshee.webp",
   "enemy:blackDragon": "assets/cards/blackDragon.webp",
   "enemy:boneGolem": "assets/cards/boneGolem.webp",
+  "enemy:kgSlagplate": "assets/cards/orcShield.webp",
+  "enemy:kgColossus": "assets/cards/ironGolem.webp",
+  "enemy:kgLash": "assets/cards/hammerBlow.webp",
+  "enemy:mbPackmother": "assets/cards/denMother.webp",
+  "enemy:mbHowl": "assets/cards/packHowl.webp",
+  "enemy:mbPath": "assets/cards/vineWhip.webp",
+  "enemy:mbBloom": "assets/cards/giantGrowth.webp",
+  "enemy:umHerald": "assets/cards/ghast.webp",
+  "enemy:umSentence": "assets/cards/curseWeak.webp",
+  "enemy:umChorus": "assets/cards/corpseExplode.webp",
+  "enemy:vyAssassin": "assets/cards/cutthroat.webp",
+  "enemy:vyDancer": "assets/cards/lieutenant.webp",
+  "enemy:vyDuelist": "assets/cards/bloodKnight.webp",
+  "enemy:vyFeint": "assets/cards/dirtyTrick.webp",
+  "enemy:kgBastion": "assets/cards/holdSentinel.webp",
+  "enemy:kgTyrant": "assets/cards/trollChief.webp",
+  "enemy:kgHammerfall": "assets/cards/anvilfall.webp",
+  "enemy:mbAlpha": "assets/cards/packleader.webp",
+  "enemy:mbStampede": "assets/cards/stampede.webp",
+  "enemy:mbBroodQueen": "assets/cards/wildMother.webp",
+  "enemy:umLegion": "assets/cards/raiseDead.webp",
+  "enemy:umDeathless": "assets/cards/deathKnight.webp",
+  "enemy:umCourtRises": "assets/cards/unholyReturn.webp",
+  "enemy:vyCrimsonBlade": "assets/cards/crimsonCohort.webp",
+  "enemy:vyTwinFangs": "assets/cards/orcBerserker.webp",
+  "enemy:vyKillingStroke": "assets/cards/cleave.webp",
   "enemy:mnSlagRat": "assets/cards/plagueRat.webp",
   "enemy:mnCaveBats": "assets/cards/whelp.webp",
   "enemy:mnPickGoblin": "assets/cards/sapper.webp",
@@ -1891,7 +1921,7 @@ ec('mnDeepWyrm','Deepfire Wyrm','creature',6,'5/5. Flying, Trample.',{c:{atk:5,h
 ec('mnChampion','Slagjaw Champion','creature',7,'6/6. Double Attack, Trample.',{c:{atk:6,hp:6,kw:{twice:1,trample:1}}});
 ec('mnBrawlerTok','Pit Brawler','creature',0,'2/2 token.',{c:{atk:2,hp:2},token:1});
 ec('mnRockToss','Rock Toss','spell',1,'Deal 2 damage to a hero or creature.',{fx:{hit:2}});
-ec('mnSlagArmor','Slag Armor','spell',2,'He gains Shield 3 (max Shield 6).',{fx:{shieldSelf:3}});
+ec('mnSlagArmor','Slag Armor','spell',2,'He gains Shield 3.',{fx:{shieldSelf:3}}); // GM-57: Shield cap removed (no caps)
 ec('mnNightShift','Call the Night Shift','spell',3,'Create two 2/2 Pit Brawlers.',{fx:{summon:{id:'mnBrawlerTok',n:2}}});
 ec('mnRoar',"Foreman's Roar",'spell',2,'Before he attacks: his creatures get +1 ATK and Trample this turn.',{fx:{boost:{atk:1,kw:'trample'}}});
 ec('mnCaveIn','Cave-In','spell',3,'Deal 1 damage to every hero creature.',{fx:{aoeCre:1}});
@@ -1926,7 +1956,7 @@ ec('rnWraith','Hollow Wraith','creature',4,'3/3. Flying, Deathtouch.',{c:{atk:3,
 ec('rnRevenant','Crowned Revenant','creature',7,'5/6. Flying, Lifelink, Double Attack.',{c:{atk:5,hp:6,kw:{fly:1,life:1,twice:1}}});
 ec('rnServantTok','Bone Servant','creature',0,'2/1 token.',{c:{atk:2,hp:1},token:1});
 ec('rnGraveBolt','Grave Bolt','spell',1,'Deal 2 damage to a hero or creature.',{fx:{hit:2}});
-ec('rnWard','Hollow Ward','spell',2,'He gains Shield 3 (max Shield 6).',{fx:{shieldSelf:3}});
+ec('rnWard','Hollow Ward','spell',2,'He gains Shield 3.',{fx:{shieldSelf:3}}); // GM-57: Shield cap removed (no caps)
 ec('rnServants','Rise, Servants','spell',3,'Create two 2/1 Bone Servants.',{fx:{summon:{id:'rnServantTok',n:2}}});
 ec('rnHex','Withering Hex','spell',2,"The strongest hero creature gets -2 ATK for the rest of the fight.",{fx:{curseCre:2}});
 ec('rnShroud','Shadow Shroud','spell',2,'Before he attacks: his creatures gain Flying and +1 ATK this turn.',{fx:{boost:{atk:1,kw:'fly'}}});
@@ -1934,6 +1964,35 @@ ec('rnWail','Dread Wail','spell',4,'Deal 1 damage to every hero creature and 1 t
 ec('rnDoom','Hollow Doom','spell',4,'Destroy the strongest hero creature.',{fx:{destroy:1}});
 ec('rnNightfall','Endless Night','spell',6,'Deal 3 damage to every hero creature. He heals 5.',{fx:{aoeCre:3,heal:5}});
 ec('rnDecree','Hollow King\'s Decree','spell',5,'His creatures get +2/+2 for the rest of the fight.',{fx:{pumpAll:2}});
+
+
+// ===== GM-57 boss signature cards (proposal Dec 14) and tier 4-5 power cards (David t552u). Stand-in art: existing card images, marked STAND-IN. =====
+ec('kgSlagplate','Slagplate Ogre','creature',4,'3/5. Taunt, Armor 2.',Object.assign({c:{atk:3,hp:5,kw:{taunt:1},armor:2}},{standin:1}));
+ec('kgColossus','Molten Colossus','creature',6,'5/7. Trample, Armor 2.',Object.assign({c:{atk:5,hp:7,kw:{trample:1},armor:2}},{standin:1}));
+ec('kgLash','Foreman\'s Lash','spell',3,'Before he attacks: his creatures get +2 ATK and Trample this turn.',Object.assign({fx:{boost:{atk:2,kw:'trample'}}},{standin:1}));
+ec('mbPackmother','Thornveil Packmother','creature',4,'3/4. Rally.',Object.assign({c:{atk:3,hp:4,kw:{rally:1}}},{standin:1}));
+ec('mbHowl','Howl of the Hollow','spell',4,'Create three 2/2 Gloom Wolves.',Object.assign({fx:{summon:{id:'wdWolfTok',n:3}}},{standin:1}));
+ec('mbPath','Strangling Path','spell',3,'Before he attacks: tap 3 of the heroes\' untapped creatures.',Object.assign({fx:{tap:3}},{standin:1}));
+ec('mbBloom','Sorrowroot Bloom','spell',5,'His creatures get +2/+2 for the rest of the fight.',Object.assign({fx:{pumpAll:2}},{standin:1}));
+ec('umHerald','Gravechill Herald','creature',3,'2/3. Start of his turn: 1 damage to a hero\'s creature (or a hero).',Object.assign({c:{atk:2,hp:3,upkeep:{ping:1}}},{standin:1}));
+ec('umSentence','Hollow Sentence','spell',3,'The strongest hero creature gets -3 ATK for the rest of the fight.',Object.assign({fx:{curseCre:3}},{standin:1}));
+ec('umChorus','Grave Chorus','spell',5,'Deal 1 damage to every hero creature and every hero. Return 1 of his dead creatures to play, tapped.',Object.assign({fx:{aoeHeroes:1,raise:1}},{standin:1}));
+ec('vyAssassin','Shrine Assassin','creature',2,'2/1. Haste, Pierce.',Object.assign({c:{atk:2,hp:1,kw:{haste:1,pierce:1}}},{standin:1}));
+ec('vyDancer','Duskblade Dancer','creature',3,'3/2. First Strike, Pierce.',Object.assign({c:{atk:3,hp:2,kw:{first:1,pierce:1}}},{standin:1}));
+ec('vyDuelist','Crimson Duelist','creature',5,'4/3. Double Attack, Pierce.',Object.assign({c:{atk:4,hp:3,kw:{twice:1,pierce:1}}},{standin:1}));
+ec('vyFeint','Moonlit Feint','spell',3,'Before he attacks: tap 3 of the heroes\' untapped creatures.',Object.assign({fx:{tap:3}},{standin:1}));
+ec('kgBastion','Slagplate Bastion','creature',5,'4/7. Taunt, Trample, Armor 2.',Object.assign({c:{atk:4,hp:7,kw:{taunt:1,trample:1},armor:2}},{standin:1}));
+ec('kgTyrant','Slagjaw Tyrant','creature',7,'7/8. Trample, Armor 3. Rally.',Object.assign({c:{atk:7,hp:8,kw:{trample:1,rally:1},armor:3}},{standin:1}));
+ec('kgHammerfall','Hammerfall','spell',4,'His creatures get +2/+2 and Trample for the rest of the fight.',Object.assign({fx:{pumpAll:2,grantKw:'trample'}},{standin:1}));
+ec('mbAlpha','Gloomfang Alpha','creature',4,'4/4. Rally. When he plays it: create a 2/2 Gloom Wolf.',Object.assign({c:{atk:4,hp:4,kw:{rally:1},etb:{summon:{id:'wdWolfTok',n:1}}}},{standin:1}));
+ec('mbStampede','Stampede of the Hollow','spell',5,'Create three 2/2 Gloom Wolves. His creatures get +1/+1 for the rest of the fight.',Object.assign({fx:{summon:{id:'wdWolfTok',n:3},pumpAll:1}},{standin:1}));
+ec('mbBroodQueen','Thornveil Brood Queen','creature',6,'4/6. Rally. Start of his turn: create a 2/2 Gloom Wolf.',Object.assign({c:{atk:4,hp:6,kw:{rally:1},upkeep:{summon:{id:'wdWolfTok',n:1}}}},{standin:1}));
+ec('umLegion','Grave Legion','spell',4,'Return 2 of his dead creatures to play. They get +1/+1.',Object.assign({fx:{raise:2,raiseBonus:1}},{standin:1}));
+ec('umDeathless','Deathless Knight','creature',6,'5/5. Lifelink. Dies: return it to play, tapped.',Object.assign({c:{atk:5,hp:5,kw:{life:1},death:{returnSelf:1}}},{standin:1}));
+ec('umCourtRises','The Court Rises','spell',6,'Return 3 of his dead creatures to play.',Object.assign({fx:{raise:3}},{standin:1}));
+ec('vyCrimsonBlade','Crimson Blade','creature',4,'4/3. First Strike, Haste, Pierce.',Object.assign({c:{atk:4,hp:3,kw:{first:1,haste:1,pierce:1}}},{standin:1}));
+ec('vyTwinFangs','Twin Fang Adept','creature',5,'4/4. Double Attack, First Strike, Pierce.',Object.assign({c:{atk:4,hp:4,kw:{twice:1,first:1,pierce:1}}},{standin:1}));
+ec('vyKillingStroke','Killing Stroke','spell',4,'Before he attacks: his creatures get +2 ATK, First Strike and Pierce this turn.',Object.assign({fx:{boost:{atk:2,kw:'first',kw2:'pierce'}}},{standin:1}));
 
 const ERELICS = {
   stolenPurse:{name:'Stolen Purse', text:"When one of his creatures damages a hero, that hero loses 1 gold."},
@@ -1969,6 +2028,11 @@ const COMMANDERS = {
   youngDrake:{name:'Young Drake', icon:'🐲', hp:15, perHero:7, atk:3, mana:5, relics:['scaleLite'], deck:{whelp:4,kobold:3,fireBreath:2}},
   banditBoss:{name:'Mine Bandit Boss', icon:'🪓', hp:14, perHero:6, atk:2, mana:5, relics:['stolenPurse'], deck:{cutthroat:4,banditArcher:2,thug:3,shiv:4}},
   apprentice:{name:'Rogue Apprentice', icon:'🧙', hp:13, perHero:6, atk:2, mana:6, relics:['loadedDice'], deck:{kobold:4,shiv:2,fireBreath:3,wingBuffet:1}},
+  // GM-57 town bosses: the fight shows the boss's own name and title. HP/ATK/mana/deck/relics come from TOWN_LEVEL / TOWN_DECKS / TOWN_BOSS_RELICS.
+  korgrath:{name:'Korgrath Slagjaw, Tyrant of the Slagjaw Mine', short:'Korgrath Slagjaw', title:'Tyrant of the Slagjaw Mine', icon:'🪨', hp:45, perHero:10, atk:3, mana:5, relics:[], deck:{}},
+  mossbane:{name:'Mossbane, the Thorn Wraith of Sorrowroot Wood', short:'Mossbane', title:'the Thorn Wraith of Sorrowroot Wood', icon:'🌿', hp:45, perHero:10, atk:3, mana:5, relics:[], deck:{}},
+  umbrath:{name:'Umbrath, the Hollow King of the Fallen Spire', short:'Umbrath', title:'the Hollow King of the Fallen Spire', icon:'👑', hp:45, perHero:10, atk:3, mana:5, relics:[], deck:{}},
+  vyrel:{name:'Vyrel Duskblade, the Crimson Blade-Dancer', short:'Vyrel Duskblade', title:'the Crimson Blade-Dancer', icon:'🗡️', hp:45, perHero:10, atk:3, mana:5, relics:[], deck:{}},
 };
 
 // Town boss levels (3D town only, not campaign commanders). Table-driven so David can tweak.
@@ -1992,33 +2056,143 @@ const TOWN_LEVEL = {
 };
 const TOWN_MAX_LEVEL = 10;
 // Boss relics by level (index = level-1).
-const TOWN_RELICS = {
+const TOWN_RELICS = { // before GM-57 (kept for reference; town fights now use TOWN_BOSS_RELICS below)
   mine:  lv => lv>=6?['stolenPurse','ambusherHorn']:['stolenPurse'],
   wood:  lv => ['packHunt'],
   ruins: lv => lv>=9?['graveTide','witheringAura','phylactery']:lv>=6?['graveTide','witheringAura']:['graveTide'],
 };
+// GM-57 town boss relics (David t553u): each boss has 3 relics, all in play at every tier, each upgraded by tier (tier = ceil(level/2)).
+// Tier 1 is the base relic; tiers 2-5 show as "Name +1" .. "Name +4". fx holds the numbers the engine reads (townRelic).
+const TOWN_BOSS_RELICS = {
+  mine: [ // Korgrath
+    {key:'kgPurse', base:'stolenPurse', name:'Stolen Purse', tiers:[
+      {t:"When one of his creatures damages a hero, that hero loses 1 gold.", fx:{gold:1}},
+      {t:"When one of his creatures damages a hero, that hero loses 1 gold and 1 HP.", fx:{gold:1,hp:1}},
+      {t:"When one of his creatures damages a hero, that hero loses 2 gold.", fx:{gold:2}},
+      {t:"When one of his creatures damages a hero, that hero loses 2 gold and 1 HP.", fx:{gold:2,hp:1}},
+      {t:"When one of his creatures damages a hero, that hero loses 3 gold and 1 HP.", fx:{gold:3,hp:1}},
+      ]},
+    {key:'kgPlating', base:'ironWill', name:'Slagplate Armor', tiers:[
+      {t:"His creatures get +0/+1.", fx:{hp:1}},
+      {t:"His creatures get +0/+2.", fx:{hp:2}},
+      {t:"His creatures have Armor 1.", fx:{armor:1}},
+      {t:"His creatures have Armor 1 and +0/+1.", fx:{armor:1,hp:1}},
+      {t:"His creatures have Armor 2 and +0/+1.", fx:{armor:2,hp:1}},
+      ]},
+    {key:'kgHammer', base:'warhost', name:"Tyrant's Hammer", tiers:[
+      {t:"His creatures have Trample.", fx:{trample:1}},
+      {t:"He gets +1 ATK. His creatures have Trample.", fx:{atk:1,trample:1}},
+      {t:"He gets +2 ATK. His creatures have Trample.", fx:{atk:2,trample:1}},
+      {t:"He gets +2 ATK. His creatures have Trample and +0/+1.", fx:{atk:2,trample:1,chp:1}},
+      {t:"He gets +3 ATK. His creatures have Trample and +0/+1.", fx:{atk:3,trample:1,chp:1}},
+      ]},
+  ],
+  wood: [ // Mossbane
+    {key:'mbPack', base:'packHunt', name:'Pack Hunt', tiers:[
+      {t:"While he has 3 or more creatures, they get +1 ATK.", fx:{atk:1,need:3}},
+      {t:"While he has 3 or more creatures, they get +1 ATK and +0/+1.", fx:{atk:1,hp:1,need:3}},
+      {t:"While he has 2 or more creatures, they get +1 ATK.", fx:{atk:1,need:2}},
+      {t:"While he has 2 or more creatures, they get +1 ATK and +0/+1.", fx:{atk:1,hp:1,need:2}},
+      {t:"While he has 2 or more creatures, they get +2 ATK.", fx:{atk:2,need:2}},
+      ]},
+    {key:'mbBrood', base:'broodClutch', name:'Brood of the Wood', tiers:[
+      {t:"Rounds 6, 12, 18…: he creates a 1/1 Gloom Wolf Pup.", fx:{every:6,n:1,st:1}},
+      {t:"Rounds 5, 10, 15…: he creates a 1/1 Gloom Wolf Pup.", fx:{every:5,n:1,st:1}},
+      {t:"Rounds 4, 8, 12…: he creates a 1/1 Gloom Wolf Pup.", fx:{every:4,n:1,st:1}},
+      {t:"Rounds 4, 8, 12…: he creates a 2/2 Gloom Wolf.", fx:{every:4,n:1,st:2}},
+      {t:"Rounds 3, 6, 9…: he creates a 2/2 Gloom Wolf.", fx:{every:3,n:1,st:2}},
+      ]},
+    {key:'mbBriar', base:'scaleLite', name:'Briar Grasp', tiers:[
+      {t:"His creatures have Reach.", fx:{reach:1}},
+      {t:"His creatures have Reach and +0/+1.", fx:{reach:1,chp:1}},
+      {t:"His creatures have Reach and Deathtouch.", fx:{reach:1,dt:1}},
+      {t:"His creatures have Reach, Deathtouch and +0/+1.", fx:{reach:1,dt:1,chp:1}},
+      {t:"Before he attacks: tap 1 of the heroes' untapped creatures. His creatures have Reach, Deathtouch and +0/+1.", fx:{tap:1,reach:1,dt:1,chp:1}},
+      ]},
+  ],
+  ruins: [ // Umbrath
+    {key:'umTide', base:'graveTide', name:'Grave Tide', tiers:[
+      {t:"When one of his creatures dies (not exiled), 25%: it returns as a 1/1 Zombie.", fx:{chance:0.25,st:1}},
+      {t:"When one of his creatures dies (not exiled), 25%: it returns as a 2/2 Zombie.", fx:{chance:0.25,st:2}},
+      {t:"When one of his creatures dies (not exiled), 50%: it returns as a 1/1 Zombie.", fx:{chance:0.5,st:1}},
+      {t:"When one of his creatures dies (not exiled), 50%: it returns as a 2/2 Zombie.", fx:{chance:0.5,st:2}},
+      {t:"When one of his creatures dies (not exiled), 75%: it returns as a 2/2 Zombie.", fx:{chance:0.75,st:2}},
+      ]},
+    {key:'umAura', base:'witheringAura', name:'Withering Aura', tiers:[
+      {t:"Hero creatures get -1 ATK.", fx:{atk:1}},
+      {t:"Hero creatures get -1 ATK, and his creatures get +0/+1.", fx:{atk:1,chp:1}},
+      {t:"Hero creatures get -1 HP (minimum 1).", fx:{hp:1}},
+      {t:"Hero creatures get -1 HP (minimum 1), and his creatures get +0/+1.", fx:{hp:1,chp:1}},
+      {t:"Hero creatures get -1/-1 (HP minimum 1).", fx:{atk:1,hp:1}},
+      ]},
+    {key:'umPhyl', base:'phylactery', name:'Phylactery', tiers:[
+      {t:"When he would be defeated, the Phylactery shatters: he returns at 3 HP instead, unless heroes have exiled 2 of his creatures this fight.", fx:{hp:3}},
+      {t:"When he would be defeated, the Phylactery shatters: he returns at 5 HP instead, unless heroes have exiled 2 of his creatures this fight.", fx:{hp:5}},
+      {t:"When he would be defeated, the Phylactery shatters: he returns at 7 HP instead, unless heroes have exiled 2 of his creatures this fight.", fx:{hp:7}},
+      {t:"When he would be defeated, the Phylactery shatters: he returns at 9 HP with Shield 1 instead, unless heroes have exiled 2 of his creatures this fight.", fx:{hp:9,shield:1}},
+      {t:"When he would be defeated, the Phylactery shatters: he returns at 12 HP with Shield 1 and returns his strongest dead creature to play, unless heroes have exiled 2 of his creatures this fight.", fx:{hp:12,shield:1,raise:1}},
+      ]},
+  ],
+  darkelf: [ // Vyrel
+    {key:'vyHorn', base:'ambusherHorn', name:"Ambusher's Horn", tiers:[
+      {t:"Start of the fight: he creates one 1/1 Bandit Cutthroat with Haste, untapped.", fx:{n:1,atk:1,hp:1}},
+      {t:"Start of the fight: he creates one 2/1 Bandit Cutthroat with Haste, untapped.", fx:{n:1,atk:2,hp:1}},
+      {t:"Start of the fight: he creates one 2/1 Bandit Cutthroat with Haste and Pierce, untapped.", fx:{n:1,atk:2,hp:1,pierce:1}},
+      {t:"Start of the fight: he creates one 2/2 Bandit Cutthroat with Haste and Pierce, untapped.", fx:{n:1,atk:2,hp:2,pierce:1}},
+      {t:"Start of the fight: he creates one 3/2 Bandit Cutthroat with Haste and Pierce, untapped.", fx:{n:1,atk:3,hp:2,pierce:1}},
+      ]},
+    {key:'vyDice', base:'loadedDice', name:'Loaded Dice', tiers:[
+      {t:"When a hero casts an instant, that hero loses 1 HP.", fx:{hit:1}},
+      {t:"When a hero casts an instant, that hero loses 1 HP. He gets +1 ATK.", fx:{hit:1,batk:1}},
+      {t:"When a hero casts an instant, that hero loses 2 HP.", fx:{hit:2}},
+      {t:"When a hero casts an instant, that hero loses 2 HP. He gets +1 ATK.", fx:{hit:2,batk:1}},
+      {t:"When a hero casts an instant, that hero loses 2 HP. He gets +2 ATK.", fx:{hit:2,batk:2}},
+      ]},
+    {key:'vyEdge', base:'dragonscale', name:'Crimson Edge', tiers:[
+      {t:"His creatures have Pierce.", fx:{pierce:1}},
+      {t:"His creatures have Pierce and +0/+1.", fx:{pierce:1,chp:1}},
+      {t:"His creatures have Pierce and +1/+1.", fx:{pierce:1,atk:1,chp:1}},
+      {t:"His creatures have Pierce, First Strike and +0/+1.", fx:{pierce:1,first:1,chp:1}},
+      {t:"His creatures have Pierce, First Strike and +1/+1. He gets +1 ATK.", fx:{pierce:1,first:1,atk:1,chp:1,batk:1}},
+      ]},
+  ],
+};
+function townBossRelicIds(kind,lv){ const t=townTier(lv); return (TOWN_BOSS_RELICS[kind]||TOWN_BOSS_RELICS.mine).map(r=>r.key+'_t'+t); }
+function townRelicDef(id){ const m=/^(\w+)_t([1-5])$/.exec(id||''); if(!m) return null; for(const k in TOWN_BOSS_RELICS) for(const r of TOWN_BOSS_RELICS[k]) if(r.key===m[1]){ const t=+m[2]; return {name:r.name+(t>1?' +'+(t-1):''), text:r.tiers[t-1].t, fx:r.tiers[t-1].fx, tier:t, base:r.base, key:r.key}; } return null; }
+// fx of the town relic of this key on the current boss, or null.
+function townRelic(key){ const C=G&&G.combat; if(!C||!C.boss||!C.boss.relics) return null; for(const id of C.boss.relics){ const d=townRelicDef(id); if(d&&d.key===key) return d.fx; } return null; }
+for(const k in TOWN_BOSS_RELICS) for(const r of TOWN_BOSS_RELICS[k]) for(let t=1;t<=5;t++){ const id=r.key+'_t'+t, d=townRelicDef(id); ERELICS[id]={name:d.name,text:d.text}; if(typeof CARD_ART!=='undefined'&&CARD_ART['boss_relic:'+r.base]) CARD_ART['boss_relic:'+id]=CARD_ART['boss_relic:'+r.base]; }
 // Deck tiers: levels 1-2 = tier 1, 3-4 = 2, 5-6 = 3, 7-8 = 4, 9-10 = 5. Stronger cards unlock at higher tiers.
 const TOWN_DECKS = {
-  mine: [
-    {cutthroat:3,mnSlagRat:4,mnCaveBats:2,mnPickGoblin:3,thug:2,mnRockToss:3,mnSlagArmor:1},
-    {cutthroat:3,mnSlagRat:2,mnCaveBats:3,mnPickGoblin:3,banditArcher:2,thug:2,mnOreOgre:2,mnRockToss:3,mnSlagArmor:1,mnNightShift:2,mnRoar:1},
-    {cutthroat:2,mnCaveBats:3,mnPickGoblin:3,banditArcher:2,mnOreOgre:3,lieutenant:2,mnOverseer:2,mnRockToss:2,mnRoar:2,mnNightShift:2,mnCaveIn:2,mnBoulder:1,mnSlagArmor:1},
-    {cutthroat:2,mnCaveBats:3,mnPickGoblin:3,banditArcher:2,mnOreOgre:3,lieutenant:2,mnOverseer:2,mnSlagGolem:2,mnDeepWyrm:1,mnRockToss:2,mnRoar:2,mnNightShift:2,mnCaveIn:1,mnBoulder:1,mnCrush:1,mnSlagArmor:1},
-    {cutthroat:2,mnCaveBats:2,mnPickGoblin:3,mnOreOgre:3,lieutenant:2,mnOverseer:2,mnSlagGolem:2,mnDeepWyrm:2,mnChampion:1,mnRockToss:2,mnRoar:2,mnNightShift:2,mnCaveIn:1,mnBoulder:2,mnCrush:1,mnCollapse:1,mnForgeFury:1,mnSlagArmor:1},
+  // GM-57 (Dec 14): proposal decks per boss, 5 tiers (levels 1-2, 3-4, 5-6, 7-8, 9-10), sizes 18/24/27/30/32.
+  // Tiers 4-5 also hold each boss's power cards (David t552u), swapped in for weaker cards so tier sizes stay the same.
+  mine: [ // Korgrath Slagjaw, The Hammer
+    {mnSlagRat:4,mnPickGoblin:3,mnOreOgre:4,mnRockToss:3,mnSlagArmor:2,mnRoar:2},
+    {mnSlagRat:3,mnPickGoblin:3,mnOreOgre:4,kgSlagplate:2,mnOverseer:2,mnRockToss:3,mnSlagArmor:2,mnRoar:2,kgLash:1,mnNightShift:2},
+    {mnSlagRat:3,mnPickGoblin:3,mnOreOgre:4,mnOverseer:2,kgSlagplate:3,mnSlagGolem:1,mnRockToss:2,mnSlagArmor:2,mnRoar:2,kgLash:2,mnNightShift:1,mnCrush:1,mnBoulder:1},
+    {mnSlagRat:2,mnPickGoblin:3,mnOreOgre:4,mnOverseer:2,kgSlagplate:3,mnSlagGolem:2,kgColossus:1,mnRockToss:1,mnSlagArmor:1,mnRoar:2,kgLash:2,mnNightShift:1,mnBoulder:1,mnCrush:2,mnForgeFury:1,kgBastion:1,kgHammerfall:1},
+    {mnSlagRat:2,mnPickGoblin:3,mnOreOgre:4,mnOverseer:2,kgSlagplate:2,mnSlagGolem:2,kgColossus:2,mnChampion:1,mnRockToss:1,mnSlagArmor:1,mnRoar:1,kgLash:2,mnNightShift:1,mnBoulder:1,mnCrush:2,mnForgeFury:1,kgBastion:2,kgHammerfall:1,kgTyrant:1},
   ],
-  wood: [
-    {wdSprite:4,direWolf:5,wdStrangler:2,wdStalker:2,wdThornDart:3,wdSap:1,wdRoots:1},
-    {wdSprite:4,direWolf:3,wdStrangler:2,wdStalker:3,wdOwl:2,alphaFang:1,wdThornDart:3,wdRoots:2,wdSap:1,wdGloomCall:2,wdBriars:1},
-    {wdSprite:2,direWolf:3,wdStrangler:2,wdStalker:3,wdOwl:3,alphaFang:2,wdHulk:2,wdThornDart:2,wdRoots:2,wdSap:1,wdGloomCall:2,wdBriars:2,wdThornBurst:1},
-    {direWolf:3,wdSprite:2,wdStrangler:2,wdStalker:2,wdOwl:3,alphaFang:2,wdHulk:2,wdWraith:2,wdThornDart:2,wdRoots:2,wdSap:1,wdGloomCall:2,wdBriars:2,wdThornBurst:1,wdFrenzy:1,wdDevour:1},
-    {direWolf:2,wdStrangler:2,wdStalker:3,wdOwl:2,alphaFang:2,wdHulk:2,wdWraith:2,wdColossus:1,wdThornDart:2,wdRoots:2,wdSap:1,wdGloomCall:2,wdBriars:2,wdThornBurst:1,wdFrenzy:2,wdDevour:1,wdStorm:1},
+  wood: [ // Mossbane, The Pack
+    {wdSprite:4,direWolf:4,wdStalker:3,wdThornDart:3,wdRoots:2,wdSap:1,wdGloomCall:1},
+    {wdSprite:4,direWolf:4,wdStalker:3,wdOwl:2,mbPackmother:1,wdThornDart:3,wdRoots:2,wdGloomCall:3,wdFrenzy:2},
+    {wdSprite:3,direWolf:4,wdStalker:3,wdOwl:3,mbPackmother:3,wdHulk:1,wdThornDart:2,wdRoots:2,wdGloomCall:3,wdFrenzy:2,mbPath:1},
+    {wdSprite:3,direWolf:4,wdStalker:3,wdOwl:2,mbPackmother:3,wdHulk:1,wdWraith:1,wdThornDart:1,wdRoots:1,wdGloomCall:2,wdFrenzy:3,mbPath:2,mbHowl:2,mbAlpha:1,mbStampede:1},
+    {wdSprite:3,direWolf:4,wdStalker:2,wdOwl:3,mbPackmother:4,wdHulk:1,wdWraith:1,wdColossus:1,wdThornDart:1,wdGloomCall:1,wdFrenzy:3,mbPath:2,mbHowl:2,mbBloom:1,mbAlpha:1,mbStampede:1,mbBroodQueen:1},
   ],
-  ruins: [
-    {skelArcher:3,zombie:4,rnWisp:3,rnSquire:3,ghast:1,rnGraveBolt:3,rnWard:1},
-    {skelArcher:2,zombie:3,rnWisp:3,rnSquire:3,ghast:2,banshee:1,rnGravewing:2,rnGraveBolt:3,rnWard:1,rnServants:2,rnHex:2},
-    {zombie:2,rnWisp:2,rnSquire:3,ghast:2,banshee:2,rnGravewing:3,rnSentinel:2,rnGraveBolt:2,rnWard:1,rnServants:2,rnHex:2,rnShroud:2,soulDrain:2},
-    {rnWisp:2,rnSquire:2,ghast:2,banshee:2,rnGravewing:3,rnSentinel:2,rnWraith:2,boneGolem:2,rnGraveBolt:2,rnServants:2,rnHex:2,rnShroud:2,soulDrain:2,rnWail:2,rnDoom:1,rnWard:1},
-    {zombie:2,rnSquire:3,banshee:2,rnGravewing:3,rnSentinel:2,rnWraith:2,boneGolem:2,deathKnight:2,rnRevenant:1,rnGraveBolt:2,rnServants:2,rnHex:2,rnShroud:2,soulDrain:2,rnWail:1,rnDoom:1,rnNightfall:1,rnDecree:1,raiseFallen:1},
+  ruins: [ // Umbrath, The Court
+    {skelArcher:4,zombie:4,rnSquire:3,rnWisp:3,ghast:1,rnGraveBolt:2,rnHex:1},
+    {skelArcher:3,zombie:4,rnSquire:3,rnWisp:2,ghast:3,umHerald:2,rnGraveBolt:2,rnHex:2,rnServants:2,rnWail:1},
+    {skelArcher:3,zombie:3,rnSquire:3,rnWisp:2,ghast:3,umHerald:3,rnSentinel:2,rnGraveBolt:2,rnHex:1,umSentence:1,rnWail:2,rnDoom:1,soulDrain:1},
+    {skelArcher:2,zombie:3,rnSquire:3,rnWisp:2,ghast:2,umHerald:4,rnSentinel:2,boneGolem:2,deathKnight:1,rnGraveBolt:1,umSentence:2,rnWail:2,umChorus:1,rnDoom:1,umLegion:1,umDeathless:1},
+    {skelArcher:2,zombie:2,rnSquire:3,rnWisp:2,ghast:2,umHerald:4,rnSentinel:2,boneGolem:2,deathKnight:2,umSentence:2,rnWail:1,umChorus:1,rnNightfall:1,rnDoom:2,soulDrain:1,umLegion:1,umDeathless:1,umCourtRises:1},
+  ],
+  darkelf: [ // Vyrel Duskblade, The Duel
+    {cutthroat:4,vyAssassin:4,mnPickGoblin:4,shiv:3,dirtyTrick:2,smokeBomb:1},
+    {cutthroat:4,vyAssassin:4,mnPickGoblin:4,vyDancer:3,rnSquire:2,shiv:4,dirtyTrick:2,smokeBomb:1},
+    {cutthroat:4,vyAssassin:4,mnPickGoblin:4,vyDancer:4,rnSquire:2,lieutenant:1,shiv:4,dirtyTrick:2,crushingBlow:1,cleave:1},
+    {cutthroat:4,vyAssassin:4,mnPickGoblin:4,vyDancer:4,vyDuelist:2,rnSquire:2,lieutenant:1,shiv:3,dirtyTrick:1,crushingBlow:1,command:1,cleave:1,vyCrimsonBlade:1,vyKillingStroke:1},
+    {cutthroat:4,vyAssassin:4,mnPickGoblin:3,vyDancer:4,vyDuelist:3,rnSquire:2,lieutenant:1,shiv:3,vyFeint:1,crushingBlow:1,command:2,cleave:1,vyCrimsonBlade:1,vyKillingStroke:1,vyTwinFangs:1},
   ],
 };
 function townTier(lv){ return Math.min(5,Math.ceil(Math.max(1,Math.min(TOWN_MAX_LEVEL,+lv||1))/2)); }
@@ -2439,7 +2613,7 @@ function startCombat(spec, players){
       hp=ts.hp+ts.perHero*(N-1); atk=ts.atk+(ts.atkPerHero!=null?ts.atkPerHero:1)*(N-1); manaCap=ts.cap+(N-1)*2; manaPlayed=sc.start+(ts.mana||0);
       const pz=ts.party&&ts.party[N]; // per-party-size tuning: keeps 2/3/4-player as hard as solo
       if(pz){ hp=ts.hp+pz.hp; atk=ts.atk+pz.atk; }
-      deckDef=townDeck(kind,lv); if(TOWN_RELICS[kind]) relics=TOWN_RELICS[kind](lv);
+      deckDef=townDeck(kind,lv); relics=townBossRelicIds(kind,lv); // GM-57: the boss's 3 relics at this tier's upgrade
     }
   }
   const deck=[]; for(const id in deckDef) for(let i=0;i<deckDef[id];i++) deck.push(id); shuffle(deck);
@@ -2464,6 +2638,8 @@ function startCombat(spec, players){
   C.fighters.forEach(F=>drawCards(F,HAND_BOUGHT)); // opening hand (was the turn-1 refill)
   log(`⚔️ Battle: ${players.map(p=>p.name).join(', ')} vs ${B.icon} ${B.name} (${hp} HP${B.shield?', Shield '+B.shield:''}, ATK ${B.atk}). Relics: ${relics.map(r=>ERELICS[r].name).join(', ')}.`);
   if(relics.includes('ambusherHorn')){ for(let i=0;i<2;i++) summonBoss(EC.cutthroat,{untapped:true,noHasteAttack:true}); log('Ambush! Two Bandit Cutthroats leap out, ready to attack.'); }
+  { const vh=townRelic('vyHorn'); if(vh){ for(let i=0;i<vh.n;i++){ const cr=summonBoss(EC.cutthroat,{untapped:true,noHasteAttack:true}); if(vh.name) cr.name=vh.name; cr.baseAtk=vh.atk; cr.baseHp=vh.hp; if(vh.pierce) cr.kw.pierce=1; if(vh.first) cr.kw.first=1; } log(`🗡️ ${ERELICS[relics.find(r=>r.startsWith('vyHorn'))].name}: ${vh.n} ambusher${vh.n>1?'s leap':' leaps'} out, ready to attack.`); } }
+  { const br=townRelic('mbBrood'); if(br&&br.open){ for(let i=0;i<br.open;i++){ const w=summonBoss(EC.wdWolfTok,{id:'wdWolfTok',token:true}); if(br.st){ w.baseAtk=br.st; w.baseHp=br.st; } } log(`🐺 ${ERELICS[relics.find(r=>r.startsWith('mbBrood'))].name}: ${br.open} Gloom Wolf${br.open>1?'ves join':' joins'} the pack.`); } }
   startHeroTurn(0);
 }
 
@@ -2483,13 +2659,18 @@ function has(cr,k){
   if(cr.kw[k]) return true;
   for(const e of cr.eq){ const q=HC[e.id].eq; if(q.kw&&q.kw[k]) return true; }
   if(k==='haste'&&cr.side==='boss'&&G.combat.boss.arts.includes('warDrums')) return true;
+  if(cr.side==='boss'&&!cr.cmd&&typeof townRelic==='function'){ // GM-57 town boss relic keywords
+    if(k==='trample'){ const h=townRelic('kgHammer'); if(h&&h.trample) return true; }
+    if(k==='reach'||k==='dt'){ const b=townRelic('mbBriar'); if(b&&b[k]) return true; }
+    if(k==='pierce'||k==='first'||k==='twice'){ const e=townRelic('vyEdge'); if(e&&e[k]) return true; }
+  }
   if(k==='vig'&&cr.side==='hero'){ if(cr.tempVig) return true; const F=ownerF(cr); if(F) for(const a of F.arts){ const A=HC[a.id].art; if(A&&(A.vigAll||(A.hawkLord&&isHawk(cr)))) return true; } } // Moonwatch Standard, Eyrie Perch, Long Vigil
   return false;
 }
 // ---------- GM-53: Armor, Temper and Watch helpers (Deepforge / Moonwatch) ----------
 function isHawk(cr){ return !!cr && cr.name==='Hawk'; }
 function eqArmor(cr){ let a=0; for(const e of cr.eq) a+=HC[e.id].eq.armor||0; return a; }
-function crArmor(cr){ return Math.max(0,(cr.armor||0)+eqArmor(cr)); } // total Armor: the creature's own (Temper etc.) plus its gear
+function crArmor(cr){ let a=(cr.armor||0)+eqArmor(cr); if(cr.side==='boss'&&typeof townRelic==='function'){ const p=townRelic('kgPlating'); if(p&&p.armor) a+=p.armor; } return Math.max(0,a); } // total Armor: the creature's own (Temper etc.) plus its gear
 function gainArmor(cr,n){ if(!cr||n<=0) return; cr.armor=(cr.armor||0)+n; } // no cap (David, Dec 5)
 function maxArmor(F){ return F.field.reduce((m,c)=>Math.max(m,crArmor(c)),0); }
 function totalArmor(F){ return F.field.reduce((m,c)=>m+crArmor(c),0); }
@@ -2580,7 +2761,7 @@ function exileHighestUntilLeave(F, host){
   host.holding.push(t);
   log(`✖ ${t.name} is exiled until ${host.name} leaves this fight.`);
 }
-function effAtk(cr){
+function effAtk(cr){ // GM-57: upgraded Withering Aura also cuts hero creature ATK (applied at the end)
   const C=G.combat; let a=cr.baseAtk+cr.counters+cr.temp.atk+cr.atkBonus-cr.curse;
   if(cr.side==='hero'){
     const F=ownerF(cr), p=F?FP(F):null;
@@ -2595,15 +2776,20 @@ function effAtk(cr){
   } else {
     const B=C.boss; if(B.relics.includes('crown')) a+=1;
     if(B.relics.includes('packHunt')&&B.field.length>=2) a+=1;
+    if(typeof townRelic==='function'){ const pk=townRelic('mbPack'); if(pk&&B.field.length>=pk.need) a+=pk.atk||0; const pl=townRelic('kgPlating'); if(pl&&pl.atk) a+=pl.atk; const ed=townRelic('vyEdge'); if(ed&&ed.atk) a+=ed.atk; const hm=townRelic('kgHammer'); if(hm&&hm.catk) a+=hm.catk; const au=townRelic('umAura'); if(au&&au.catk) a+=au.catk; const dc=townRelic('vyDice'); if(dc&&dc.catk) a+=dc.catk; }
+    if(cr.permAtk) a+=cr.permAtk;
     if(cr.tags.includes('whelp')&&B.arts.includes('moltenHoard')) a+=1;
   }
+  if(cr.side==='hero'&&typeof townRelic==='function'){ const au=townRelic('umAura'); if(au&&au.atk) a-=au.atk; }
   return Math.max(0,a);
 }
 function effHp(cr){
-  let h=cr.baseHp+cr.counters+cr.temp.hp;
+  let h=cr.baseHp+cr.counters+cr.temp.hp+(cr.permHp||0);
+  if(cr.side==='boss'&&typeof townRelic==='function'){ const pl=townRelic('kgPlating'); if(pl&&pl.hp) h+=pl.hp; for(const kk of ['kgHammer','mbBriar','vyEdge','umAura','vyDice']){ const rr=townRelic(kk); if(rr&&rr.chp) h+=rr.chp; } const pk=townRelic('mbPack'); if(pk&&pk.hp&&G.combat.boss.field.length>=pk.need) h+=pk.hp; }
   if(cr.side==='hero'){ for(const e of cr.eq) h+=HC[e.id].eq.hp||0; const F=ownerF(cr); if(F) for(const o of F.field) if(o!==cr&&o.def.flyLord&&has(cr,'fly')) h+=1;
     if(cr.untilNext) h+=cr.untilNext.hp; if(F&&isHawk(cr)) for(const art of F.arts){ const A=HC[art.id].art; if(A&&A.hawkLord) h+=A.hawkLord+ups(art,'masterwork'); }
     if(G.combat.boss.relics.includes('witheringAura')) h-=1;
+    if(typeof townRelic==='function'){ const au=townRelic('umAura'); if(au&&au.hp) h-=au.hp; }
     if(cr.def.demonLord&&F) h+=F.field.filter(o=>o!==cr&&isDemon(o)).length; }
   return Math.max(1,h);
 }
@@ -2722,6 +2908,7 @@ function summonBoss(def,o){
   if(has(cr,'haste')) cr.tapped=false;
   log(`${B.name} ${o.token?'creates':'summons'} ${cr.name} (${effAtk(cr)}/${effHp(cr)})${cr.tapped?', tapped':''}.`);
   const c=def.c||def; if(c.etb&&c.etb.hit) bossHit(c.etb.hit,'any',cr.name);
+  if(c.etb&&c.etb.summon){ for(let i=0;i<c.etb.summon.n;i++) summonBoss(EC[c.etb.summon.id],{id:c.etb.summon.id,token:true}); }
   return cr;
 }
 function scry(F,n){ if(n===1){ const c=F.draw[0]; if(!c) return; const H=HC[c.id], next=BASE_MANA+manaProduce(F)+(F.startBonus||0)+(F.manaHand&&F.manaHand.length?1:0); if(H.junk||H.cost>next){ F.draw.push(F.draw.shift()); log(`Scry 1: ${FP(F).name} puts the top card on the bottom.`); } return; } // GM-53: automatic Scry 1 (bottom it if you could not pay for it next turn)
@@ -2751,6 +2938,9 @@ function damageBoss(n,o){
 function checkBossDead(){
   const C=G.combat, B=C.boss; if(C.over||B.hp>0) return;
   if(B.relics.includes('phylactery')&&!B.flags.phyl&&B.exiledN<2){ B.flags.phyl=1; B.hp=10; log(`💀 The Phylactery glows: ${B.name} rises again with 10 HP! (Exile 2 of his creatures to crack it.)`); return; }
+  { const ph=typeof townRelic==='function'?townRelic('umPhyl'):null; if(ph&&!B.flags.phyl&&B.exiledN<2){ B.flags.phyl=1; B.hp=ph.hp; if(ph.shield) B.shield+=ph.shield; log(`💀 The Phylactery glows: ${B.name} rises again with ${ph.hp} HP${ph.shield?` and Shield ${ph.shield}`:''}! (Exile 2 of his creatures to crack it.)`);
+    if(ph.raise&&B.dead.length){ let bi=0; B.dead.forEach((id,i)=>{ if((EC[id].cost||0)>(EC[B.dead[bi]].cost||0)) bi=i; }); const id=B.dead.splice(bi,1)[0]; summonBoss(EC[id],{id}); }
+    return; } }
   endCombat(true);
 }
 function damageHero(F,n,src){
@@ -2807,6 +2997,8 @@ function killCreature(cr,src){
     if(!cr.token) B.dead.push(cr.id);
     const d=cr.def.death; if(d){ if(d.hurtHeroes) liveF().forEach(f=>loseHp(f,d.hurtHeroes,cr.name)); if(d.hit) bossHit(d.hit,'creature',cr.name); }
     if(B.relics.includes('graveTide')&&rnd()<0.5&&!C.over){ summonBoss(TOKENS.zombie,{token:true,name:'Risen Zombie'}); B.field[B.field.length-1].baseAtk=1; B.field[B.field.length-1].baseHp=1; }
+    { const gt=typeof townRelic==='function'?townRelic('umTide'):null; if(gt&&!cr.token&&rnd()<gt.chance&&!C.over){ summonBoss(TOKENS.zombie,{token:true,name:'Risen Zombie'}); const z=B.field[B.field.length-1]; z.baseAtk=gt.st; z.baseHp=gt.st; } }
+    { const d2=cr.def.death; if(d2&&d2.returnSelf&&!cr.token&&!C.over){ const di=B.dead.lastIndexOf(cr.id); if(di>=0) B.dead.splice(di,1); const back=summonBoss(EC[cr.id],{id:cr.id}); log(`💀 ${cr.name} refuses to stay dead and returns, tapped.`); } }
   }
   if(C.over) return;
   for(const o of [...allHeroCreatures(),...C.boss.field]) if(o.def.harvest&&o!==cr) o.counters++;
@@ -2958,7 +3150,7 @@ function luckyCancel(){ // a hero's Lucky Charm cancels the commander's spell
 }
 
 // generic attack resolution. side = who is being attacked ('boss' or 'heroes')
-function atkOf(it){ return it.a.cmd ? Math.max(0,G.combat.boss.atk-G.combat.boss.curse+G.combat.boss.temp) : effAtk(it.a)+(it.bonus||0); }
+function atkOf(it){ if(it.a.cmd){ const hm=typeof townRelic==='function'?townRelic('kgHammer'):null; return Math.max(0,G.combat.boss.atk-G.combat.boss.curse+G.combat.boss.temp+(hm&&hm.atk||0)+((typeof townRelic==='function'&&townRelic('vyDice')||{}).batk||0)+((typeof townRelic==='function'&&townRelic('vyEdge')||{}).batk||0)); } return effAtk(it.a)+(it.bonus||0); }
 function resolveAttacks(items,side){
   const C=G.combat;
   for(const it of items){
@@ -2999,7 +3191,9 @@ function hitDefender(it,n,side){
   if(side==='boss'){ const d=damageBoss(n,{pierce:has(a,'pierce'),src:a.name,byF:ownerF(a)}); if(has(a,'life')&&d>0) lifelink(a,d); }
   else { const F=it.tgt; if(!F||F.out) return; if(C.smoke){ log(`Smoke Screen: ${srcName(it)} can't find ${FP(F).name}.`); return; }
     const d=damageHero(F,n,srcName(it)); if(!a.cmd&&has(a,'life')&&d>0) lifelink(a,d);
-    if(d>0&&!a.cmd&&C.boss.relics.includes('stolenPurse')){ const p=FP(F); if(p.gold>0){ p.gold--; log(`Stolen Purse: ${p.name} loses 1 gold.`);} } }
+    if(d>0&&!a.cmd&&C.boss.relics.includes('stolenPurse')){ const p=FP(F); if(p.gold>0){ p.gold--; log(`Stolen Purse: ${p.name} loses 1 gold.`);} }
+    const kp=d>0&&!a.cmd&&typeof townRelic==='function'?townRelic('kgPurse'):null;
+    if(kp){ const p=FP(F); const g=Math.min(p.gold,kp.gold||0); if(g>0){ p.gold-=g; } if(kp.hp) loseHp(F,kp.hp,'Stolen Purse'); log(`Stolen Purse: ${p.name} loses ${kp.gold} gold${kp.hp?` and ${kp.hp} HP`:''}.`); } }
 }
 
 // ---------- playing hero cards ----------
@@ -3045,6 +3239,7 @@ function playCard0(i,fi){
   log(`${p.name} plays ${c.name}${inst.up.length?' ★':''} (${cost} mana).`);
   const B=C.boss;
   if(c.type==='instant'&&B.relics.includes('loadedDice')&&!B.flags.dice){ B.flags.dice=1; log(`🎲 Loaded Dice: ${B.name} cancels ${c.name}!`); F.used.push(inst); return true; }
+  { const ld=c.type==='instant'&&typeof townRelic==='function'?townRelic('vyDice'):null; if(ld&&ld.hit){ damageHero(F,ld.hit,'Loaded Dice'); log(`🎲 Loaded Dice: ${FP(F).name} loses ${ld.hit} HP for casting ${c.name}.`); } } // GM-57: no cancel count; every instant costs its caster HP
   if(c.type==='creature'){ summon(F,c,{inst}); }
   else if(c.type==='equipment'){ const cr=getAlly(F); if(!cr){ F.used.push(inst); }
     else if(tryProtect(cr,c.name)){ F.used.push(inst); }
@@ -3178,8 +3373,10 @@ function bossTurn(){
   if(B.relics.includes('ironWill')) B.shield=Math.min(4,B.shield+1);
   if(B.relics.includes('broodClutch')&&C.round%3===0) summonBoss(EC.whelp,{token:true,name:'Brood Whelp'});
   if(B.relics.includes('warhost')&&B.field.length<2) summonBoss({name:'Orc Warrior',c:{atk:3,hp:3,kw:{}}},{token:true,name:'Orc Warrior'});
+  { const br=townRelic('mbBrood'); if(br&&br.every&&C.round%br.every===0&&!C.over){ for(let i=0;i<(br.n||1);i++){ const w=summonBoss(EC.wdWolfTok,{id:'wdWolfTok',token:true}); if(br.st){ w.baseAtk=br.st; w.baseHp=br.st; if(br.st===1) w.name='Gloom Wolf Pup'; } } } }
   for(const a of B.arts){ if(a==='catapult') bossHit(2,'hero','Siege Catapult'); if(C.over) return; }
-  for(const cr of B.field.slice()){ const u=cr.def.upkeep; if(u&&u.ping) bossHit(u.ping,'creatureFirst',cr.name); if(C.over) return; }
+  for(const cr of B.field.slice()){ const u=cr.def.upkeep; if(u&&u.ping) bossHit(u.ping,'creatureFirst',cr.name); if(u&&u.summon){ for(let i=0;i<u.summon.n;i++) summonBoss(EC[u.summon.id],{id:u.summon.id,token:true}); } if(C.over) return; }
+  { const bg=townRelic('mbBriar'); if(bg&&bg.tap&&!C.over){ const picks=allHeroCreatures().filter(c=>!c.tapped&&!isImmune(c)).sort((a,b)=>crValue(b)-crValue(a)).slice(0,bg.tap); if(picks.length){ picks.forEach(c=>{ c.tapped=true; }); log(`🌿 Briar Grasp taps ${picks.map(c=>c.name).join(', ')}.`); } } }
   // pre-combat tricks (normal/smart): tap blockers, untap/pump
   if(DIFF().ai!=='easy') bossCast(true);
   if(C.over) return;
@@ -3359,10 +3556,10 @@ function bossFx(e){
   if(fx.hitHero){ const h=pickHeroTarget(0); damageHero(h,fx.hitHero,e.name); }
   if(fx.aoeCre){ log(`${e.name} deals ${fx.aoeCre} damage to every hero creature.`); hc.slice().forEach(c=>damageCreature(c,fx.aoeCre,{})); }
   if(fx.heal){ const was=B.hp; B.hp=Math.min(B.maxHp,B.hp+fx.heal); if(B.hp>was&&!fx.hitHero) log(`${B.name} heals ${B.hp-was}.`); }
-  if(fx.shieldSelf){ B.shield=Math.min(6,B.shield+fx.shieldSelf); log(`${B.name} gains Shield ${fx.shieldSelf} (now ${B.shield}).`); }
+  if(fx.shieldSelf){ B.shield=B.shield+fx.shieldSelf; log(`${B.name} gains Shield ${fx.shieldSelf} (now ${B.shield}).`); } // GM-57: no Shield cap
   if(fx.summon){ for(let i=0;i<fx.summon.n;i++) summonBoss(EC[fx.summon.id],{id:fx.summon.id,token:true}); }
-  if(fx.pumpAll){ B.field.forEach(c=>{ c.counters+=fx.pumpAll; }); log(`${B.name}'s creatures get +${fx.pumpAll}/+${fx.pumpAll}.`); }
-  if(fx.boost){ const k=fx.boost.kw; B.field.forEach(c=>{ c.temp.atk+=fx.boost.atk||0; if(k&&!c.kw[k]){ c.kw[k]=1; (c.tmpKw=c.tmpKw||[]).push(k); } }); B.temp+=fx.boost.atk||0; log(`${B.name}'s creatures get +${fx.boost.atk||0} ATK${k?' and '+KW[k]:''} this turn.`); }
+  if(fx.pumpAll){ B.field.forEach(c=>{ c.counters+=fx.pumpAll; if(fx.grantKw) c.kw[fx.grantKw]=1; }); log(`${B.name}'s creatures get +${fx.pumpAll}/+${fx.pumpAll}${fx.grantKw?' and '+KW[fx.grantKw]:''}.`); }
+  if(fx.boost){ const k=fx.boost.kw, k2=fx.boost.kw2; B.field.forEach(c=>{ c.temp.atk+=fx.boost.atk||0; if(k&&!c.kw[k]){ c.kw[k]=1; (c.tmpKw=c.tmpKw||[]).push(k); } if(k2&&!c.kw[k2]){ c.kw[k2]=1; (c.tmpKw=c.tmpKw||[]).push(k2); } }); B.temp+=fx.boost.atk||0; log(`${B.name}'s creatures get +${fx.boost.atk||0} ATK${k?' and '+KW[k]:''} this turn.`); }
   if(fx.curseCre){ const t=hc.filter(c=>!isImmune(c)).sort((a,b)=>effAtk(b)-effAtk(a)||crValue(b)-crValue(a))[0];
     if(t&&!tryProtect(t,e.name)&&!tryWard(t,e.name)){ t.curse+=fx.curseCre; log(`${t.name} gets -${fx.curseCre} ATK for the rest of the fight.`); } }
   if(fx.destroy){ const t=hc.filter(c=>!isImmune(c)).sort((a,b)=>crValue(b)-crValue(a))[0];
@@ -3376,7 +3573,7 @@ function bossFx(e){
     picks.forEach(c=>{ c.tapped=true; log(`${c.name} is tapped.`); });
   }
   if(fx.aoeHeroes){ hc.slice().forEach(c=>damageCreature(c,fx.aoeHeroes,{})); liveF().forEach(F=>damageHero(F,fx.aoeHeroes,e.name)); }
-  if(fx.raise){ for(let i=0;i<fx.raise&&B.dead.length;i++){ const id=B.dead.pop(); summonBoss(EC[id],{id}); } }
+  if(fx.raise){ for(let i=0;i<fx.raise&&B.dead.length;i++){ const id=B.dead.pop(); const rc=summonBoss(EC[id],{id}); if(fx.raiseBonus){ rc.permAtk=(rc.permAtk||0)+fx.raiseBonus; rc.permHp=(rc.permHp||0)+fx.raiseBonus; } } }
   if(fx.corpse){ const v=B.field.slice().sort((a,b)=>effAtk(b)-effAtk(a))[0]; const n=effAtk(v); log(`${B.name} explodes ${v.name}!`); killCreature(v,null); hc.slice().forEach(c=>damageCreature(c,n,{})); }
   if(fx.exileHand){ const fs=liveF().filter(F=>F.hand.length); if(fs.length){ const F=pick(fs); const inst=F.hand.splice(ri(F.hand.length),1)[0]; if(!HC[inst.id].junk) FP(F).exiled++; log(`✖ ${HC[inst.id].name} is exiled from ${FP(F).name}'s hand.`);} }
   if(fx.decree){ liveF().forEach(F=>{ if(F.hand.length){ const inst=F.hand.splice(ri(F.hand.length),1)[0]; if(!HC[inst.id].junk) FP(F).exiled++; log(`✖ Decree: ${HC[inst.id].name} is exiled from ${FP(F).name}'s hand.`);} }); }
@@ -3475,7 +3672,9 @@ function relicChip(id, boss){
   const src=boss?artForBossRelic(id):artForRelic(id);
   const zoom=src?` data-zoom="${esc(src)}" data-a="zoom" data-v="${esc(src)}"`:'';
   const img=src?`<img src="${esc(src)}" alt="">`:'';
-  return `<span class="chip ${boss?'eperk':'relic'}${src?' artchip':''}" title="${esc(R.name+': '+R.text)}"${zoom}>${img}<span class="chip-name">${esc(R.name)}</span></span>`;
+  const td=boss&&typeof townRelicDef==='function'?townRelicDef(id):null;
+  const pips=td&&td.tier>1?`<span class="relic-pips" title="Upgrade ${td.tier-1}">${'◆'.repeat(td.tier-1)}</span>`:'';
+  return `<span class="chip ${boss?'eperk':'relic'}${src?' artchip':''}${td?' townrelic':''}" title="${esc(R.name+': '+R.text)}"${zoom}${td?` data-relic-cap="${esc(R.name+': '+R.text)}"`:''}>${img}<span class="chip-name">${esc(R.name)}</span>${pips}</span>`;
 }
 
 function showCardZoom(src, pinned, anchor){
@@ -3485,6 +3684,13 @@ function showCardZoom(src, pinned, anchor){
   const img=z.querySelector('img');
   if(img.getAttribute('src')!==src) img.src=src;
   img.alt='Card preview';
+  { // GM-57: town boss relics show their upgraded name and rules text under the enlarged card
+    let cap=z.querySelector('.cardzoom-cap');
+    const cel=UI.zoomCapEl&&UI.zoomCapEl.getAttribute&&UI.zoomCapEl.getAttribute('data-zoom')===src?UI.zoomCapEl.closest('[data-relic-cap]'):null;
+    const txt=cel?cel.getAttribute('data-relic-cap'):'';
+    if(txt){ if(!cap){ cap=document.createElement('div'); cap.className='cardzoom-cap'; z.appendChild(cap); } cap.textContent=txt; cap.style.display='block'; }
+    else if(cap) cap.style.display='none';
+  }
   z.classList.add('show');
   z.classList.toggle('pinned', !!pinned);
   UI.zoomSrc=src; UI.zoomPinned=!!pinned; UI.zoomAnchor=pinned?null:(anchor||null);
@@ -3563,7 +3769,7 @@ function ensureZoom(){
     UI.zoomHoldEl=el; UI.zoomHoldX=ev.clientX; UI.zoomHoldY=ev.clientY;
     UI.zoomHoldT=setTimeout(()=>{
       UI.zoomHoldT=null;
-      showCardZoom(el.getAttribute('data-zoom'), true);
+      UI.zoomCapEl=el; showCardZoom(el.getAttribute('data-zoom'), true);
       UI.zoomSwallow=true;
     }, 480);
   }, {passive:true});
@@ -3574,7 +3780,7 @@ function ensureZoom(){
     UI.zoomHover=true;
     if(UI.zoomPinned) return;
     const el=ev.target.closest && ev.target.closest('[data-zoom]');
-    if(el) showCardZoom(el.getAttribute('data-zoom'), false, el);
+    if(el){ UI.zoomCapEl=el; showCardZoom(el.getAttribute('data-zoom'), false, el); }
   }, {passive:true});
   document.addEventListener('pointerup', ev=>{ clearZoomHold(); }, {passive:true});
   document.addEventListener('pointercancel', ev=>{ clearZoomHold(); }, {passive:true});
@@ -3590,7 +3796,7 @@ function ensureZoom(){
     if(!el && UI.zoomHover && !UI.zoomPinned && !(ev.target.closest && ev.target.closest('#cardzoom'))){ UI.zoomHover=false; hideCardZoom(false); }
     if(!el || UI.zoomPinned) return;
     UI.zoomHover=true; UI.ptrX=ev.clientX; UI.ptrY=ev.clientY;
-    showCardZoom(el.getAttribute('data-zoom'), false, el);
+    UI.zoomCapEl=el; showCardZoom(el.getAttribute('data-zoom'), false, el);
   });
   document.addEventListener('pointerout', ev=>{
     const fromH=ev.target.closest && ev.target.closest('.combat-hand');
@@ -3913,7 +4119,7 @@ function crHTML(cr,o){ o=o||{};
   const title=esc((face?face.name+': '+face.text:cr.name)+(kws.length? ' · '+kws.join(', '):'')+(eq? ' · '+eq:''));
   if(src){
     cls.push('artcr');
-    return `<div class="${cls.join(' ')}" ${o.attrs||''} data-zoom="${esc(src)}" title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${crArmor(cr)?`<div class="arm" title="Armor ${crArmor(cr)}">⛨${crArmor(cr)}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}${faceImg(src,cr.name)}${zoomBtn(src)}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}${cr.counters?` +${cr.counters}`:''}${eq?' 🗡':''}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
+    return `<div class="${cls.join(' ')}" ${o.attrs||''} data-zoom="${esc(src)}" title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${crArmor(cr)?`<div class="arm" title="Armor ${crArmor(cr)}">⛨${crArmor(cr)}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}${faceImg(src,cr.name)}${zoomBtn(src)}${cr.side==='boss'&&EC[cr.id]&&EC[cr.id].standin?'<div class="standin-badge">STAND-IN ART</div>':''}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}${cr.counters?` +${cr.counters}`:''}${eq?' 🗡':''}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
   }
   return `<div class="${cls.join(' ')}" ${o.attrs||''} title="${title}">${o.badge||''}${cr.shield?`<div class="sh">🛡${cr.shield}</div>`:''}${cr.atkCtr?`<div class="actr" title="+1/+0 counters">+${cr.atkCtr}/+0</div>`:''}<div class="mn">${esc(cr.name)}</div><div class="kw">${esc(kws.join(', '))}${cr.counters?` <span class="ctr">+${cr.counters}</span>`:''}</div>${eq?`<div class="eq">🗡 ${esc(eq)}</div>`:''}<div class="pt">${effAtk(cr)}/${hpLeft(cr)}</div>${cr.tapped?'<div class="muted">tapped</div>':''}</div>`;
 }
@@ -4265,7 +4471,7 @@ function act(a,v,fromPi){
       case 'bInstant': { const [fi,i]=v.split(':'); playCard(+i,+fi); break; }
       case 'bConfirm': confirmBlocksBy(); break;
       case 'leave': leaveCombat(); break;
-      case 'zoom': showCardZoom(v, true); return;
+      case 'zoom': UI.zoomCapEl=(typeof UI.zoomClickEl!=='undefined'&&UI.zoomClickEl)||null; showCardZoom(v, true); return;
       case 'closeZoom': hideCardZoom(true); return;
     }
     if(G&&G.combat) combatTick();
@@ -4332,7 +4538,7 @@ if(typeof window!=='undefined'){
   });
 }
 if(typeof document!=='undefined'){
-  document.addEventListener('click',e=>{ const el=e.target.closest('[data-a]'); if(!el) return; e.stopPropagation(); if(UI.blkDragEnd&&Date.now()-UI.blkDragEnd<400) return; if(blockUiClick(el.dataset.a, el.dataset.v)) return; if(TOWN.on) townClick(el.dataset.a, el.dataset.v); else act(el.dataset.a, el.dataset.v); });
+  document.addEventListener('click',e=>{ const el=e.target.closest('[data-a]'); if(!el) return; UI.zoomClickEl=el; e.stopPropagation(); if(UI.blkDragEnd&&Date.now()-UI.blkDragEnd<400) return; if(blockUiClick(el.dataset.a, el.dataset.v)) return; if(TOWN.on) townClick(el.dataset.a, el.dataset.v); else act(el.dataset.a, el.dataset.v); });
   document.addEventListener('input',e=>{ const t=e.target; if(t&&t.dataset&&t.dataset.name!==undefined) UI.setup.names[+t.dataset.name]=t.value||('Player '+(+t.dataset.name+1)); });
   window.TH={get G(){return G;}, townClick, forgeReveal, act, newGame, startTownFight, setSeed, render, reachable, getActions, activeF, HC, P, callTargets, showCardZoom, hideCardZoom, TOWN, awakenToUrsanox, damageCreature, canAwaken, exileHighestUntilLeave, effAtk, effHp, summon, crHTML, render};
   const boot=()=>{ ensureZoom(); if(TOWN.on){ document.body.classList.add('embed'); townPost({k:'ready'}); } render(); };
